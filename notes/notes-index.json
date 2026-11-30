@@ -1,18 +1,36 @@
 {
     "root": {
-        "name": "Notes",
+        "name": "notes",
         "type": "folder",
         "path": "notes",
         "children": [
+            {
+                "name": "100 Python Programs.pdf",
+                "type": "file",
+                "path": "notes/100 Python Programs.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "217 Machine Learning Projects.pdf",
+                "type": "file",
+                "path": "notes/217 Machine Learning Projects.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "600 Real World Machine Learning Projects.pdf",
+                "type": "file",
+                "path": "notes/600 Real World Machine Learning Projects.pdf",
+                "ext": ".pdf"
+            },
             {
                 "name": "Algorithms",
                 "type": "folder",
                 "path": "notes/Algorithms",
                 "children": [
                     {
-                        "name": "Algorithms.pdf",
+                        "name": "Algorithms Overview.pdf",
                         "type": "file",
-                        "path": "notes/Algorithms/Algorithms.pdf",
+                        "path": "notes/Algorithms/Algorithms Overview.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -23,18 +41,24 @@
                 "path": "notes/Artificial Intelligence",
                 "children": [
                     {
-                        "name": "ai4all.pdf",
+                        "name": "AI4All Guide.pdf",
                         "type": "file",
-                        "path": "notes/Artificial Intelligence/ai4all.pdf",
+                        "path": "notes/Artificial Intelligence/AI4All Guide.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "super-cheatsheet-artificial-intelligence.pdf",
+                        "name": "Artificial Intelligence Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Artificial Intelligence/super-cheatsheet-artificial-intelligence.pdf",
+                        "path": "notes/Artificial Intelligence/Artificial Intelligence Cheat Sheet.pdf",
                         "ext": ".pdf"
                     }
                 ]
+            },
+            {
+                "name": "Basics of Statistics.pdf",
+                "type": "file",
+                "path": "notes/Basics of Statistics.pdf",
+                "ext": ".pdf"
             },
             {
                 "name": "Big Data",
@@ -48,63 +72,63 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "BIG Data Analytics.pdf",
+                        "name": "Big Data Analytics Emerging Architecture.pdf",
                         "type": "file",
-                        "path": "notes/Big Data/BIG Data Analytics.pdf",
+                        "path": "notes/Big Data/Big Data Analytics Emerging Architecture.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "big-data-analytics-emerging-architecture.pdf",
+                        "name": "Big Data Analytics.pdf",
                         "type": "file",
-                        "path": "notes/Big Data/big-data-analytics-emerging-architecture.pdf",
+                        "path": "notes/Big Data/Big Data Analytics.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Big-Data-Cheat-Sheet.pdf",
+                        "name": "Big Data Case Study Book.pdf",
                         "type": "file",
-                        "path": "notes/Big Data/Big-Data-Cheat-Sheet.pdf",
+                        "path": "notes/Big Data/Big Data Case Study Book.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "bigdata-case-studybook_final.pdf",
+                        "name": "Big Data Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Big Data/bigdata-case-studybook_final.pdf",
+                        "path": "notes/Big Data/Big Data Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Hadoop-and-mapreduce-cheat-sheet.pdf",
+                        "name": "Hadoop and MapReduce Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Big Data/Hadoop-and-mapreduce-cheat-sheet.pdf",
+                        "path": "notes/Big Data/Hadoop and MapReduce Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "hadoop-and-spark-performance-for-the-enterprise.pdf",
+                        "name": "Hadoop and Spark Performance for the Enterprise.pdf",
                         "type": "file",
-                        "path": "notes/Big Data/hadoop-and-spark-performance-for-the-enterprise.pdf",
+                        "path": "notes/Big Data/Hadoop and Spark Performance for the Enterprise.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "hadoop-hdfs-commands-cheatsheet.pdf",
+                        "name": "Hadoop HDFS Commands Cheatsheet.pdf",
                         "type": "file",
-                        "path": "notes/Big Data/hadoop-hdfs-commands-cheatsheet.pdf",
+                        "path": "notes/Big Data/Hadoop HDFS Commands Cheatsheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Hortonworks.CheatSheet.SQLtoHive.pdf",
+                        "name": "Hortonworks SQL to Hive Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Big Data/Hortonworks.CheatSheet.SQLtoHive.pdf",
+                        "path": "notes/Big Data/Hortonworks SQL to Hive Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "migrating-big-data-analytics.pdf",
+                        "name": "Migrating Big Data Analytics.pdf",
                         "type": "file",
-                        "path": "notes/Big Data/migrating-big-data-analytics.pdf",
+                        "path": "notes/Big Data/Migrating Big Data Analytics.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "planning-for-big-data.pdf",
+                        "name": "Planning for Big Data.pdf",
                         "type": "file",
-                        "path": "notes/Big Data/planning-for-big-data.pdf",
+                        "path": "notes/Big Data/Planning for Big Data.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -115,9 +139,9 @@
                 "path": "notes/Data Engineering",
                 "children": [
                     {
-                        "name": "Data Engineering CookBook.pdf",
+                        "name": "Data Engineering Cookbook.pdf",
                         "type": "file",
-                        "path": "notes/Data Engineering/Data Engineering CookBook.pdf",
+                        "path": "notes/Data Engineering/Data Engineering Cookbook.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -134,9 +158,9 @@
                 "path": "notes/Data Mining",
                 "children": [
                     {
-                        "name": "Data Mining Process, Techniques, Tools.pdf",
+                        "name": "Data Mining Process Techniques and Tools.pdf",
                         "type": "file",
-                        "path": "notes/Data Mining/Data Mining Process, Techniques, Tools.pdf",
+                        "path": "notes/Data Mining/Data Mining Process Techniques and Tools.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -152,15 +176,15 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "What is Dimensional Model.pdf",
+                        "name": "What Is Dimensional Model.pdf",
                         "type": "file",
-                        "path": "notes/Data Mining/What is Dimensional Model.pdf",
+                        "path": "notes/Data Mining/What Is Dimensional Model.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "What is OLAP.pdf",
+                        "name": "What Is OLAP.pdf",
                         "type": "file",
-                        "path": "notes/Data Mining/What is OLAP.pdf",
+                        "path": "notes/Data Mining/What Is OLAP.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -171,22 +195,28 @@
                 "path": "notes/Data Science",
                 "children": [
                     {
-                        "name": "50YearsDataScience-1533532686598.pdf",
+                        "name": "50 Years of Data Science.pdf",
                         "type": "file",
-                        "path": "notes/Data Science/50YearsDataScience-1533532686598.pdf",
+                        "path": "notes/Data Science/50 Years of Data Science.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "beginners_guide_to_data_science-_a_twics_guide__1_.pdf",
+                        "name": "A Beginners Guide to Data Science from TWICS.pdf",
                         "type": "file",
-                        "path": "notes/Data Science/beginners_guide_to_data_science-_a_twics_guide__1_.pdf",
+                        "path": "notes/Data Science/A Beginners Guide to Data Science from TWICS.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "BIvsDS.jpg",
+                        "name": "AI Machine Learning and Deep Learning Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Data Science/BIvsDS.jpg",
-                        "ext": ".jpg"
+                        "path": "notes/Data Science/AI Machine Learning and Deep Learning Cheat Sheet.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Building Data Science Teams Copy.pdf",
+                        "type": "file",
+                        "path": "notes/Data Science/Building Data Science Teams Copy.pdf",
+                        "ext": ".pdf"
                     },
                     {
                         "name": "Building Data Science Teams.pdf",
@@ -195,15 +225,15 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "building-data-science-teams.pdf",
+                        "name": "Business Intelligence vs Data Science.jpg",
                         "type": "file",
-                        "path": "notes/Data Science/building-data-science-teams.pdf",
-                        "ext": ".pdf"
+                        "path": "notes/Data Science/Business Intelligence vs Data Science.jpg",
+                        "ext": ".jpg"
                     },
                     {
-                        "name": "Cheat Sheets for AI, Neural Networks, Machine Learning, Deep Learning, Big Data.pdf",
+                        "name": "Cheat Sheets for AI Neural Networks Machine Learning Deep Learning Big Data.pdf",
                         "type": "file",
-                        "path": "notes/Data Science/Cheat Sheets for AI, Neural Networks, Machine Learning, Deep Learning, Big Data.pdf",
+                        "path": "notes/Data Science/Cheat Sheets for AI Neural Networks Machine Learning Deep Learning Big Data.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -213,57 +243,63 @@
                         "ext": ".pdf"
                     },
                     {
+                        "name": "Data Science Handbook Part 1.pdf",
+                        "type": "file",
+                        "path": "notes/Data Science/Data Science Handbook Part 1.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Data Science Handbook Part 2.pdf",
+                        "type": "file",
+                        "path": "notes/Data Science/Data Science Handbook Part 2.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Data Science Handbook Part 3.pdf",
+                        "type": "file",
+                        "path": "notes/Data Science/Data Science Handbook Part 3.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Data Science Handbook Part 4.pdf",
+                        "type": "file",
+                        "path": "notes/Data Science/Data Science Handbook Part 4.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Exploratory Data Analysis from Towards Data Science.pdf",
+                        "type": "file",
+                        "path": "notes/Data Science/Exploratory Data Analysis from Towards Data Science.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
                         "name": "Feature Engineering.pdf",
                         "type": "file",
                         "path": "notes/Data Science/Feature Engineering.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Handbook_Pt1.pdf",
+                        "name": "How Data Science Is Transforming Health Care.pdf",
                         "type": "file",
-                        "path": "notes/Data Science/Handbook_Pt1.pdf",
+                        "path": "notes/Data Science/How Data Science Is Transforming Health Care.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Handbook_Pt2.pdf",
+                        "name": "Python for Data Science Data Science Notes.pdf",
                         "type": "file",
-                        "path": "notes/Data Science/Handbook_Pt2.pdf",
+                        "path": "notes/Data Science/Python for Data Science Data Science Notes.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Handbook_Pt3.pdf",
+                        "name": "The 365 Data Science Guide.pdf",
                         "type": "file",
-                        "path": "notes/Data Science/Handbook_Pt3.pdf",
+                        "path": "notes/Data Science/The 365 Data Science Guide.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Handbook_Pt4.pdf",
+                        "name": "The Ultimate Guide to Effective Data Collection.pdf",
                         "type": "file",
-                        "path": "notes/Data Science/Handbook_Pt4.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "how-data-science-is-transforming-health-care.pdf",
-                        "type": "file",
-                        "path": "notes/Data Science/how-data-science-is-transforming-health-care.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "PythonForDataScience.pdf",
-                        "type": "file",
-                        "path": "notes/Data Science/PythonForDataScience.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "The-365-Data-Science-Guide.pdf",
-                        "type": "file",
-                        "path": "notes/Data Science/The-365-Data-Science-Guide.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "The-Ultimate-Guide-to-Effective-Data-Collection.pdf",
-                        "type": "file",
-                        "path": "notes/Data Science/The-Ultimate-Guide-to-Effective-Data-Collection.pdf",
+                        "path": "notes/Data Science/The Ultimate Guide to Effective Data Collection.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -277,20 +313,26 @@
                         "type": "file",
                         "path": "notes/Data Science/Ultimate Guide to Data Cleaning.pdf",
                         "ext": ".pdf"
-                    },
-                    {
-                        "name": "VIP Cheat Sheet (ML , DL , AI).pdf",
-                        "type": "file",
-                        "path": "notes/Data Science/VIP Cheat Sheet (ML , DL , AI).pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "What is Exploratory Data Analysis_ - Towards Data Science.pdf",
-                        "type": "file",
-                        "path": "notes/Data Science/What is Exploratory Data Analysis_ - Towards Data Science.pdf",
-                        "ext": ".pdf"
                     }
                 ]
+            },
+            {
+                "name": "Data Science Interview Questions General.pdf",
+                "type": "file",
+                "path": "notes/Data Science Interview Questions General.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "Data Science Roadmap for 90 Days.pdf",
+                "type": "file",
+                "path": "notes/Data Science Roadmap for 90 Days.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "Data Structures and Algorithms Interview Questions.pdf",
+                "type": "file",
+                "path": "notes/Data Structures and Algorithms Interview Questions.pdf",
+                "ext": ".pdf"
             },
             {
                 "name": "Data Visualization",
@@ -298,21 +340,21 @@
                 "path": "notes/Data Visualization",
                 "children": [
                     {
-                        "name": "Advanced_Plotting.pdf",
+                        "name": "Advanced Plotting.pdf",
                         "type": "file",
-                        "path": "notes/Data Visualization/Advanced_Plotting.pdf",
+                        "path": "notes/Data Visualization/Advanced Plotting.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Awesome Visualization Techniques for every dataset.pdf",
+                        "name": "Awesome Visualization Techniques for Every Dataset.pdf",
                         "type": "file",
-                        "path": "notes/Data Visualization/Awesome Visualization Techniques for every dataset.pdf",
+                        "path": "notes/Data Visualization/Awesome Visualization Techniques for Every Dataset.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Data Visualization GÇô How to Pick the Right Chart Type.pdf",
+                        "name": "Data Visualization 101 How to Design Charts and Graphs.pdf",
                         "type": "file",
-                        "path": "notes/Data Visualization/Data Visualization GÇô How to Pick the Right Chart Type.pdf",
+                        "path": "notes/Data Visualization/Data Visualization 101 How to Design Charts and Graphs.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -322,27 +364,15 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "data-visualization-storytelling.pdf",
+                        "name": "Data Visualization Storytelling.pdf",
                         "type": "file",
-                        "path": "notes/Data Visualization/data-visualization-storytelling.pdf",
+                        "path": "notes/Data Visualization/Data Visualization Storytelling.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Data_Visualization_101_How_to_Design_Charts_and_Graphs.pdf",
+                        "name": "ggplot2 Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Data Visualization/Data_Visualization_101_How_to_Design_Charts_and_Graphs.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "Data_Visualization_Grossberg_lecture1.pdf",
-                        "type": "file",
-                        "path": "notes/Data Visualization/Data_Visualization_Grossberg_lecture1.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "ggplot2_cheatsheet.pdf",
-                        "type": "file",
-                        "path": "notes/Data Visualization/ggplot2_cheatsheet.pdf",
+                        "path": "notes/Data Visualization/ggplot2 Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -352,33 +382,45 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Introducing Plotly Express - Plotly - Medium.pdf",
+                        "name": "Grossberg Data Visualization Lecture 1.pdf",
                         "type": "file",
-                        "path": "notes/Data Visualization/Introducing Plotly Express - Plotly - Medium.pdf",
+                        "path": "notes/Data Visualization/Grossberg Data Visualization Lecture 1.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "plotly.pdf",
+                        "name": "How to Pick the Right Data Visualization Chart Type.pdf",
                         "type": "file",
-                        "path": "notes/Data Visualization/plotly.pdf",
+                        "path": "notes/Data Visualization/How to Pick the Right Data Visualization Chart Type.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Practical Statistics _ Visualization With Python _ Plotly.pdf",
+                        "name": "Introducing Plotly Express.pdf",
                         "type": "file",
-                        "path": "notes/Data Visualization/Practical Statistics _ Visualization With Python _ Plotly.pdf",
+                        "path": "notes/Data Visualization/Introducing Plotly Express.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "The Art of Effective Visualization of Multi-dimensional Data.pdf",
+                        "name": "Plotly.pdf",
                         "type": "file",
-                        "path": "notes/Data Visualization/The Art of Effective Visualization of Multi-dimensional Data.pdf",
+                        "path": "notes/Data Visualization/Plotly.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "The Next Level of Data Visualization in Python - Towards Data Science.pdf",
+                        "name": "Practical Statistics and Visualization with Python and Plotly.pdf",
                         "type": "file",
-                        "path": "notes/Data Visualization/The Next Level of Data Visualization in Python - Towards Data Science.pdf",
+                        "path": "notes/Data Visualization/Practical Statistics and Visualization with Python and Plotly.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "The Art of Effective Visualization of Multidimensional Data.pdf",
+                        "type": "file",
+                        "path": "notes/Data Visualization/The Art of Effective Visualization of Multidimensional Data.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "The Next Level of Data Visualization in Python.pdf",
+                        "type": "file",
+                        "path": "notes/Data Visualization/The Next Level of Data Visualization in Python.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -408,9 +450,15 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Interview Questions.pdf",
+                        "name": "Deep Learning Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Deep Learning/Interview Questions.pdf",
+                        "path": "notes/Deep Learning/Deep Learning Cheat Sheet.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Deep Learning Interview Questions.pdf",
+                        "type": "file",
+                        "path": "notes/Deep Learning/Deep Learning Interview Questions.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -420,15 +468,9 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "nli_tutorial.pdf",
+                        "name": "Natural Language Inference Tutorial.pdf",
                         "type": "file",
-                        "path": "notes/Deep Learning/nli_tutorial.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "super-cheatsheet-deep-learning.pdf",
-                        "type": "file",
-                        "path": "notes/Deep Learning/super-cheatsheet-deep-learning.pdf",
+                        "path": "notes/Deep Learning/Natural Language Inference Tutorial.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -439,15 +481,21 @@
                 "path": "notes/DevOps",
                 "children": [
                     {
-                        "name": "Ansible-Cheat_Sheet_Edureka.png",
+                        "name": "Ansible Cheat Sheet from Edureka.png",
                         "type": "file",
-                        "path": "notes/DevOps/Ansible-Cheat_Sheet_Edureka.png",
+                        "path": "notes/DevOps/Ansible Cheat Sheet from Edureka.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "DevOps.pdf",
+                        "name": "DevOps Reference Guide.pdf",
                         "type": "file",
-                        "path": "notes/DevOps/DevOps.pdf",
+                        "path": "notes/DevOps/DevOps Reference Guide.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "DevOps Tools Periodic Table Version 3.pdf",
+                        "type": "file",
+                        "path": "notes/DevOps/DevOps Tools Periodic Table Version 3.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -457,27 +505,21 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "docker CLI _ Dockerfile Cheat Sheet.pdf",
+                        "name": "Docker CLI and Dockerfile Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/DevOps/docker CLI _ Dockerfile Cheat Sheet.pdf",
+                        "path": "notes/DevOps/Docker CLI and Dockerfile Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "docker_cheat sheet.pdf",
+                        "name": "Docker Commands Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/DevOps/docker_cheat sheet.pdf",
+                        "path": "notes/DevOps/Docker Commands Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "kubernetes.pdf",
+                        "name": "Kubernetes Reference Guide.pdf",
                         "type": "file",
-                        "path": "notes/DevOps/kubernetes.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "periodic-table-of-devops-tools-v3.pdf",
-                        "type": "file",
-                        "path": "notes/DevOps/periodic-table-of-devops-tools-v3.pdf",
+                        "path": "notes/DevOps/Kubernetes Reference Guide.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -488,22 +530,22 @@
                 "path": "notes/Docker and Kubernetes",
                 "children": [
                     {
-                        "name": "docker-cheat-sheet.png",
+                        "name": "Docker Cheat Sheet Image.png",
                         "type": "file",
-                        "path": "notes/Docker and Kubernetes/docker-cheat-sheet.png",
+                        "path": "notes/Docker and Kubernetes/Docker Cheat Sheet Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "Kubectl-Commands-Cheat-Sheet.png",
+                        "name": "Kubernetes Kubectl Cheat Sheet Image.jpg",
                         "type": "file",
-                        "path": "notes/Docker and Kubernetes/Kubectl-Commands-Cheat-Sheet.png",
-                        "ext": ".png"
-                    },
-                    {
-                        "name": "kubectl_cheat_sheet.jpg",
-                        "type": "file",
-                        "path": "notes/Docker and Kubernetes/kubectl_cheat_sheet.jpg",
+                        "path": "notes/Docker and Kubernetes/Kubernetes Kubectl Cheat Sheet Image.jpg",
                         "ext": ".jpg"
+                    },
+                    {
+                        "name": "Kubernetes Kubectl Commands Cheat Sheet Image.png",
+                        "type": "file",
+                        "path": "notes/Docker and Kubernetes/Kubernetes Kubectl Commands Cheat Sheet Image.png",
+                        "ext": ".png"
                     }
                 ]
             },
@@ -537,12 +579,24 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "powerpivot.pdf",
+                        "name": "PowerPivot.pdf",
                         "type": "file",
-                        "path": "notes/Excel/powerpivot.pdf",
+                        "path": "notes/Excel/PowerPivot.pdf",
                         "ext": ".pdf"
                     }
                 ]
+            },
+            {
+                "name": "Excel Formula Reference.pdf",
+                "type": "file",
+                "path": "notes/Excel Formula Reference.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "Exploratory Data Analysis.pdf",
+                "type": "file",
+                "path": "notes/Exploratory Data Analysis.pdf",
+                "ext": ".pdf"
             },
             {
                 "name": "Git",
@@ -550,30 +604,48 @@
                 "path": "notes/Git",
                 "children": [
                     {
-                        "name": "atlassian-git-cheatsheet.pdf",
+                        "name": "Atlassian Git Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Git/atlassian-git-cheatsheet.pdf",
+                        "path": "notes/Git/Atlassian Git Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "git-cheat-sheet.pdf",
+                        "name": "Git Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Git/git-cheat-sheet.pdf",
+                        "path": "notes/Git/Git Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "git_cheat_sheet.pdf",
+                        "name": "Git Notes for Professionals.pdf",
                         "type": "file",
-                        "path": "notes/Git/git_cheat_sheet.pdf",
+                        "path": "notes/Git/Git Notes for Professionals.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "GitNotesForProfessionals.pdf",
+                        "name": "Git Quick Reference.pdf",
                         "type": "file",
-                        "path": "notes/Git/GitNotesForProfessionals.pdf",
+                        "path": "notes/Git/Git Quick Reference.pdf",
                         "ext": ".pdf"
                     }
                 ]
+            },
+            {
+                "name": "GitHub Tutorial.pdf",
+                "type": "file",
+                "path": "notes/GitHub Tutorial.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "Hiring Agencies and Job Boards by Zubair Pradhan.pdf",
+                "type": "file",
+                "path": "notes/Hiring Agencies and Job Boards by Zubair Pradhan.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "HR Interview Questions and Answers.pdf",
+                "type": "file",
+                "path": "notes/HR Interview Questions and Answers.pdf",
+                "ext": ".pdf"
             },
             {
                 "name": "Images",
@@ -581,90 +653,102 @@
                 "path": "notes/Images",
                 "children": [
                     {
-                        "name": "100_numpy.PNG",
+                        "name": "100 NumPy Exercises Image.png",
                         "type": "file",
-                        "path": "notes/Images/100_numpy.PNG",
+                        "path": "notes/Images/100 NumPy Exercises Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "101_numpy_exercises.jpg",
+                        "name": "101 NumPy Exercises Image.jpg",
                         "type": "file",
-                        "path": "notes/Images/101_numpy_exercises.jpg",
+                        "path": "notes/Images/101 NumPy Exercises Image.jpg",
                         "ext": ".jpg"
                     },
                     {
-                        "name": "coursera-deep-learning.PNG",
+                        "name": "Coursera Deep Learning.png",
                         "type": "file",
-                        "path": "notes/Images/coursera-deep-learning.PNG",
+                        "path": "notes/Images/Coursera Deep Learning.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "DA_Pandas.PNG",
+                        "name": "Data Analysis with Pandas Image.png",
                         "type": "file",
-                        "path": "notes/Images/DA_Pandas.PNG",
+                        "path": "notes/Images/Data Analysis with Pandas Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "Pandas_10mins.PNG",
+                        "name": "Deep Learning Cheat Sheet Image.png",
                         "type": "file",
-                        "path": "notes/Images/Pandas_10mins.PNG",
+                        "path": "notes/Images/Deep Learning Cheat Sheet Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "python_cheatsheet.PNG",
+                        "name": "Pandas 10 Minute Guide Image.png",
                         "type": "file",
-                        "path": "notes/Images/python_cheatsheet.PNG",
+                        "path": "notes/Images/Pandas 10 Minute Guide Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "pythonforDA.PNG",
+                        "name": "Python Cheat Sheet Image.png",
                         "type": "file",
-                        "path": "notes/Images/pythonforDA.PNG",
+                        "path": "notes/Images/Python Cheat Sheet Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "PythonForDS.PNG",
+                        "name": "Python for Data Analysis Image.png",
                         "type": "file",
-                        "path": "notes/Images/PythonForDS.PNG",
+                        "path": "notes/Images/Python for Data Analysis Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "R.PNG",
+                        "name": "Python for Data Science Image.png",
                         "type": "file",
-                        "path": "notes/Images/R.PNG",
+                        "path": "notes/Images/Python for Data Science Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "R_cheatsheet.PNG",
+                        "name": "R and Python with Pandas Image.png",
                         "type": "file",
-                        "path": "notes/Images/R_cheatsheet.PNG",
+                        "path": "notes/Images/R and Python with Pandas Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "RW_Panda.PNG",
+                        "name": "R Cheat Sheet Image.png",
                         "type": "file",
-                        "path": "notes/Images/RW_Panda.PNG",
+                        "path": "notes/Images/R Cheat Sheet Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "SpaCy.PNG",
+                        "name": "R Reference Image.png",
                         "type": "file",
-                        "path": "notes/Images/SpaCy.PNG",
+                        "path": "notes/Images/R Reference Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "super-cheatsheet-deep-learning.PNG",
+                        "name": "spaCy Cheat Sheet Image.png",
                         "type": "file",
-                        "path": "notes/Images/super-cheatsheet-deep-learning.PNG",
+                        "path": "notes/Images/spaCy Cheat Sheet Image.png",
                         "ext": ".png"
                     },
                     {
-                        "name": "supervised-and-unsupervised-learning.PNG",
+                        "name": "Supervised and Unsupervised Learning.png",
                         "type": "file",
-                        "path": "notes/Images/supervised-and-unsupervised-learning.PNG",
+                        "path": "notes/Images/Supervised and Unsupervised Learning.png",
                         "ext": ".png"
                     }
                 ]
+            },
+            {
+                "name": "Indian IT Companies Placement and Salary Guide.pdf",
+                "type": "file",
+                "path": "notes/Indian IT Companies Placement and Salary Guide.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "Intermediate Python Notes.pdf",
+                "type": "file",
+                "path": "notes/Intermediate Python Notes.pdf",
+                "ext": ".pdf"
             },
             {
                 "name": "Interview Questions",
@@ -672,27 +756,27 @@
                 "path": "notes/Interview Questions",
                 "children": [
                     {
-                        "name": "A BeginnerGÇÖs Guide to-á Getting Your First Data-á Science Job 2019 Edition.pdf",
+                        "name": "A Beginners Guide to Getting Your First Data Science Job 2019 Edition.pdf",
                         "type": "file",
-                        "path": "notes/Interview Questions/A BeginnerGÇÖs Guide to-á Getting Your First Data-á Science Job 2019 Edition.pdf",
+                        "path": "notes/Interview Questions/A Beginners Guide to Getting Your First Data Science Job 2019 Edition.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "AI Questions.pdf",
+                        "name": "Artificial Intelligence Interview Questions.pdf",
                         "type": "file",
-                        "path": "notes/Interview Questions/AI Questions.pdf",
+                        "path": "notes/Interview Questions/Artificial Intelligence Interview Questions.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Data Science Interview Questions.pdf",
+                        "name": "Data Science Interview Questions Collection.pdf",
                         "type": "file",
-                        "path": "notes/Interview Questions/Data Science Interview Questions.pdf",
+                        "path": "notes/Interview Questions/Data Science Interview Questions Collection.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Getting Your First Job in DS.pdf",
+                        "name": "Getting Your First Data Science Job.pdf",
                         "type": "file",
-                        "path": "notes/Interview Questions/Getting Your First Job in DS.pdf",
+                        "path": "notes/Interview Questions/Getting Your First Data Science Job.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -702,24 +786,36 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "ML Questions.pdf",
+                        "name": "Machine Learning Questions Collection.pdf",
                         "type": "file",
-                        "path": "notes/Interview Questions/ML Questions.pdf",
+                        "path": "notes/Interview Questions/Machine Learning Questions Collection.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Top 100 Python questions.pdf",
+                        "name": "Top 100 Python Questions.pdf",
                         "type": "file",
-                        "path": "notes/Interview Questions/Top 100 Python questions.pdf",
+                        "path": "notes/Interview Questions/Top 100 Python Questions.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Top Deep Learning Interview Questions You Must Know.pdf",
+                        "name": "Top Deep Learning Interview Questions.pdf",
                         "type": "file",
-                        "path": "notes/Interview Questions/Top Deep Learning Interview Questions You Must Know.pdf",
+                        "path": "notes/Interview Questions/Top Deep Learning Interview Questions.pdf",
                         "ext": ".pdf"
                     }
                 ]
+            },
+            {
+                "name": "Interview Questions and Answers.pdf",
+                "type": "file",
+                "path": "notes/Interview Questions and Answers.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "Linear Algebra for Machine Learning.pdf",
+                "type": "file",
+                "path": "notes/Linear Algebra for Machine Learning.pdf",
+                "ext": ".pdf"
             },
             {
                 "name": "Linux",
@@ -745,9 +841,9 @@
                         "ext": ".png"
                     },
                     {
-                        "name": "systemd.cheat.sheet.png",
+                        "name": "systemd Cheat Sheet.png",
                         "type": "file",
-                        "path": "notes/Linux/systemd.cheat.sheet.png",
+                        "path": "notes/Linux/systemd Cheat Sheet.png",
                         "ext": ".png"
                     }
                 ]
@@ -758,27 +854,33 @@
                 "path": "notes/Machine Learning",
                 "children": [
                     {
+                        "name": "AI Machine Learning and Deep Learning Quick Reference.pdf",
+                        "type": "file",
+                        "path": "notes/Machine Learning/AI Machine Learning and Deep Learning Quick Reference.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Andrew Ng Machine Learning Notes.pdf",
+                        "type": "file",
+                        "path": "notes/Machine Learning/Andrew Ng Machine Learning Notes.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
                         "name": "Cheat Sheet Algorithms for Supervised and Unsupervised Learning.pdf",
                         "type": "file",
                         "path": "notes/Machine Learning/Cheat Sheet Algorithms for Supervised and Unsupervised Learning.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Core of ML.pdf",
+                        "name": "Core Machine Learning Notes.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Core of ML.pdf",
+                        "path": "notes/Machine Learning/Core Machine Learning Notes.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "evaluating-machine-learning-models.pdf",
+                        "name": "Handling Imbalanced Datasets.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/evaluating-machine-learning-models.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "Handling imbalanced datasets.pdf",
-                        "type": "file",
-                        "path": "notes/Machine Learning/Handling imbalanced datasets.pdf",
+                        "path": "notes/Machine Learning/Handling Imbalanced Datasets.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -788,27 +890,63 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Linear Regression in Python GÇô Real Python.pdf",
+                        "name": "Linear Regression in Python from Real Python.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Linear Regression in Python GÇô Real Python.pdf",
+                        "path": "notes/Machine Learning/Linear Regression in Python from Real Python.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Machine Learning Cheatsheet.pdf",
+                        "name": "Machine Learning 02 Linear Regression.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Machine Learning Cheatsheet.pdf",
+                        "path": "notes/Machine Learning/Machine Learning 02 Linear Regression.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Machine Learning Cheatsheet_NEW.pdf",
+                        "name": "Machine Learning Cheat Sheet Updated.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Machine Learning Cheatsheet_NEW.pdf",
+                        "path": "notes/Machine Learning/Machine Learning Cheat Sheet Updated.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Machine Learning Modelling in R.pdf",
+                        "name": "Machine Learning Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Machine Learning Modelling in R.pdf",
+                        "path": "notes/Machine Learning/Machine Learning Cheat Sheet.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Machine Learning Model Evaluation.pdf",
+                        "type": "file",
+                        "path": "notes/Machine Learning/Machine Learning Model Evaluation.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Machine Learning Modeling in R.pdf",
+                        "type": "file",
+                        "path": "notes/Machine Learning/Machine Learning Modeling in R.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Machine Learning Pros and Cons.pdf",
+                        "type": "file",
+                        "path": "notes/Machine Learning/Machine Learning Pros and Cons.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Machine Learning Questions.pdf",
+                        "type": "file",
+                        "path": "notes/Machine Learning/Machine Learning Questions.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Machine Learning Reference Guide.pdf",
+                        "type": "file",
+                        "path": "notes/Machine Learning/Machine Learning Reference Guide.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Machine Learning VIP Cheat Sheet.pdf",
+                        "type": "file",
+                        "path": "notes/Machine Learning/Machine Learning VIP Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -818,63 +956,27 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Mathemitcs of Neural Networks.pdf",
+                        "name": "Mathematics of Neural Networks.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Mathemitcs of Neural Networks.pdf",
+                        "path": "notes/Machine Learning/Mathematics of Neural Networks.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "ML God.pdf",
+                        "name": "MLR Reference.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/ML God.pdf",
+                        "path": "notes/Machine Learning/MLR Reference.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "ML interview questions.pdf",
+                        "name": "Multivariate Regression Analysis.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/ML interview questions.pdf",
+                        "path": "notes/Machine Learning/Multivariate Regression Analysis.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "ML PROS N CONS.pdf",
+                        "name": "Ng MLY 01 to 13.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/ML PROS N CONS.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "ML VIP Cheat Sheat.pdf",
-                        "type": "file",
-                        "path": "notes/Machine Learning/ML VIP Cheat Sheat.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "ML-02-linear-regression.pdf",
-                        "type": "file",
-                        "path": "notes/Machine Learning/ML-02-linear-regression.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "ML_AndrewNG.pdf",
-                        "type": "file",
-                        "path": "notes/Machine Learning/ML_AndrewNG.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "mlr.pdf",
-                        "type": "file",
-                        "path": "notes/Machine Learning/mlr.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "Mutivariate Regression Analysis.pdf",
-                        "type": "file",
-                        "path": "notes/Machine Learning/Mutivariate Regression Analysis.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "Ng-MLY01-13.pdf",
-                        "type": "file",
-                        "path": "notes/Machine Learning/Ng-MLY01-13.pdf",
+                        "path": "notes/Machine Learning/Ng MLY 01 to 13.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -884,33 +986,27 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Pytorch.pdf",
+                        "name": "PyTorch.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Pytorch.pdf",
+                        "path": "notes/Machine Learning/PyTorch.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Quick Reference Sheet - ML , DL , AI.pdf",
+                        "name": "Self Supervised Learning.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Quick Reference Sheet - ML , DL , AI.pdf",
+                        "path": "notes/Machine Learning/Self Supervised Learning.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Self-Supervised Learning.pdf",
+                        "name": "Statistics Machine Learning with Python Reference.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Self-Supervised Learning.pdf",
+                        "path": "notes/Machine Learning/Statistics Machine Learning with Python Reference.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Statistics Machine Learning Python.pdf",
+                        "name": "Statistics Machine Learning with Python.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Statistics Machine Learning Python.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "StatisticsMachineLearningPython.pdf",
-                        "type": "file",
-                        "path": "notes/Machine Learning/StatisticsMachineLearningPython.pdf",
+                        "path": "notes/Machine Learning/Statistics Machine Learning with Python.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -920,9 +1016,9 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Time series analysis in Python.pdf",
+                        "name": "Time Series Analysis in Python.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Time series analysis in Python.pdf",
+                        "path": "notes/Machine Learning/Time Series Analysis in Python.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -932,9 +1028,9 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Train_Test Split and Cross Validation.pdf",
+                        "name": "Train Test Split and Cross Validation.pdf",
                         "type": "file",
-                        "path": "notes/Machine Learning/Train_Test Split and Cross Validation.pdf",
+                        "path": "notes/Machine Learning/Train Test Split and Cross Validation.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -946,51 +1042,57 @@
                 ]
             },
             {
+                "name": "Machine Learning 1.pdf",
+                "type": "file",
+                "path": "notes/Machine Learning 1.pdf",
+                "ext": ".pdf"
+            },
+            {
                 "name": "Mathematics",
                 "type": "folder",
                 "path": "notes/Mathematics",
                 "children": [
                     {
-                        "name": "Algebra_Cheat_Sheet.pdf",
+                        "name": "Algebra Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Mathematics/Algebra_Cheat_Sheet.pdf",
+                        "path": "notes/Mathematics/Algebra Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "all_in_one_cheat_sheet_v2.6_web.pdf",
+                        "name": "All in One Cheat Sheet Version 2.6.pdf",
                         "type": "file",
-                        "path": "notes/Mathematics/all_in_one_cheat_sheet_v2.6_web.pdf",
+                        "path": "notes/Mathematics/All in One Cheat Sheet Version 2.6.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "CS229_Linear_Algebra.pdf",
+                        "name": "CS229 Linear Algebra.pdf",
                         "type": "file",
-                        "path": "notes/Mathematics/CS229_Linear_Algebra.pdf",
+                        "path": "notes/Mathematics/CS229 Linear Algebra.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "LinearAlgebra.pdf",
+                        "name": "Linear Algebra Mathematics Notes.pdf",
                         "type": "file",
-                        "path": "notes/Mathematics/LinearAlgebra.pdf",
+                        "path": "notes/Mathematics/Linear Algebra Mathematics Notes.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "vmls-slides.pdf",
+                        "name": "VMLS Slides.pdf",
                         "type": "file",
-                        "path": "notes/Mathematics/vmls-slides.pdf",
+                        "path": "notes/Mathematics/VMLS Slides.pdf",
                         "ext": ".pdf"
                     }
                 ]
             },
             {
-                "name": "Matlab",
+                "name": "MATLAB",
                 "type": "folder",
-                "path": "notes/Matlab",
+                "path": "notes/MATLAB",
                 "children": [
                     {
-                        "name": "matlab_guide.pdf",
+                        "name": "MATLAB Guide.pdf",
                         "type": "file",
-                        "path": "notes/Matlab/matlab_guide.pdf",
+                        "path": "notes/MATLAB/MATLAB Guide.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -1001,46 +1103,46 @@
                 "path": "notes/NLP",
                 "children": [
                     {
-                        "name": "A Practitioner's Guide to Natural Language Processing (Part I) GÇö Processing Understanding Text.pdf",
+                        "name": "A Practitioners Guide to Natural Language Processing Part 1 Processing and Understanding Text.pdf",
                         "type": "file",
-                        "path": "notes/NLP/A Practitioner's Guide to Natural Language Processing (Part I) GÇö Processing Understanding Text.pdf",
+                        "path": "notes/NLP/A Practitioners Guide to Natural Language Processing Part 1 Processing and Understanding Text.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Gentle Start to Natural Language Processing using Python.pdf",
+                        "name": "Gentle Start to Natural Language Processing Using Python.pdf",
                         "type": "file",
-                        "path": "notes/NLP/Gentle Start to Natural Language Processing using Python.pdf",
+                        "path": "notes/NLP/Gentle Start to Natural Language Processing Using Python.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Machine Learning, NLP_ Text Classification using scikit-learn, python and NLTK_.pdf",
+                        "name": "Machine Learning and NLP Text Classification with Scikit Learn and Python.pdf",
                         "type": "file",
-                        "path": "notes/NLP/Machine Learning, NLP_ Text Classification using scikit-learn, python and NLTK_.pdf",
+                        "path": "notes/NLP/Machine Learning and NLP Text Classification with Scikit Learn and Python.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Natural Language Processing is Fun! - Adam Geitgey - Medium.pdf",
+                        "name": "Natural Language Processing Is Fun by Adam Geitgey.pdf",
                         "type": "file",
-                        "path": "notes/NLP/Natural Language Processing is Fun! - Adam Geitgey - Medium.pdf",
+                        "path": "notes/NLP/Natural Language Processing Is Fun by Adam Geitgey.pdf",
                         "ext": ".pdf"
                     }
                 ]
             },
             {
-                "name": "Numpy",
+                "name": "NumPy",
                 "type": "folder",
-                "path": "notes/Numpy",
+                "path": "notes/NumPy",
                 "children": [
                     {
-                        "name": "100_numpy_exercises.pdf",
+                        "name": "100 NumPy Exercises.pdf",
                         "type": "file",
-                        "path": "notes/Numpy/100_numpy_exercises.pdf",
+                        "path": "notes/NumPy/100 NumPy Exercises.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "numpy_cheat_sheet.pdf",
+                        "name": "NumPy Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Numpy/numpy_cheat_sheet.pdf",
+                        "path": "notes/NumPy/NumPy Cheat Sheet.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -1051,27 +1153,21 @@
                 "path": "notes/Ordinary Differential Equations",
                 "children": [
                     {
-                        "name": "calculus.pdf",
+                        "name": "Calculus.pdf",
                         "type": "file",
-                        "path": "notes/Ordinary Differential Equations/calculus.pdf",
+                        "path": "notes/Ordinary Differential Equations/Calculus.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "cheatsheet-applications.pdf",
+                        "name": "Differential Equations Applications Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Ordinary Differential Equations/cheatsheet-applications.pdf",
+                        "path": "notes/Ordinary Differential Equations/Differential Equations Applications Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "cheatsheet-first-ode.pdf",
+                        "name": "First Order Differential Equations Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Ordinary Differential Equations/cheatsheet-first-ode.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "cheatsheet-second-ode.pdf",
-                        "type": "file",
-                        "path": "notes/Ordinary Differential Equations/cheatsheet-second-ode.pdf",
+                        "path": "notes/Ordinary Differential Equations/First Order Differential Equations Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -1081,15 +1177,21 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "linear-algebra.pdf",
+                        "name": "Linear Algebra Differential Equations Notes.pdf",
                         "type": "file",
-                        "path": "notes/Ordinary Differential Equations/linear-algebra.pdf",
+                        "path": "notes/Ordinary Differential Equations/Linear Algebra Differential Equations Notes.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "trigonometry.pdf",
+                        "name": "Second Order Differential Equations Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Ordinary Differential Equations/trigonometry.pdf",
+                        "path": "notes/Ordinary Differential Equations/Second Order Differential Equations Cheat Sheet.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Trigonometry.pdf",
+                        "type": "file",
+                        "path": "notes/Ordinary Differential Equations/Trigonometry.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -1100,33 +1202,33 @@
                 "path": "notes/Pandas",
                 "children": [
                     {
-                        "name": "10 Python Pandas tricks that make your work more efficient.pdf",
+                        "name": "10 Python Pandas Tricks for More Efficient Work.pdf",
                         "type": "file",
-                        "path": "notes/Pandas/10 Python Pandas tricks that make your work more efficient.pdf",
+                        "path": "notes/Pandas/10 Python Pandas Tricks for More Efficient Work.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "MANIPULATING DATAFRAMES WITH PANDAS.pdf",
+                        "name": "Manipulating DataFrames with Pandas.pdf",
                         "type": "file",
-                        "path": "notes/Pandas/MANIPULATING DATAFRAMES WITH PANDAS.pdf",
+                        "path": "notes/Pandas/Manipulating DataFrames with Pandas.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "pandas-10min.pdf",
+                        "name": "Pandas 10 Minute Guide.pdf",
                         "type": "file",
-                        "path": "notes/Pandas/pandas-10min.pdf",
+                        "path": "notes/Pandas/Pandas 10 Minute Guide.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "pandas_cheat_sheet.pdf",
+                        "name": "Pandas Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/Pandas/pandas_cheat_sheet.pdf",
+                        "path": "notes/Pandas/Pandas Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Reading and Writing data with PANDAS.pdf",
+                        "name": "Reading and Writing Data with Pandas.pdf",
                         "type": "file",
-                        "path": "notes/Pandas/Reading and Writing data with PANDAS.pdf",
+                        "path": "notes/Pandas/Reading and Writing Data with Pandas.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -1143,15 +1245,15 @@
                 "path": "notes/Python",
                 "children": [
                     {
-                        "name": "A guide to Face Detection in Python - Towards Data Science.pdf",
+                        "name": "A Guide to Face Detection in Python Towards Data Science.pdf",
                         "type": "file",
-                        "path": "notes/Python/A guide to Face Detection in Python - Towards Data Science.pdf",
+                        "path": "notes/Python/A Guide to Face Detection in Python Towards Data Science.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "DataWrangling.pdf",
+                        "name": "Data Wrangling.pdf",
                         "type": "file",
-                        "path": "notes/Python/DataWrangling.pdf",
+                        "path": "notes/Python/Data Wrangling.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -1161,57 +1263,69 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "How to scrape websites with Python and BeautifulSoup.pdf",
+                        "name": "How to Scrape Websites with Python and Beautiful Soup.pdf",
                         "type": "file",
-                        "path": "notes/Python/How to scrape websites with Python and BeautifulSoup.pdf",
+                        "path": "notes/Python/How to Scrape Websites with Python and Beautiful Soup.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "How to Use Python lambda Functions GÇô Real Python.pdf",
+                        "name": "How to Use Python Lambda Functions from Real Python.pdf",
                         "type": "file",
-                        "path": "notes/Python/How to Use Python lambda Functions GÇô Real Python.pdf",
+                        "path": "notes/Python/How to Use Python Lambda Functions from Real Python.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Identify Top Topics using Word Cloud - Towards Data Science.pdf",
+                        "name": "Identify Top Topics Using Word Cloud Towards Data Science.pdf",
                         "type": "file",
-                        "path": "notes/Python/Identify Top Topics using Word Cloud - Towards Data Science.pdf",
+                        "path": "notes/Python/Identify Top Topics Using Word Cloud Towards Data Science.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Interview Questions.pdf",
+                        "name": "Learning Python from Zero to Hero by freeCodeCamp.pdf",
                         "type": "file",
-                        "path": "notes/Python/Interview Questions.pdf",
+                        "path": "notes/Python/Learning Python from Zero to Hero by freeCodeCamp.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Learning Python_ From Zero to Hero - freeCodeCamp.org - Medium.pdf",
+                        "name": "NumPy for Data Science from DataCamp.pdf",
                         "type": "file",
-                        "path": "notes/Python/Learning Python_ From Zero to Hero - freeCodeCamp.org - Medium.pdf",
+                        "path": "notes/Python/NumPy for Data Science from DataCamp.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "numpy.pdf",
+                        "name": "NumPy.pdf",
                         "type": "file",
-                        "path": "notes/Python/numpy.pdf",
+                        "path": "notes/Python/NumPy.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "NumpyForDataScieceDataCamp.pdf",
+                        "name": "OCR Reference.pdf",
                         "type": "file",
-                        "path": "notes/Python/NumpyForDataScieceDataCamp.pdf",
+                        "path": "notes/Python/OCR Reference.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "OCR.pdf",
+                        "name": "Pandas.pdf",
                         "type": "file",
-                        "path": "notes/Python/OCR.pdf",
+                        "path": "notes/Python/Pandas.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "pandas.pdf",
+                        "name": "Python Basics.pdf",
                         "type": "file",
-                        "path": "notes/Python/pandas.pdf",
+                        "path": "notes/Python/Python Basics.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Python Cheat Sheet.pdf",
+                        "type": "file",
+                        "path": "notes/Python/Python Cheat Sheet.pdf",
+                        "ext": ".pdf"
+                    },
+                    {
+                        "name": "Python Cheat Sheets for Data Science.pdf",
+                        "type": "file",
+                        "path": "notes/Python/Python Cheat Sheets for Data Science.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -1221,66 +1335,78 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Python Interview Questions.pdf",
+                        "name": "Python for Data Science Python Notes.pdf",
                         "type": "file",
-                        "path": "notes/Python/Python Interview Questions.pdf",
+                        "path": "notes/Python/Python for Data Science Python Notes.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Python Print function.pdf",
+                        "name": "Python Interview Questions Collection.pdf",
                         "type": "file",
-                        "path": "notes/Python/Python Print function.pdf",
+                        "path": "notes/Python/Python Interview Questions Collection.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "python-cheatsheets-ds.pdf",
+                        "name": "Python Interview Questions General.pdf",
                         "type": "file",
-                        "path": "notes/Python/python-cheatsheets-ds.pdf",
+                        "path": "notes/Python/Python Interview Questions General.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "python_basics.pdf",
+                        "name": "Python Notes for Professionals.pdf",
                         "type": "file",
-                        "path": "notes/Python/python_basics.pdf",
+                        "path": "notes/Python/Python Notes for Professionals.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "Python_cheatsheet.pdf",
+                        "name": "Python Print Function Guide.pdf",
                         "type": "file",
-                        "path": "notes/Python/Python_cheatsheet.pdf",
+                        "path": "notes/Python/Python Print Function Guide.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "PythonForDataScience.pdf",
+                        "name": "spaCy Reference Guide.pdf",
                         "type": "file",
-                        "path": "notes/Python/PythonForDataScience.pdf",
+                        "path": "notes/Python/spaCy Reference Guide.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "PythonNotesForProfessionals.pdf",
+                        "name": "Ultimate Guide to Speech Recognition with Python.pdf",
                         "type": "file",
-                        "path": "notes/Python/PythonNotesForProfessionals.pdf",
+                        "path": "notes/Python/Ultimate Guide to Speech Recognition with Python.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "spaCy.pdf",
+                        "name": "Web Scraping Guide.pdf",
                         "type": "file",
-                        "path": "notes/Python/spaCy.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "Ultimate Guide To Speech Recognition With Python.pdf",
-                        "type": "file",
-                        "path": "notes/Python/Ultimate Guide To Speech Recognition With Python.pdf",
-                        "ext": ".pdf"
-                    },
-                    {
-                        "name": "web scrapping.pdf",
-                        "type": "file",
-                        "path": "notes/Python/web scrapping.pdf",
+                        "path": "notes/Python/Web Scraping Guide.pdf",
                         "ext": ".pdf"
                     }
                 ]
+            },
+            {
+                "name": "Python for Beginners.pdf",
+                "type": "file",
+                "path": "notes/Python for Beginners.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "Python Interview Questions and Answers.pdf",
+                "type": "file",
+                "path": "notes/Python Interview Questions and Answers.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "Python Reference Guide.pdf",
+                "type": "file",
+                "path": "notes/Python Reference Guide.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "Python Tutorial with Code Examples.pdf",
+                "type": "file",
+                "path": "notes/Python Tutorial with Code Examples.pdf",
+                "ext": ".pdf"
             },
             {
                 "name": "R Cheat Sheet",
@@ -1288,9 +1414,9 @@
                 "path": "notes/R Cheat Sheet",
                 "children": [
                     {
-                        "name": "basicR.pdf",
+                        "name": "Basic R Guide.pdf",
                         "type": "file",
-                        "path": "notes/R Cheat Sheet/basicR.pdf",
+                        "path": "notes/R Cheat Sheet/Basic R Guide.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -1300,15 +1426,15 @@
                         "ext": ".pdf"
                     },
                     {
-                        "name": "R-reference-card.pdf",
+                        "name": "R Reference Card.pdf",
                         "type": "file",
-                        "path": "notes/R Cheat Sheet/R-reference-card.pdf",
+                        "path": "notes/R Cheat Sheet/R Reference Card.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "shiny-cheatsheet.pdf",
+                        "name": "Shiny Cheatsheet.pdf",
                         "type": "file",
-                        "path": "notes/R Cheat Sheet/shiny-cheatsheet.pdf",
+                        "path": "notes/R Cheat Sheet/Shiny Cheatsheet.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -1319,15 +1445,15 @@
                 "path": "notes/Scala",
                 "children": [
                     {
-                        "name": "scala-quick-reference.pdf",
+                        "name": "Scala by Example.pdf",
                         "type": "file",
-                        "path": "notes/Scala/scala-quick-reference.pdf",
+                        "path": "notes/Scala/Scala by Example.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "ScalaByExample.pdf",
+                        "name": "Scala Quick Reference.pdf",
                         "type": "file",
-                        "path": "notes/Scala/ScalaByExample.pdf",
+                        "path": "notes/Scala/Scala Quick Reference.pdf",
                         "ext": ".pdf"
                     }
                 ]
@@ -1338,24 +1464,36 @@
                 "path": "notes/SQL",
                 "children": [
                     {
-                        "name": "SQL for DS.pdf",
+                        "name": "SQL Cheat Sheet.pdf",
                         "type": "file",
-                        "path": "notes/SQL/SQL for DS.pdf",
+                        "path": "notes/SQL/SQL Cheat Sheet.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "SQL-cheat-sheet.pdf",
+                        "name": "SQL for Data Science.pdf",
                         "type": "file",
-                        "path": "notes/SQL/SQL-cheat-sheet.pdf",
+                        "path": "notes/SQL/SQL for Data Science.pdf",
                         "ext": ".pdf"
                     },
                     {
-                        "name": "SQL.pdf",
+                        "name": "SQL Fundamentals.pdf",
                         "type": "file",
-                        "path": "notes/SQL/SQL.pdf",
+                        "path": "notes/SQL/SQL Fundamentals.pdf",
                         "ext": ".pdf"
                     }
                 ]
+            },
+            {
+                "name": "SQL Interview Questions and Answers.pdf",
+                "type": "file",
+                "path": "notes/SQL Interview Questions and Answers.pdf",
+                "ext": ".pdf"
+            },
+            {
+                "name": "SQL Reference Guide.pdf",
+                "type": "file",
+                "path": "notes/SQL Reference Guide.pdf",
+                "ext": ".pdf"
             },
             {
                 "name": "Statistics",
@@ -1363,9 +1501,9 @@
                 "path": "notes/Statistics",
                 "children": [
                     {
-                        "name": "cheatsheet-statistics.pdf",
+                        "name": "Statistics Cheat Sheet Reference.pdf",
                         "type": "file",
-                        "path": "notes/Statistics/cheatsheet-statistics.pdf",
+                        "path": "notes/Statistics/Statistics Cheat Sheet Reference.pdf",
                         "ext": ".pdf"
                     },
                     {
@@ -1377,159 +1515,15 @@
                 ]
             },
             {
-                "name": "217 MACHINE LEARNING PROJECTS.pdf",
+                "name": "Statistics Notes.pdf",
                 "type": "file",
-                "path": "notes/217 MACHINE LEARNING PROJECTS.pdf",
+                "path": "notes/Statistics Notes.pdf",
                 "ext": ".pdf"
             },
             {
-                "name": "600 MACHINE LEARNING REAL WORLD PROJECTS.pdf",
+                "name": "Top 50 OOP Interview Questions and Answers.pdf",
                 "type": "file",
-                "path": "notes/600 MACHINE LEARNING REAL WORLD PROJECTS.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "90 Data Science Roadmap.pdf",
-                "type": "file",
-                "path": "notes/90 Data Science Roadmap.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "A Tutorial for GitHub.pdf",
-                "type": "file",
-                "path": "notes/A Tutorial for GitHub.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "BASICS OF STATISTICS.pdf",
-                "type": "file",
-                "path": "notes/BASICS OF STATISTICS.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "Data Science Interview Questions.pdf",
-                "type": "file",
-                "path": "notes/Data Science Interview Questions.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "DSA interview questions .pdf",
-                "type": "file",
-                "path": "notes/DSA interview questions .pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "EDA .pdf",
-                "type": "file",
-                "path": "notes/EDA .pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "Excel Formulas.pdf",
-                "type": "file",
-                "path": "notes/Excel Formulas.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "Hiring Agencies & Job Boards by Zubair Pradhan.pdf",
-                "type": "file",
-                "path": "notes/Hiring Agencies & Job Boards by Zubair Pradhan.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "HR interview Q & A.pdf",
-                "type": "file",
-                "path": "notes/HR interview Q & A.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "INTERMEDIATE PYTHON NOTES.pdf",
-                "type": "file",
-                "path": "notes/INTERMEDIATE PYTHON NOTES.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "Interview Question & Answers.pdf",
-                "type": "file",
-                "path": "notes/Interview Question & Answers.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "LINEAR ALGEBRA FOR MACHINE LEARNING.pdf",
-                "type": "file",
-                "path": "notes/LINEAR ALGEBRA FOR MACHINE LEARNING.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "MACHINE LEARNING-1.pdf",
-                "type": "file",
-                "path": "notes/MACHINE LEARNING-1.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "notes-index.json",
-                "type": "file",
-                "path": "notes/notes-index.json",
-                "ext": ".json"
-            },
-            {
-                "name": "Python 100 Programs.pdf",
-                "type": "file",
-                "path": "notes/Python 100 Programs.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "Python for beginners .pdf",
-                "type": "file",
-                "path": "notes/Python for beginners .pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "Python interview Q & A.pdf",
-                "type": "file",
-                "path": "notes/Python interview Q & A.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "PYTHON TUTORIAL (CODES).pdf",
-                "type": "file",
-                "path": "notes/PYTHON TUTORIAL (CODES).pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "Python.pdf",
-                "type": "file",
-                "path": "notes/Python.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "SQL interview Q & A.pdf",
-                "type": "file",
-                "path": "notes/SQL interview Q & A.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "SQL.pdf",
-                "type": "file",
-                "path": "notes/SQL.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "STATISTICS NOTES.pdf",
-                "type": "file",
-                "path": "notes/STATISTICS NOTES.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "Top 50 OOPS Interview Questions and Answers!!.pdf",
-                "type": "file",
-                "path": "notes/Top 50 OOPS Interview Questions and Answers!!.pdf",
-                "ext": ".pdf"
-            },
-            {
-                "name": "Updated_Indian_IT_Companies_Placement_Sheet_With_High_Paying.pdf",
-                "type": "file",
-                "path": "notes/Updated_Indian_IT_Companies_Placement_Sheet_With_High_Paying.pdf",
+                "path": "notes/Top 50 OOP Interview Questions and Answers.pdf",
                 "ext": ".pdf"
             }
         ]

@@ -454,11 +454,12 @@ function initializePage() {
     initializeIconSideReveal();
     initializeRightSidebar();
     initializeTopControlsReveal();
+    initializeAssistantHint();
     initializeSectionTitlesWave();
     initializeBlogs();
     initializeCertificationsSlider();
     initializeGameHub();
-    initializeCosmicClock();
+    initializeOnlineCompiler();
     initializeCoursesExplorer();
     initializeProjectFilters();
 }
@@ -483,6 +484,50 @@ function initializeTopControlsReveal() {
             if (topNav) topNav.classList.add('is-revealed');
         }, 120);
     }, 150);
+}
+
+function initializeAssistantHint() {
+    const hint = byId('assistantHint');
+    const message = hint && hint.querySelector('.assistant-hint-message');
+    const assistantButton = byId('agent-nav-btn');
+    if (!hint || !message || !assistantButton) return;
+
+    const text = message.dataset.message || '';
+    const prefersReducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let revealTimer;
+    let hideTimer;
+    let typingTimer;
+
+    function dismissHint() {
+        clearTimeout(revealTimer);
+        clearTimeout(hideTimer);
+        clearInterval(typingTimer);
+        hint.classList.remove('is-visible');
+        hint.setAttribute('aria-hidden', 'true');
+        assistantButton.classList.remove('assistant-hint-target');
+    }
+
+    assistantButton.addEventListener('click', dismissHint);
+
+    revealTimer = setTimeout(() => {
+        hint.setAttribute('aria-hidden', 'false');
+        hint.classList.add('is-visible');
+        assistantButton.classList.add('assistant-hint-target');
+        hideTimer = setTimeout(dismissHint, 5000);
+
+        if (prefersReducedMotion) {
+            message.textContent = text;
+            return;
+        }
+
+        let visibleCharacters = 0;
+        typingTimer = setInterval(() => {
+            visibleCharacters += 1;
+            message.textContent = text.slice(0, visibleCharacters);
+            if (visibleCharacters >= text.length) clearInterval(typingTimer);
+        }, 28);
+    }, prefersReducedMotion ? 250 : 1300);
 }
 
 /* ========================================================================== */
@@ -545,11 +590,11 @@ function initializeHeaderDropdown() {
         });
     }
 
-    const footerClockBtn = byId('footer-clock-btn');
-    if (footerClockBtn) {
-        footerClockBtn.addEventListener('click', (e) => {
+    const footerCompilerBtn = byId('footer-compiler-btn');
+    if (footerCompilerBtn) {
+        footerCompilerBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            openCosmicClockPopup();
+            openOnlineCompiler();
         });
     }
 }
@@ -1938,392 +1983,6 @@ function handleOutsideClick(event) {
     }
 }
 
-/* ========================================================================== */
-/* 15.5) Cosmic Clock Popup */
-/* ========================================================================== */
-
-const COSMIC_CLOCK = {
-    overlay: null,
-    popup: null,
-    closeBtn: null,
-    sidebarIcon: null,
-    initialized: false,
-    start: null,
-    stop: null
-};
-
-function initializeCosmicClock() {
-    COSMIC_CLOCK.overlay = byId('cosmicClockOverlay');
-    COSMIC_CLOCK.popup = byId('cosmicClockPopup');
-    COSMIC_CLOCK.closeBtn = byId('cosmicClockCloseBtn');
-    COSMIC_CLOCK.sidebarIcon = document.querySelector('.right-sidebar [data-action="cosmic-clock"]');
-
-    if (!COSMIC_CLOCK.overlay || !COSMIC_CLOCK.popup) return;
-    if (COSMIC_CLOCK.initialized) return;
-
-    const root = COSMIC_CLOCK.popup.querySelector('.cosmic-clock-root');
-    const engine = createCosmicClockEngine(root, COSMIC_CLOCK.popup);
-    COSMIC_CLOCK.start = engine.start;
-    COSMIC_CLOCK.stop = engine.stop;
-
-    if (COSMIC_CLOCK.closeBtn) {
-        COSMIC_CLOCK.closeBtn.addEventListener('click', () => closeCosmicClockPopup());
-    }
-
-    COSMIC_CLOCK.overlay.addEventListener('click', (e) => {
-        if (e.target === COSMIC_CLOCK.overlay) closeCosmicClockPopup();
-    });
-
-    COSMIC_CLOCK.initialized = true;
-}
-
-function openCosmicClockPopup() {
-    initializeCosmicClock();
-    if (!COSMIC_CLOCK.overlay) return;
-
-    COSMIC_CLOCK.overlay.classList.add('show');
-    COSMIC_CLOCK.overlay.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('freeze-scroll');
-    if (COSMIC_CLOCK.sidebarIcon) COSMIC_CLOCK.sidebarIcon.classList.add('is-active');
-    if (typeof COSMIC_CLOCK.start === 'function') COSMIC_CLOCK.start();
-}
-
-function closeCosmicClockPopup() {
-    if (!COSMIC_CLOCK.overlay) return;
-
-    COSMIC_CLOCK.overlay.classList.remove('show');
-    COSMIC_CLOCK.overlay.setAttribute('aria-hidden', 'true');
-    const gamesOpen = byId('gamesOverlay') && byId('gamesOverlay').classList.contains('show');
-    if (!gamesOpen) document.body.classList.remove('freeze-scroll');
-    if (COSMIC_CLOCK.sidebarIcon) COSMIC_CLOCK.sidebarIcon.classList.remove('is-active');
-    if (typeof COSMIC_CLOCK.stop === 'function') COSMIC_CLOCK.stop();
-}
-
-function createCosmicClockEngine(root, popup) {
-    if (!root || !popup) return { start() { }, stop() { } };
-
-    const canvas = root.querySelector('#canvas');
-    const tooltip = root.querySelector('#tooltip');
-    const currentTimeEl = root.querySelector('#current-time');
-    const currentDateEl = root.querySelector('#current-date');
-    if (!canvas || !tooltip || !currentTimeEl || !currentDateEl) {
-        return { start() { }, stop() { } };
-    }
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return { start() { }, stop() { } };
-
-    let width = canvas.width = popup.clientWidth;
-    let height = canvas.height = popup.clientHeight;
-    let centerX = width / 2;
-    let centerY = height / 2;
-    let speedMultiplier = 1;
-    let running = false;
-    let rafId = null;
-    let lastFrameTimestamp = 0;
-    let simulatedTime = new Date();
-
-    const rings = [
-        { name: 'Seconds', color: '#ef4444', divisions: 60, radius: 45, thickness: 4, labels: Array.from({ length: 60 }, (_, i) => i % 10 === 0 ? i.toString() : ''), labelInterval: 10, getValue: (d) => d.getSeconds() + d.getMilliseconds() / 1000, maxValue: 60 },
-        { name: 'Minutes', color: '#f59e0b', divisions: 60, radius: 65, thickness: 5, labels: Array.from({ length: 60 }, (_, i) => i % 10 === 0 ? i.toString() : ''), labelInterval: 10, getValue: (d) => d.getMinutes() + d.getSeconds() / 60, maxValue: 60 },
-        { name: 'Hours', color: '#06b6d4', divisions: 24, radius: 88, thickness: 6, labels: Array.from({ length: 24 }, (_, i) => i % 3 === 0 ? i.toString().padStart(2, '0') : ''), labelInterval: 3, getValue: (d) => d.getHours() + d.getMinutes() / 60, maxValue: 24 },
-        { name: 'Day of Week', color: '#10b981', divisions: 7, radius: 115, thickness: 10, labels: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], labelInterval: 1, getValue: (d) => d.getDay() + d.getHours() / 24, maxValue: 7 },
-        { name: 'Week', color: '#8b5cf6', divisions: 52, radius: 145, thickness: 7, labels: Array.from({ length: 52 }, (_, i) => (i + 1) % 4 === 0 ? `${i + 1}` : ''), labelInterval: 4, getValue: (d) => getWeekOfYear(d), maxValue: 52 },
-        { name: 'Month', color: '#ec4899', divisions: 12, radius: 178, thickness: 12, labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], labelInterval: 1, getValue: (d) => d.getMonth() + d.getDate() / getDaysInMonth(d), maxValue: 12 },
-        { name: 'Quarter', color: '#3b82f6', divisions: 4, radius: 215, thickness: 10, labels: ['Q1', 'Q2', 'Q3', 'Q4'], labelInterval: 1, getValue: (d) => Math.floor(d.getMonth() / 3) + (d.getMonth() % 3 + d.getDate() / getDaysInMonth(d)) / 3, maxValue: 4 },
-        { name: 'Season', color: '#14b8a6', divisions: 4, radius: 248, thickness: 12, labels: ['Winter', 'Spring', 'Summer', 'Autumn'], labelInterval: 1, getValue: (d) => getSeasonValue(d), maxValue: 4, seasonColors: ['#64748b', '#22c55e', '#eab308', '#f97316'] },
-        { name: 'Year', color: '#f97316', divisions: 12, radius: 285, thickness: 8, labels: [], labelInterval: 12, getValue: (d) => { const start = new Date(d.getFullYear(), 0, 1); const end = new Date(d.getFullYear() + 1, 0, 1); return ((d - start) / (end - start)) * 12; }, maxValue: 12, showPercentage: true }
-    ];
-
-    function handleResize() {
-        width = canvas.width = popup.clientWidth;
-        height = canvas.height = popup.clientHeight;
-        centerX = width / 2;
-        centerY = height / 2;
-    }
-    window.addEventListener('resize', handleResize, { passive: true });
-
-    function getWeekOfYear(date) {
-        const start = new Date(date.getFullYear(), 0, 1);
-        const diff = date - start;
-        const oneWeek = 604800000;
-        return Math.floor(diff / oneWeek) + (date.getDay() + date.getHours() / 24) / 7;
-    }
-
-    function getDaysInMonth(date) {
-        return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
-    }
-
-    function getSeasonValue(date) {
-        const month = date.getMonth();
-        const day = date.getDate();
-        if ((month === 11 && day >= 21) || month === 0 || month === 1 || (month === 2 && day < 20)) {
-            if (month === 11) return (day - 21) / 31 * 0.25;
-            if (month === 0) return 0.25 + day / 31 * 0.25;
-            if (month === 1) return 0.5 + day / 28 * 0.25;
-            return 0.75 + day / 20 * 0.25;
-        } else if ((month === 2 && day >= 20) || month === 3 || month === 4 || (month === 5 && day < 21)) {
-            if (month === 2) return 1 + (day - 20) / 12 * 0.25;
-            if (month === 3) return 1.25 + day / 30 * 0.25;
-            if (month === 4) return 1.5 + day / 31 * 0.25;
-            return 1.75 + day / 21 * 0.25;
-        } else if ((month === 5 && day >= 21) || month === 6 || month === 7 || (month === 8 && day < 22)) {
-            if (month === 5) return 2 + (day - 21) / 10 * 0.25;
-            if (month === 6) return 2.25 + day / 31 * 0.25;
-            if (month === 7) return 2.5 + day / 31 * 0.25;
-            return 2.75 + day / 22 * 0.25;
-        }
-        if (month === 8) return 3 + (day - 22) / 9 * 0.25;
-        if (month === 9) return 3.25 + day / 31 * 0.25;
-        if (month === 10) return 3.5 + day / 30 * 0.25;
-        return 3.75 + day / 21 * 0.25;
-    }
-
-    function drawRing(ring, value) {
-        const { radius, thickness, divisions, color, labels, labelInterval, seasonColors, showPercentage } = ring;
-        const baseRadius = Math.min(width, height) * 0.42 * (radius / 285);
-
-        for (let i = 0; i < divisions; i++) {
-            const startAngle = (i / divisions) * Math.PI * 2 - Math.PI / 2;
-            const endAngle = ((i + 1) / divisions) * Math.PI * 2 - Math.PI / 2;
-
-            let segmentColor = color;
-            if (seasonColors) segmentColor = seasonColors[i];
-
-            const segmentMidpoint = i + 0.5;
-            const isBeforeCurrent = segmentMidpoint < value;
-            const isCurrent = value >= i && value < i + 1;
-
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, baseRadius, startAngle, endAngle);
-
-            if (isBeforeCurrent) {
-                ctx.strokeStyle = segmentColor;
-            } else if (isCurrent) {
-                const partialEnd = startAngle + ((value - i) / 1) * (endAngle - startAngle);
-                ctx.strokeStyle = `${segmentColor}33`;
-                ctx.lineWidth = thickness;
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.arc(centerX, centerY, baseRadius, startAngle, partialEnd);
-                ctx.strokeStyle = segmentColor;
-            } else {
-                ctx.strokeStyle = `${segmentColor}22`;
-            }
-
-            ctx.lineWidth = isCurrent ? thickness * 1.1 : thickness;
-            ctx.lineCap = 'butt';
-            ctx.stroke();
-        }
-
-        if (labels.some((l) => l)) {
-            ctx.font = `400 ${Math.max(6, thickness * 0.45)}px Inter, sans-serif`;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-
-            for (let i = 0; i < divisions; i++) {
-                if (i % labelInterval === 0 && labels[i]) {
-                    const angle = ((i + 0.5) / divisions) * Math.PI * 2 - Math.PI / 2;
-                    const labelRadius = baseRadius + thickness / 2 + 10;
-                    const x = centerX + Math.cos(angle) * labelRadius;
-                    const y = centerY + Math.sin(angle) * labelRadius;
-
-                    ctx.save();
-                    ctx.translate(x, y);
-                    let textAngle = angle + Math.PI / 2;
-                    if (angle > 0 && angle < Math.PI) textAngle += Math.PI;
-                    ctx.rotate(textAngle);
-
-                    ctx.fillStyle = value >= i && value < i + 1 ? '#fff' : 'rgba(255,255,255,0.25)';
-                    ctx.fillText(labels[i], 0, 0);
-                    ctx.restore();
-                }
-            }
-        }
-
-        const indicatorAngle = (value / ring.maxValue) * Math.PI * 2 - Math.PI / 2;
-        ctx.beginPath();
-        ctx.arc(
-            centerX + Math.cos(indicatorAngle) * baseRadius,
-            centerY + Math.sin(indicatorAngle) * baseRadius,
-            thickness / 2 + 1, 0, Math.PI * 2
-        );
-        ctx.fillStyle = '#fff';
-        ctx.fill();
-
-        if (showPercentage) {
-            const percentage = Math.round((value / ring.maxValue) * 100);
-            ctx.font = '500 10px Inter, sans-serif';
-            ctx.fillStyle = color;
-            ctx.textAlign = 'center';
-            ctx.fillText(`${percentage}%`, centerX, centerY + baseRadius + thickness + 16);
-        }
-    }
-
-    function drawCenter() {
-        const hubRadius = Math.min(width, height) * 0.024;
-
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, hubRadius, 0, Math.PI * 2);
-        ctx.fillStyle = '#0a0a0a';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.font = '500 11px Inter, sans-serif';
-        ctx.fillStyle = '#fff';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(simulatedTime.getFullYear(), centerX, centerY);
-    }
-
-    function updateTimeDisplay() {
-        currentTimeEl.textContent = simulatedTime.toLocaleTimeString('en-US', { hour12: false });
-        currentDateEl.textContent = simulatedTime.toLocaleDateString('en-US', {
-            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-        });
-    }
-
-    function frame(timestamp) {
-        if (!running) return;
-        ctx.clearRect(0, 0, width, height);
-
-        if (!lastFrameTimestamp) lastFrameTimestamp = timestamp;
-        const deltaMs = Math.max(0, Math.min(1000, timestamp - lastFrameTimestamp));
-        lastFrameTimestamp = timestamp;
-
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.012)';
-        for (let x = 50; x < width; x += 50) {
-            for (let y = 50; y < height; y += 50) {
-                ctx.beginPath();
-                ctx.arc(x, y, 1, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        for (let i = rings.length - 1; i >= 0; i--) {
-            drawRing(rings[i], rings[i].getValue(simulatedTime));
-        }
-        drawCenter();
-
-        if (speedMultiplier === 1) {
-            simulatedTime = new Date();
-        } else {
-            simulatedTime = new Date(simulatedTime.getTime() + deltaMs * speedMultiplier);
-        }
-
-        updateTimeDisplay();
-        rafId = requestAnimationFrame(frame);
-    }
-
-    root.querySelectorAll('.control-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            root.querySelectorAll('.control-btn').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            speedMultiplier = parseInt(btn.dataset.speed, 10);
-            if (speedMultiplier === 1) simulatedTime = new Date();
-        });
-    });
-
-    let clockMouseRaf = null;
-    canvas.addEventListener('mousemove', (e) => {
-        if (clockMouseRaf) return;
-        const clientX = e.clientX;
-        const clientY = e.clientY;
-        clockMouseRaf = requestAnimationFrame(() => {
-            clockMouseRaf = null;
-            const rect = canvas.getBoundingClientRect();
-            const x = clientX - rect.left;
-            const y = clientY - rect.top;
-            const rootRect = root.getBoundingClientRect();
-
-            function placeTooltipNearCursor() {
-                const offset = 12;
-                const tooltipW = tooltip.offsetWidth || 240;
-                const tooltipH = tooltip.offsetHeight || 100;
-                const pad = 8;
-
-                let left = (clientX - rootRect.left) + offset;
-                let top = (clientY - rootRect.top) + offset;
-
-                if (left + tooltipW > rootRect.width - pad) {
-                    left = (clientX - rootRect.left) - tooltipW - offset;
-                }
-                if (top + tooltipH > rootRect.height - pad) {
-                    top = (clientY - rootRect.top) - tooltipH - offset;
-                }
-
-                left = Math.max(pad, Math.min(left, rootRect.width - tooltipW - pad));
-                top = Math.max(pad, Math.min(top, rootRect.height - tooltipH - pad));
-
-                tooltip.style.left = `${left}px`;
-                tooltip.style.top = `${top}px`;
-            }
-
-            const dx = x - centerX;
-            const dy = y - centerY;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            let hoveredRing = null;
-            for (const ring of rings) {
-                const baseRadius = Math.min(width, height) * 0.42 * (ring.radius / 285);
-                if (Math.abs(distance - baseRadius) < ring.thickness) {
-                    hoveredRing = ring;
-                    break;
-                }
-            }
-
-            if (hoveredRing) {
-                const angle = Math.atan2(dy, dx) + Math.PI / 2;
-                const normalizedAngle = angle < 0 ? angle + Math.PI * 2 : angle;
-                const segmentIndex = Math.floor((normalizedAngle / (Math.PI * 2)) * hoveredRing.divisions);
-                const label = hoveredRing.fullLabels ? hoveredRing.fullLabels[segmentIndex] : hoveredRing.labels[segmentIndex];
-
-                tooltip.style.display = 'block';
-                tooltip.innerHTML = `
-                        <h3>${hoveredRing.name}</h3>
-                        <div class="detail">${label || `Segment ${segmentIndex + 1}`}</div>
-                        <div class="detail" style="color:${hoveredRing.color}">${segmentIndex + 1} of ${hoveredRing.divisions}</div>
-                    `;
-                placeTooltipNearCursor();
-                canvas.style.cursor = 'default';
-            } else {
-                tooltip.style.display = 'none';
-                canvas.style.cursor = 'default';
-            }
-        });
-    });
-
-    canvas.addEventListener('mouseleave', () => {
-        tooltip.style.display = 'none';
-        canvas.style.cursor = 'default';
-    });
-
-    return {
-        start() {
-            if (running) return;
-            handleResize();
-            simulatedTime = new Date();
-            lastFrameTimestamp = performance.now();
-            updateTimeDisplay();
-            running = true;
-            rafId = requestAnimationFrame(frame);
-        },
-        stop() {
-            running = false;
-            if (rafId) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-            }
-            lastFrameTimestamp = 0;
-            tooltip.style.display = 'none';
-            canvas.style.cursor = 'default';
-        }
-    };
-}
-
 const COURSES_EXPLORER = {
     overlay: null,
     modal: null,
@@ -2418,8 +2077,7 @@ function closeCoursesExplorer() {
     if (COURSES_EXPLORER.sidebarIcon) COURSES_EXPLORER.sidebarIcon.classList.remove('is-active');
 
     const gamesOpen = byId('gamesOverlay') && byId('gamesOverlay').classList.contains('show');
-    const cosmicOpen = byId('cosmicClockOverlay') && byId('cosmicClockOverlay').classList.contains('show');
-    if (!gamesOpen && !cosmicOpen) document.body.classList.remove('freeze-scroll');
+    if (!gamesOpen) document.body.classList.remove('freeze-scroll');
 
     COURSES_EXPLORER.loadingEl.classList.remove('show');
     COURSES_EXPLORER.pdfViewer.src = 'about:blank';
@@ -2782,17 +2440,17 @@ function markdownToCoursesHtml(markdownText) {
 // Close open popups on Escape key for accessibility and consistency
 function handleGlobalKeyDown(e) {
     if (e.key !== 'Escape') return;
+    const compilerOverlay = byId('compilerOverlay');
     const coursesOverlay = byId('coursesOverlay');
-    const cosmicClockOverlay = byId('cosmicClockOverlay');
     const gamesOverlay = byId('gamesOverlay');
     const privacyPopup = byId('privacyPopup');
     const contactPopup = byId('contactPopup');
-    if (coursesOverlay && coursesOverlay.classList.contains('show')) {
-        closeCoursesExplorer();
+    if (compilerOverlay && compilerOverlay.classList.contains('show')) {
+        closeOnlineCompiler();
         return;
     }
-    if (cosmicClockOverlay && cosmicClockOverlay.classList.contains('show')) {
-        closeCosmicClockPopup();
+    if (coursesOverlay && coursesOverlay.classList.contains('show')) {
+        closeCoursesExplorer();
         return;
     }
     if (gamesOverlay && gamesOverlay.classList.contains('show')) {
@@ -2804,7 +2462,229 @@ function handleGlobalKeyDown(e) {
 }
 
 /* ========================================================================== */
-/* 16) Games Hub (Snake / Ludo) */
+/* 16) Online Compiler */
+/* ========================================================================== */
+
+const ONLINE_COMPILER = {
+    overlay: null,
+    closeBtn: null,
+    language: null,
+    code: null,
+    input: null,
+    output: null,
+    status: null,
+    resetBtn: null,
+    runBtn: null,
+    previousFocus: null,
+    isRunning: false,
+    examples: {
+        python: 'print("Hello, world!")\n',
+        javascript: 'console.log("Hello, world!");\n',
+        sql: "SELECT 'Hello, world!' AS message;\n",
+        bash: 'echo "Hello, world!"\n',
+        typescript: 'const message: string = "Hello, world!";\nconsole.log(message);\n',
+        java: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, world!");\n    }\n}\n',
+        csharp: 'using System;\n\npublic class Program {\n    public static void Main() {\n        Console.WriteLine("Hello, world!");\n    }\n}\n',
+        cpp: '#include <iostream>\n\nint main() {\n    std::cout << "Hello, world!" << std::endl;\n    return 0;\n}\n',
+        c: '#include <stdio.h>\n\nint main(void) {\n    printf("Hello, world!\\n");\n    return 0;\n}\n',
+        php: '<?php\necho "Hello, world!";\n',
+        go: 'package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, world!")\n}\n',
+        rust: 'fn main() {\n    println!("Hello, world!");\n}\n',
+        kotlin: 'fun main() {\n    println("Hello, world!")\n}\n',
+        lua: 'print("Hello, world!")\n',
+        ruby: 'puts "Hello, world!"\n',
+        dart: "void main() {\n    print('Hello, world!');\n}\n",
+        swift: 'print("Hello, world!")\n'
+    },
+    languageIds: {
+        python: 113,
+        javascript: 102,
+        sql: 82,
+        bash: 46,
+        typescript: 101,
+        java: 91,
+        csharp: 51,
+        cpp: 105,
+        c: 103,
+        php: 98,
+        go: 107,
+        rust: 108,
+        kotlin: 111,
+        lua: 64,
+        ruby: 72,
+        dart: 90,
+        swift: 83
+    }
+};
+
+function initializeOnlineCompiler() {
+    ONLINE_COMPILER.overlay = byId('compilerOverlay');
+    ONLINE_COMPILER.closeBtn = byId('compilerCloseBtn');
+    ONLINE_COMPILER.language = byId('compilerLanguage');
+    ONLINE_COMPILER.code = byId('compilerCode');
+    ONLINE_COMPILER.input = byId('compilerInput');
+    ONLINE_COMPILER.output = byId('compilerOutput');
+    ONLINE_COMPILER.status = byId('compilerStatus');
+    ONLINE_COMPILER.resetBtn = byId('compilerResetBtn');
+    ONLINE_COMPILER.runBtn = byId('compilerRunBtn');
+
+    if (!ONLINE_COMPILER.overlay || !ONLINE_COMPILER.language || !ONLINE_COMPILER.code ||
+        !ONLINE_COMPILER.input || !ONLINE_COMPILER.output || !ONLINE_COMPILER.status ||
+        !ONLINE_COMPILER.runBtn) return;
+
+    ONLINE_COMPILER.code.value = ONLINE_COMPILER.examples[ONLINE_COMPILER.language.value];
+    if (ONLINE_COMPILER.closeBtn) {
+        ONLINE_COMPILER.closeBtn.addEventListener('click', closeOnlineCompiler);
+    }
+    ONLINE_COMPILER.overlay.addEventListener('click', (event) => {
+        if (event.target === ONLINE_COMPILER.overlay) closeOnlineCompiler();
+    });
+    ONLINE_COMPILER.language.addEventListener('change', () => {
+        const previousExample = ONLINE_COMPILER.examples[ONLINE_COMPILER.language.dataset.previous || 'python'];
+        const nextLanguage = ONLINE_COMPILER.language.value;
+        if (ONLINE_COMPILER.code.value === previousExample || !ONLINE_COMPILER.code.value.trim()) {
+            ONLINE_COMPILER.code.value = ONLINE_COMPILER.examples[nextLanguage];
+        }
+        ONLINE_COMPILER.language.dataset.previous = nextLanguage;
+        ONLINE_COMPILER.output.textContent = 'Run your code to see output.';
+        setCompilerStatus('Language selected. Your code is ready to run.');
+    });
+    if (ONLINE_COMPILER.resetBtn) {
+        ONLINE_COMPILER.resetBtn.addEventListener('click', () => {
+            const language = ONLINE_COMPILER.language.value;
+            ONLINE_COMPILER.code.value = ONLINE_COMPILER.examples[language];
+            ONLINE_COMPILER.input.value = '';
+            ONLINE_COMPILER.output.textContent = 'Run your code to see output.';
+            setCompilerStatus('Example restored.');
+        });
+    }
+    ONLINE_COMPILER.runBtn.addEventListener('click', runOnlineCompiler);
+    ONLINE_COMPILER.code.addEventListener('keydown', (event) => {
+        if (event.key === 'Tab') {
+            event.preventDefault();
+            ONLINE_COMPILER.code.setRangeText(
+                '    ',
+                ONLINE_COMPILER.code.selectionStart,
+                ONLINE_COMPILER.code.selectionEnd,
+                'end'
+            );
+        } else if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+            event.preventDefault();
+            runOnlineCompiler();
+        } else if (event.key === 'Enter') {
+            event.preventDefault();
+            const code = ONLINE_COMPILER.code;
+            const value = code.value;
+            const cursor = code.selectionStart;
+            const lineStart = value.lastIndexOf('\n', cursor - 1) + 1;
+            const currentLine = value.slice(lineStart, cursor);
+            let indentation = (currentLine.match(/^[\t ]*/) || [''])[0];
+            const trimmedLine = currentLine.trimEnd();
+            const language = ONLINE_COMPILER.language.value;
+            const opensBlock = (language === 'python' && trimmedLine.endsWith(':')) ||
+                trimmedLine.endsWith('{') ||
+                (language === 'bash' && /(?:\bthen|\bdo)\s*$/.test(trimmedLine));
+
+            if (opensBlock) indentation += '    ';
+            code.setRangeText(`\n${indentation}`, cursor, code.selectionEnd, 'end');
+        }
+    });
+}
+
+function setCompilerStatus(message, state) {
+    if (!ONLINE_COMPILER.status) return;
+    ONLINE_COMPILER.status.textContent = message;
+    ONLINE_COMPILER.status.classList.toggle('is-running', state === 'running');
+    ONLINE_COMPILER.status.classList.toggle('is-error', state === 'error');
+}
+
+function openOnlineCompiler() {
+    if (!ONLINE_COMPILER.overlay) return;
+    ONLINE_COMPILER.previousFocus = document.activeElement;
+    ONLINE_COMPILER.overlay.classList.add('show');
+    ONLINE_COMPILER.overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('freeze-scroll');
+    setTimeout(() => {
+        if (ONLINE_COMPILER.code) ONLINE_COMPILER.code.focus();
+    }, 100);
+}
+
+function closeOnlineCompiler() {
+    if (!ONLINE_COMPILER.overlay) return;
+    ONLINE_COMPILER.overlay.classList.remove('show');
+    ONLINE_COMPILER.overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('freeze-scroll');
+    if (ONLINE_COMPILER.previousFocus && typeof ONLINE_COMPILER.previousFocus.focus === 'function') {
+        ONLINE_COMPILER.previousFocus.focus();
+    }
+}
+
+async function runOnlineCompiler() {
+    if (ONLINE_COMPILER.isRunning || !ONLINE_COMPILER.language || !ONLINE_COMPILER.code ||
+        !ONLINE_COMPILER.input || !ONLINE_COMPILER.output || !ONLINE_COMPILER.runBtn) return;
+
+    const languageId = ONLINE_COMPILER.languageIds[ONLINE_COMPILER.language.value];
+    const sourceCode = ONLINE_COMPILER.code.value;
+    if (!languageId || !sourceCode.trim()) {
+        setCompilerStatus('Select a language and enter some source code.', 'error');
+        return;
+    }
+
+    ONLINE_COMPILER.isRunning = true;
+    ONLINE_COMPILER.runBtn.disabled = true;
+    ONLINE_COMPILER.output.textContent = 'Submitting code to the Judge0 sandbox...';
+    setCompilerStatus('Running your code...', 'running');
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000);
+    try {
+        const response = await fetch('https://ce.judge0.com/submissions?base64_encoded=false&wait=true', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                source_code: sourceCode,
+                language_id: languageId,
+                stdin: ONLINE_COMPILER.input.value
+            }),
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            const detail = (await response.text()).trim();
+            throw new Error(`Judge0 returned HTTP ${response.status}${detail ? `: ${detail}` : '.'}`);
+        }
+
+        const result = await response.json();
+        if (!result || typeof result !== 'object') {
+            throw new Error('Judge0 returned an invalid response.');
+        }
+
+        const outputParts = [];
+        if (result.stdout) outputParts.push(String(result.stdout).replace(/\s+$/, ''));
+        if (result.compile_output) outputParts.push(`Compiler output:\n${String(result.compile_output).replace(/\s+$/, '')}`);
+        if (result.stderr) outputParts.push(`Standard error:\n${String(result.stderr).replace(/\s+$/, '')}`);
+        if (result.message) outputParts.push(String(result.message));
+        ONLINE_COMPILER.output.textContent = outputParts.join('\n\n') || 'Program completed without output.';
+
+        const description = result.status && result.status.description
+            ? String(result.status.description)
+            : 'Execution finished.';
+        setCompilerStatus(description, description === 'Accepted' ? '' : 'error');
+    } catch (error) {
+        const message = error && error.name === 'AbortError'
+            ? 'The run timed out after 30 seconds. Try again with a shorter program.'
+            : (error && error.message ? error.message : 'Unable to reach the Judge0 service.');
+        ONLINE_COMPILER.output.textContent = message;
+        setCompilerStatus('Execution failed.', 'error');
+    } finally {
+        clearTimeout(timeoutId);
+        ONLINE_COMPILER.isRunning = false;
+        ONLINE_COMPILER.runBtn.disabled = false;
+    }
+}
+
+/* ========================================================================== */
+/* 17) Games Hub (Snake / Ludo) */
 /* ========================================================================== */
 
 const GAME_HUB = {
