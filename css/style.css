@@ -1716,11 +1716,15 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 }
 
 .assistant-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: absolute;
   top: calc(100% + 15px);
   left: 0;
   z-index: 1001;
   width: min(220px, calc(100vw - 24px));
+  min-height: 72px;
   padding: 12px 14px;
   border: 1px solid color-mix(in srgb, var(--primary) 36%, var(--border));
   border-radius: 14px;
@@ -1756,10 +1760,10 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 }
 
 .assistant-hint-message {
-  min-height: 2.8em;
   margin: 0;
   font-size: 12px;
   line-height: 1.4;
+  text-align: center;
 }
 
 .assistant-hint-message::after {
