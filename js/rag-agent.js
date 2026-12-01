@@ -138,8 +138,6 @@
             }
         });
 
-        // Initial connection status check
-        checkBackendStatus();
     }
 
     // Toggle open state
@@ -161,12 +159,15 @@
         if (!statusIndicator) return;
 
         setStatus('connecting', 'Connecting...');
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4000);
 
         try {
             activeApiUrl = PROD_API_URL;
             const response = await fetch(`${PROD_API_URL}/status`, {
                 method: 'GET',
-                headers: { 'Accept': 'application/json' }
+                headers: { 'Accept': 'application/json' },
+                signal: controller.signal
             });
 
             if (response.ok) {
@@ -178,6 +179,8 @@
             }
         } catch (error) {
             console.warn('Production RAG API status check:', error);
+        } finally {
+            clearTimeout(timeoutId);
         }
 
         setStatus('error', 'Offline');

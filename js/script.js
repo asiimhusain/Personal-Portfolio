@@ -172,8 +172,9 @@ function initializeParticleBackground() {
 
     const areaToCount = () => {
         const area = Math.max(320, width) * Math.max(320, height);
-        const target = Math.floor(area / (isMobileDevice() ? 2800 : 2200));
-        return Math.max(isMobileDevice() ? 180 : 300, Math.min(target, isMobileDevice() ? 260 : 500));
+        const mobile = isMobileDevice();
+        const target = Math.floor(area / (mobile ? 4500 : 5000));
+        return Math.max(mobile ? 60 : 100, Math.min(target, mobile ? 120 : 240));
     };
 
     const randomRange = (min, max) => min + Math.random() * (max - min);
@@ -368,6 +369,7 @@ function initializeSmoothCursor() {
     function wakeUp() {
         if (!isUpdating && !document.hidden) {
             isUpdating = true;
+            el.style.willChange = 'transform';
             lastTime = performance.now();
             if (rafId) cancelAnimationFrame(rafId);
             rafId = requestAnimationFrame(update);
@@ -422,6 +424,7 @@ function initializeSmoothCursor() {
             el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${rot}deg) scale(${scale})`;
             isUpdating = false;
             rafId = null;
+            el.style.willChange = 'auto';
             return;
         }
 
@@ -462,6 +465,41 @@ function initializePage() {
     initializeOnlineCompiler();
     initializeCoursesExplorer();
     initializeProjectFilters();
+    initializeAssistantScript();
+}
+
+function initializeAssistantScript() {
+    const trigger = byId('agent-nav-btn');
+    if (!trigger) return;
+
+    let loading = false;
+    const loadAssistant = (event) => {
+        event.preventDefault();
+        if (loading) return;
+        loading = true;
+
+        const script = document.createElement('script');
+        script.src = 'js/rag-agent.js';
+        script.async = true;
+        script.onload = () => {
+            trigger.removeEventListener('click', loadAssistant);
+            trigger.click();
+        };
+        script.onerror = () => {
+            loading = false;
+            script.remove();
+            const status = byId('rag-status-indicator');
+            if (status) {
+                status.className = 'rag-status-indicator error';
+                const text = status.querySelector('.status-text');
+                if (text) text.textContent = 'Assistant unavailable';
+            }
+            console.error('Unable to load the assistant interface.');
+        };
+        document.head.appendChild(script);
+    };
+
+    trigger.addEventListener('click', loadAssistant);
 }
 
 // Delayed top reveal for theme toggle and header buttons
@@ -597,6 +635,25 @@ function initializeHeaderDropdown() {
             openOnlineCompiler();
         });
     }
+
+    const footerCareerTimelineBtn = byId('footer-career-timeline-btn');
+    const careerTimelineOverlay = byId('careerTimelineOverlay');
+    const careerTimelineCloseBtn = byId('careerTimelineCloseBtn');
+    const careerTimelineList = byId('careerTimelineList');
+    if (footerCareerTimelineBtn) {
+        footerCareerTimelineBtn.addEventListener('click', openCareerTimeline);
+    }
+    if (careerTimelineCloseBtn) {
+        careerTimelineCloseBtn.addEventListener('click', closeCareerTimeline);
+    }
+    if (careerTimelineOverlay) {
+        careerTimelineOverlay.addEventListener('click', (event) => {
+            if (event.target === careerTimelineOverlay) closeCareerTimeline();
+        });
+    }
+    if (careerTimelineList) {
+        prepareCareerTimeline();
+    }
 }
 
 /* ========================================================================== */
@@ -705,6 +762,7 @@ function initializeMagneticButtons() {
         let tx = 0, ty = 0;
         let targetTx = 0, targetTy = 0;
         let rect = null;
+        const supportsMagScale = getComputedStyle(el).getPropertyValue('--mag-scale') !== '';
 
         // Default magnetic params (applies to buttons and most targets)
         const DEFAULT_MAX = 60;
@@ -730,7 +788,7 @@ function initializeMagneticButtons() {
             const dist = Math.hypot(tx, ty);
             const scale = 1 + Math.min(0.22, dist / scaleDiv);
             // if element supports --mag-scale (theme-toggle, hire-me), set it
-            if (getComputedStyle(el).getPropertyValue('--mag-scale') !== '') {
+            if (supportsMagScale) {
                 el.style.setProperty('--mag-scale', scale);
             }
 
@@ -738,6 +796,7 @@ function initializeMagneticButtons() {
                 raf = requestAnimationFrame(update);
             } else {
                 raf = null;
+                if (!el.matches(':hover')) el.style.willChange = 'auto';
             }
         }
 
@@ -776,9 +835,10 @@ function initializeMagneticButtons() {
             if (!raf) {
                 el.style.setProperty('--mag-x', `0px`);
                 el.style.setProperty('--mag-y', `0px`);
-                if (getComputedStyle(el).getPropertyValue('--mag-scale') !== '') {
+                if (supportsMagScale) {
                     el.style.setProperty('--mag-scale', 1);
                 }
+                el.style.willChange = 'auto';
             }
         }
 
@@ -2087,7 +2147,7 @@ function closeCoursesExplorer() {
 
 async function loadCoursesManifest() {
     try {
-        const response = await fetch(`notes/notes-index.json?v=${Date.now()}`);
+        const response = await fetch('notes/notes-index.json');
         if (!response.ok) throw new Error('Could not load Notes index');
         const payload = await response.json();
         COURSES_EXPLORER.manifestRoot = normalizeCoursesNode(payload.root || payload);
@@ -2437,14 +2497,74 @@ function markdownToCoursesHtml(markdownText) {
     return html.join('');
 }
 
+function openCareerTimeline() {
+    const overlay = byId('careerTimelineOverlay');
+    const modal = byId('careerTimelineModal');
+    if (!overlay || !modal) return;
+
+    modal.classList.remove('is-open');
+    void modal.offsetWidth;
+    modal.classList.add('is-open');
+    overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('freeze-scroll');
+    modal.focus();
+}
+
+function prepareCareerTimeline() {
+    const list = byId('careerTimelineList');
+    if (!list) return;
+
+    list.querySelectorAll('.career-timeline-item').forEach((item, index) => {
+        const year = item.querySelector('.career-timeline-year');
+        const card = item.querySelector('.career-timeline-card');
+        const type = card && card.querySelector('.career-timeline-type');
+        if (!year || !card || !type || card.querySelector('.career-timeline-card-header')) return;
+
+        const header = document.createElement('div');
+        header.className = 'career-timeline-card-header';
+        const category = type.textContent.toLowerCase();
+        if (category.includes('project')) type.classList.add('is-project');
+        else if (category.includes('credential')) type.classList.add('is-credential');
+        else if (category.includes('recognition')) type.classList.add('is-award');
+        else if (category.includes('experience') || category.includes('internship') || category.includes('training')) {
+            type.classList.add('is-work');
+        }
+        header.append(type, year);
+        card.prepend(header);
+        item.classList.toggle('is-right', index % 2 === 0);
+        item.style.setProperty('--timeline-index', String(index));
+    });
+}
+
+function closeCareerTimeline() {
+    const overlay = byId('careerTimelineOverlay');
+    if (!overlay) return;
+
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden', 'true');
+    const modal = byId('careerTimelineModal');
+    if (modal) modal.classList.remove('is-open');
+    if (!document.querySelector('.games-overlay.show, .courses-overlay.show')) {
+        document.body.classList.remove('freeze-scroll');
+    }
+    const trigger = byId('footer-career-timeline-btn');
+    if (trigger) trigger.focus();
+}
+
 // Close open popups on Escape key for accessibility and consistency
 function handleGlobalKeyDown(e) {
     if (e.key !== 'Escape') return;
     const compilerOverlay = byId('compilerOverlay');
     const coursesOverlay = byId('coursesOverlay');
     const gamesOverlay = byId('gamesOverlay');
+    const careerTimelineOverlay = byId('careerTimelineOverlay');
     const privacyPopup = byId('privacyPopup');
     const contactPopup = byId('contactPopup');
+    if (careerTimelineOverlay && careerTimelineOverlay.classList.contains('show')) {
+        closeCareerTimeline();
+        return;
+    }
     if (compilerOverlay && compilerOverlay.classList.contains('show')) {
         closeOnlineCompiler();
         return;
@@ -5074,35 +5194,7 @@ function createOfflineRunnerGame() {
 
 
 /* ========================================================================== */
-/* 17) Loader & Hero Animation */
-/* ========================================================================== */
-
-// Page load animation
-window.addEventListener('load', function () {
-    const loader = byId('loader');
-    const hero = byId('hero');
-
-    if (loader) {
-        gsap.to('#loader', {
-            duration: 0,
-            y: "-100%",
-            opacity: 0,
-            onComplete: function () {
-                loader.style.display = "none";
-                if (hero) {
-                    hero.style.display = "block";
-                    gsap.set('#hero', { scale: 1, opacity: 1 });
-                }
-            }
-        });
-    } else if (hero) {
-        hero.style.display = "block";
-        gsap.set('#hero', { scale: 1, opacity: 1 });
-    }
-});
-
-/* ========================================================================== */
-/* 18) Certifications Slider */
+/* 17) Certifications Slider */
 /* ========================================================================== */
 
 // Certifications slider
@@ -5205,18 +5297,41 @@ function initializeCertificationsSlider() {
 
     // Auto-advance and touch support
     let autoAdvance = null;
+    let isIntersecting = !('IntersectionObserver' in window);
+    const prefersReducedMotion = window.matchMedia
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function stopAutoAdvance() {
+        if (autoAdvance) clearInterval(autoAdvance);
+        autoAdvance = null;
+    }
 
     function startAutoAdvance() {
-        if (autoAdvance) clearInterval(autoAdvance);
+        stopAutoAdvance();
+        if (document.hidden || !isIntersecting || prefersReducedMotion) return;
         autoAdvance = setInterval(() => updateSlide((currentSlide + 1) % totalSlides), 5000);
     }
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            isIntersecting = entries.some((entry) => entry.isIntersecting);
+            if (isIntersecting) startAutoAdvance();
+            else stopAutoAdvance();
+        }, { threshold: 0.1 });
+        observer.observe(sequenceElement);
+    }
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAutoAdvance();
+        else startAutoAdvance();
+    });
+
     let touchStartX = 0;
 
     // Keep auto-advance running even when hovered; only pause during touch/drag interactions
 
     sequenceElement.addEventListener('touchstart', (e) => {
         touchStartX = e.touches[0].clientX;
-        clearInterval(autoAdvance);
+        stopAutoAdvance();
     });
 
     sequenceElement.addEventListener('touchend', (e) => {
@@ -5244,7 +5359,7 @@ function initializeCertificationsSlider() {
 }
 
 /* ========================================================================== */
-/* 19) Bootstrap */
+/* 18) Bootstrap */
 /* ========================================================================== */
 
 // Initialize when document is ready
