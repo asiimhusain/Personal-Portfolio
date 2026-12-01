@@ -4653,7 +4653,7 @@ body.freeze-scroll {
 }
 
 .career-timeline-modal {
-  background: #f5f5f8;
+  background: var(--surface);
   height: min(88vh, 900px);
   max-width: 1400px;
   min-height: 0;
@@ -4663,7 +4663,7 @@ body.freeze-scroll {
 
 .career-timeline-modal .games-modal-header {
   align-items: center;
-  background: #f5f5f8;
+  background: var(--surface);
   border: 0;
   justify-content: center;
   min-height: 112px;
@@ -4676,7 +4676,7 @@ body.freeze-scroll {
 }
 
 .career-timeline-heading h2 {
-  color: #293650;
+  color: var(--text);
   font-size: 23px;
   font-weight: 750;
   letter-spacing: 0;
@@ -4684,7 +4684,7 @@ body.freeze-scroll {
 }
 
 .career-timeline-heading p {
-  color: #46546d;
+  color: var(--text-muted);
   font-size: 13px;
   line-height: 1.45;
   margin: 7px 0 0;
@@ -4697,7 +4697,7 @@ body.freeze-scroll {
 }
 
 .career-timeline-body {
-  background: #f5f5f8;
+  background: var(--surface);
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
@@ -4722,7 +4722,7 @@ body.freeze-scroll {
 }
 
 .career-timeline-list::before {
-  background: #888d97;
+  background: color-mix(in srgb, var(--text-muted) 55%, transparent);
   bottom: 18px;
   content: "";
   left: 50%;
@@ -4747,10 +4747,10 @@ body.freeze-scroll {
 }
 
 .career-timeline-dot {
-  background: #898e98;
+  background: color-mix(in srgb, var(--text-muted) 65%, transparent);
   border: 0;
   border-radius: 50%;
-  box-shadow: 0 0 0 4px #f5f5f8;
+  box-shadow: 0 0 0 4px var(--surface);
   height: 12px;
   left: 50%;
   position: absolute;
@@ -4761,11 +4761,11 @@ body.freeze-scroll {
 }
 
 .career-timeline-card {
-  background: #fff;
-  border: 1px solid #e1e3e8;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 6px;
   box-shadow: 0 2px 6px rgba(34, 43, 61, 0.16);
-  color: #303e58;
+  color: var(--text);
   flex: 0 0 calc(50% - 12px);
   margin: 0;
   padding: 12px 15px 13px;
@@ -4785,14 +4785,14 @@ body.freeze-scroll {
 
 .career-timeline-item.is-right .career-timeline-card::before {
   border-bottom: 9px solid transparent;
-  border-right: 9px solid #fff;
+  border-right: 9px solid var(--bg);
   border-top: 9px solid transparent;
   left: -8px;
 }
 
 .career-timeline-item:not(.is-right) .career-timeline-card::after {
   border-bottom: 9px solid transparent;
-  border-left: 9px solid #fff;
+  border-left: 9px solid var(--bg);
   border-top: 9px solid transparent;
   right: -8px;
 }
@@ -4811,7 +4811,7 @@ body.freeze-scroll {
 }
 
 .career-timeline-year {
-  color: #8a909b;
+  color: var(--text-muted);
   flex: 0 0 auto;
   font-size: 11px;
   font-weight: 700;
@@ -4819,9 +4819,9 @@ body.freeze-scroll {
 }
 
 .career-timeline-type {
-  background: #fff0ed;
+  background: color-mix(in srgb, #f97316 13%, var(--surface));
   border-radius: 3px;
-  color: #424650;
+  color: var(--text);
   display: inline-block;
   font-size: 10px;
   font-weight: 750;
@@ -4837,23 +4837,23 @@ body.freeze-scroll {
 }
 
 .career-timeline-type.is-project {
-  background: #fff3df;
+  background: color-mix(in srgb, #f59e0b 13%, var(--surface));
 }
 
 .career-timeline-type.is-credential {
-  background: #e6f4eb;
+  background: color-mix(in srgb, #22c55e 13%, var(--surface));
 }
 
 .career-timeline-type.is-work {
-  background: #e8f0ff;
+  background: color-mix(in srgb, #3b82f6 13%, var(--surface));
 }
 
 .career-timeline-type.is-award {
-  background: #fff3df;
+  background: color-mix(in srgb, #eab308 13%, var(--surface));
 }
 
 .career-timeline-card h3 {
-  color: #34425d;
+  color: var(--text);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.35;
@@ -4861,7 +4861,7 @@ body.freeze-scroll {
 }
 
 .career-timeline-card p {
-  color: #46546d;
+  color: var(--text-muted);
   font-size: 12px;
   line-height: 1.4;
   margin: 4px 0 0;
@@ -5326,7 +5326,7 @@ body.freeze-scroll {
   .career-timeline-item.is-right .career-timeline-card::before,
   .career-timeline-item:not(.is-right) .career-timeline-card::after {
     border-bottom: 8px solid transparent;
-    border-right: 8px solid #fff;
+    border-right: 8px solid var(--bg);
     border-top: 8px solid transparent;
     border-left: 0;
     left: -7px;
