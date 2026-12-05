@@ -174,7 +174,7 @@ function initializeParticleBackground() {
         const area = Math.max(320, width) * Math.max(320, height);
         const mobile = isMobileDevice();
         const target = Math.floor(area / (mobile ? 4500 : 5000));
-        return Math.max(mobile ? 60 : 100, Math.min(target, mobile ? 120 : 240));
+        return 2 * Math.max(mobile ? 60 : 100, Math.min(target, mobile ? 120 : 240));
     };
 
     const randomRange = (min, max) => min + Math.random() * (max - min);
@@ -5553,35 +5553,6 @@ function initializeProjectFilters() {
         });
     }
 
-    // Spotlight card mouse movement glow tracking
-    const cards = document.querySelectorAll('.project-accordion-card');
-    cards.forEach(card => {
-        let rect = null;
-        let updateRaf = null;
-
-        card.addEventListener('pointerenter', () => {
-            rect = card.getBoundingClientRect();
-        }, { passive: true });
-
-        card.addEventListener('pointerleave', () => {
-            rect = null;
-        }, { passive: true });
-
-        card.addEventListener('mousemove', (e) => {
-            if (updateRaf) return;
-            if (!rect) rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            updateRaf = requestAnimationFrame(() => {
-                card.style.setProperty('--mouse-x', `${x}px`);
-                card.style.setProperty('--mouse-y', `${y}px`);
-                updateRaf = null;
-            });
-        }, { passive: true });
-
-        window.addEventListener('resize', () => { rect = null; }, { passive: true });
-    });
 }
 
 // ==========================================================================
@@ -5596,9 +5567,9 @@ function initializeProjectFilters() {
 
     // Define accent mappings for dynamic holographic coloring
     const accentColors = {
-        software: { color: '#8b5cf6', rgb: '139, 92, 246', glow: 'rgba(139, 92, 246, 0.15)' },
-        aiml: { color: '#f43f5e', rgb: '244, 63, 94', glow: 'rgba(244, 63, 94, 0.15)' },
-        datasci: { color: '#10b981', rgb: '16, 185, 129', glow: 'rgba(16, 185, 129, 0.15)' }
+        software: { color: '#8b5cf6', rgb: '139, 92, 246' },
+        aiml: { color: '#f43f5e', rgb: '244, 63, 94' },
+        datasci: { color: '#10b981', rgb: '16, 185, 129' }
     };
 
     // Tab Selection Logic
@@ -5628,58 +5599,10 @@ function initializeProjectFilters() {
             if (theme) {
                 display.style.setProperty('--console-accent', theme.color);
                 display.style.setProperty('--console-accent-rgb', theme.rgb);
-                display.style.setProperty('--console-accent-glow', theme.glow);
             }
         });
     });
 
-    // 3D Parallax Tilt and Mouse Spotlight Glow on the Screen Monitor
-    let rect = null;
-    let updateRaf = null;
-
-    display.addEventListener('pointerenter', () => {
-        rect = display.getBoundingClientRect();
-    }, { passive: true });
-
-    display.addEventListener('pointerleave', () => {
-        rect = null;
-        display.style.setProperty('--rx', '0deg');
-        display.style.setProperty('--ry', '0deg');
-    }, { passive: true });
-
-    display.addEventListener('mousemove', (e) => {
-        if (!rect) rect = display.getBoundingClientRect();
-
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        if (updateRaf) return;
-
-        updateRaf = requestAnimationFrame(() => {
-            // Track spotlight glow coordinates
-            display.style.setProperty('--mouse-x', `${x}px`);
-            display.style.setProperty('--mouse-y', `${y}px`);
-
-            // Compute pitch and yaw tilt angle values (max 8 degrees for clean display reading)
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const percentX = (x - centerX) / centerX;
-            const percentY = (y - centerY) / centerY;
-
-            const maxTilt = 8;
-            const rx = -percentY * maxTilt;
-            const ry = percentX * maxTilt;
-
-            display.style.setProperty('--rx', `${rx}deg`);
-            display.style.setProperty('--ry', `${ry}deg`);
-
-            updateRaf = null;
-        });
-    }, { passive: true });
-
-    window.addEventListener('resize', () => {
-        rect = null;
-    }, { passive: true });
 })();
 
 

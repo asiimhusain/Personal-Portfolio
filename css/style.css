@@ -1723,9 +1723,9 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   top: calc(100% + 15px);
   left: 0;
   z-index: 1001;
-  width: min(220px, calc(100vw - 24px));
-  min-height: 72px;
-  padding: 12px 14px;
+  width: min(190px, calc(100vw - 24px));
+  min-height: 56px;
+  padding: 9px 11px;
   border: 1px solid color-mix(in srgb, var(--primary) 36%, var(--border));
   border-radius: 14px;
   background: color-mix(in srgb, var(--surface) 94%, var(--bg));
@@ -1761,7 +1761,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 
 .assistant-hint-message {
   margin: 0;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.4;
   text-align: center;
 }
@@ -2193,9 +2193,9 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 .nav-container .gooey-btn {
   background: transparent;
   color: var(--text);
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  font-size: 13px;
+  font-family: 'ADLaM Display', 'Open Sans', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
@@ -2243,7 +2243,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 .nav-container .gooey-btn:hover {
   color: var(--primary) !important;
   transform: scale(1.077) !important;
-  /* expand visually by 1px (from 13px font size) */
+  /* expand visually by 1px (from 11px font size) */
 }
 
 /* Make `.gooey-btn` available outside the header so Hire Me matches header buttons */
@@ -2396,8 +2396,8 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 }
 
 .hero-name {
-  font-weight: 600;
-  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-family: 'Potta One', sans-serif;
   font-size: 65px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2746,7 +2746,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   font-size: 15px;
   line-height: 1.7;
   color: var(--text-muted);
-  font-family: 'Ubuntu', sans-serif;
+  font-family: 'Poppins', sans-serif;
   margin-bottom: 32px;
 }
 
@@ -3073,30 +3073,13 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   /* Default variables (software) */
   --console-accent: #8b5cf6;
   --console-accent-rgb: 139, 92, 246;
-  --console-accent-glow: rgba(139, 92, 246, 0.15);
   transition: border-color 0.4s ease, box-shadow 0.4s ease;
-  perspective: 1000px;
-  transform-style: preserve-3d;
-  /* Hologram Tilt Custom Property */
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 [data-theme="dark"] .console-display {
   background: rgba(25, 25, 25, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.05);
   box-shadow: 0 15px 40px -15px rgba(0, 0, 0, 0.5);
-}
-
-.display-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-      var(--console-accent-glow),
-      transparent 80%);
-  z-index: 0;
-  transition: background 0.4s ease;
 }
 
 .display-mesh {
@@ -3120,7 +3103,6 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   z-index: 1;
   flex-direction: column;
   align-items: flex-start;
-  transform-style: preserve-3d;
 }
 
 .display-panel.active {
@@ -3138,7 +3120,6 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 .display-header {
   margin-bottom: 25px;
   text-align: left;
-  transform: translateZ(40px);
 }
 
 .display-header h3 {
@@ -3169,8 +3150,6 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   width: 100%;
   justify-content: flex-start;
   align-items: center;
-  transform: translateZ(30px);
-  transform-style: preserve-3d;
 }
 
 .skill-chip {
@@ -3190,8 +3169,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
     transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
     background-color 0.25s ease,
     border-color 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease;
+    color 0.25s ease;
 }
 
 [data-theme="dark"] .skill-chip {
@@ -3208,8 +3186,6 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   background: linear-gradient(135deg, var(--console-accent), rgba(var(--console-accent-rgb), 0.75));
   border-color: transparent;
   color: #ffffff !important;
-  transform: scale(1.1) translateY(-2px) !important;
-  box-shadow: 0 5px 15px rgba(var(--console-accent-rgb), 0.35);
   transition-delay: 0s !important;
 }
 
@@ -3447,7 +3423,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 }
 
 .project-accordion-item.is-expanded {
-  flex-grow: 4.2;
+  flex-grow: 5.425;
   min-width: 220px;
 }
 
@@ -3518,25 +3494,10 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   }
 }
 
-/* Spotlight Glow Layer */
-.project-accordion-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle 140px at var(--mouse-x, 50%) var(--mouse-y, 50%), color-mix(in srgb, var(--glow-color, var(--primary)) 15%, transparent), transparent 70%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-  z-index: 1;
-}
-
 /* --- Expanded state (JS-driven via .is-expanded class) --- */
 .project-accordion-item.is-expanded .project-accordion-card::before {
   opacity: 1;
   animation: rotateBorder 3.5s linear infinite;
-}
-
-.project-accordion-item.is-expanded .project-accordion-glow {
-  opacity: 1;
 }
 
 .project-accordion-item.is-expanded .project-accordion-card {
@@ -3569,11 +3530,15 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 }
 
 .proj-acc-collapsed-icon-wrap {
+  position: absolute;
+  top: calc(50% - 35px);
+  left: 50%;
   width: 42px;
   height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
+  transform: translate(-50%, -50%);
   transition: transform 0.3s ease;
 }
 
@@ -3583,6 +3548,8 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 }
 
 .proj-acc-vertical-title {
+  position: relative;
+  top: -10px;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-size: 15px;
@@ -3712,7 +3679,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: 50px;
   width: 100%;
   margin-top: 6px;
 }
@@ -3721,14 +3688,14 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 78px;
-  min-height: 30px;
-  padding: 4px 10px;
+  min-width: 60px;
+  min-height: 24px;
+  padding: 2px 6px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: color-mix(in srgb, var(--text) 4%, var(--surface));
   color: var(--text);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   text-decoration: none;
   transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
@@ -6223,7 +6190,6 @@ body.freeze-scroll {
     -webkit-backdrop-filter: none !important;
   }
 
-  .project-accordion-glow,
   .project-accordion-card::before {
     animation: none !important;
   }
