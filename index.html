@@ -37,6 +37,8 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Open+Sans:wght@600;700&family=Poppins:wght@500;700&family=Potta+One&family=Raleway:wght@300&family=Ubuntu&display=swap"
         media="print" onload="this.onload=null;this.media='all'">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap">
     <noscript>
         <link rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Open+Sans:wght@600;700&family=Poppins:wght@500;700&family=Potta+One&family=Raleway:wght@300&family=Ubuntu&display=swap">
@@ -114,7 +116,8 @@
                     <button type="button" class="gooey-btn" data-target="#projects">MY&nbsp;WORK</button>
                     <a id="resume-trigger" class="gooey-btn" href="files/resume.pdf" target="_blank" rel="noopener"
                         aria-label="Resume">RESUME</a>
-                    <a class="gooey-btn" href="architecture.html">ARCHITECTURE</a>
+                    <button type="button" class="gooey-btn" id="architecture-trigger-btn"
+                        aria-controls="architecturePanel" aria-expanded="false">ARCHITECTURE</button>
                 </div>
             </div>
             <div id="assistantHint" class="assistant-hint" role="note" aria-hidden="true">
@@ -406,6 +409,152 @@
 
                 </div><!-- .rec-main -->
             </div><!-- .recruiter-mode-inner -->
+    </section>
+
+    <section id="architecturePanel" class="architecture-page architecture-panel" aria-label="Architecture Explorer" hidden>
+        <div class="rec-dashboard architecture-dashboard">
+            <aside class="rec-sidebar architecture-sidebar">
+                <div class="rec-sidebar-brand architecture-brand">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="5" cy="12" r="2" />
+                        <circle cx="19" cy="5" r="2" />
+                        <circle cx="19" cy="19" r="2" />
+                        <path d="m7 11 10-5M7 13l10 5" />
+                    </svg>
+                    <span>Architecture</span>
+                </div>
+
+                <nav class="rec-sidebar-projects architecture-projects" aria-label="Project architecture">
+                    <h2 class="rec-sidebar-section-title">Projects</h2>
+                    <button class="rec-sidebar-project-link is-active" type="button" data-project-id="portfolio"
+                        aria-current="page">
+                        <span class="rec-sidebar-proj-dot" style="--dot-color:#22d3ee"></span><span>Portfolio</span>
+                    </button>
+                    <button class="rec-sidebar-project-link" type="button" data-project-id="rag">
+                        <span class="rec-sidebar-proj-dot" style="--dot-color:#06b6d4"></span><span>RAG System</span>
+                    </button>
+                    <button class="rec-sidebar-project-link" type="button" data-project-id="curehelp">
+                        <span class="rec-sidebar-proj-dot" style="--dot-color:#2755d2"></span><span>CureHelp+</span>
+                    </button>
+                    <button class="rec-sidebar-project-link" type="button" data-project-id="intervbot">
+                        <span class="rec-sidebar-proj-dot" style="--dot-color:#14b8a6"></span><span>IntervBot</span>
+                    </button>
+                    <button class="rec-sidebar-project-link" type="button" data-project-id="tinyurl">
+                        <span class="rec-sidebar-proj-dot" style="--dot-color:#7c3aed"></span><span>TinyURL</span>
+                    </button>
+                    <button class="rec-sidebar-project-link" type="button" data-project-id="predictrade">
+                        <span class="rec-sidebar-proj-dot" style="--dot-color:#10b981"></span><span>PredicTrade</span>
+                    </button>
+                    <button class="rec-sidebar-project-link" type="button" data-project-id="nexora">
+                        <span class="rec-sidebar-proj-dot" style="--dot-color:#a89cff"></span><span>Nexora</span>
+                    </button>
+                </nav>
+
+                <a class="rec-sidebar-exit architecture-exit" href="#hero" id="architecture-exit"
+                    aria-label="Exit Architecture Explorer and return to the portfolio">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10 17l5-5-5-5M15 12H3" />
+                        <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" />
+                    </svg>
+                    <span>Exit</span>
+                </a>
+            </aside>
+
+            <main class="rec-main architecture-main">
+                <header class="rec-header architecture-header">
+                    <div class="rec-header-left">
+                        <h1 class="rec-header-title">Architecture Explorer</h1>
+                    </div>
+                </header>
+
+                <div class="architecture-content">
+                    <div class="architecture-layout">
+                        <section class="architecture-graph-panel" aria-label="Interactive architecture diagram">
+                            <div class="architecture-toolbar">
+                                <div class="architecture-filter-row" role="group" aria-label="Filter node type">
+                                    <button type="button" class="architecture-filter is-active" data-filter="all"
+                                        aria-pressed="true">All elements</button>
+                                    <button type="button" class="architecture-filter" data-filter="workflow"
+                                        aria-pressed="false">Workflows</button>
+                                    <button type="button" class="architecture-filter" data-filter="component"
+                                        aria-pressed="false">Components</button>
+                                    <button type="button" class="architecture-filter" data-filter="state"
+                                        aria-pressed="false">States &amp; data</button>
+                                    <button type="button" class="architecture-filter" data-filter="integration"
+                                        aria-pressed="false">Integrations</button>
+                                </div>
+                                <label class="architecture-search">
+                                    <span class="sr-only">Search architecture nodes</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                        <circle cx="11" cy="11" r="7" />
+                                        <path d="m20 20-4-4" />
+                                    </svg>
+                                    <input id="architecture-search" type="search"
+                                        placeholder="Find component, state, integration…" autocomplete="off">
+                                </label>
+                                <div class="architecture-zoom-controls" role="group" aria-label="Diagram zoom">
+                                    <button type="button" id="architecture-zoom-out" aria-label="Zoom out">−</button>
+                                    <span id="architecture-zoom-value" aria-live="polite">100%</span>
+                                    <button type="button" id="architecture-zoom-in" aria-label="Zoom in">+</button>
+                                    <button type="button" id="architecture-fit" aria-label="Fit diagram to view">Fit</button>
+                                </div>
+                            </div>
+
+                            <div id="architecture-graph-viewport" class="architecture-graph-viewport" tabindex="0"
+                                aria-label="Scrollable architecture graph">
+                                <svg id="architecture-graph" class="architecture-graph" role="group"
+                                    aria-label="Project architecture nodes and connections"></svg>
+                            </div>
+                            <p class="architecture-graph-caption" id="architecture-graph-caption" aria-live="polite"
+                                hidden></p>
+                        </section>
+                    </div>
+
+                    <div class="architecture-workflow-layout">
+                        <section class="architecture-workflows" aria-labelledby="architecture-workflows-heading">
+                            <div class="architecture-section-heading">
+                                <div>
+                                    <p class="architecture-eyebrow">END-TO-END</p>
+                                    <h2 id="architecture-workflows-heading">Key workflows</h2>
+                                </div>
+                                <p>Select any step to trace it in the diagram.</p>
+                            </div>
+                            <div id="architecture-workflow-list" class="architecture-workflow-list"></div>
+                        </section>
+
+                        <aside class="architecture-inspector" aria-labelledby="architecture-inspector-heading">
+                            <div class="architecture-inspector-heading">
+                                <div>
+                                    <p class="architecture-eyebrow">COMPONENT INSPECTOR</p>
+                                    <h2 id="architecture-inspector-heading">Select a node</h2>
+                                </div>
+                                <span id="architecture-node-kind" class="architecture-kind-badge">—</span>
+                            </div>
+                            <p id="architecture-node-detail" class="architecture-node-detail">
+                                Choose a circle in the diagram to see its implementation role and neighboring components.
+                            </p>
+                            <div class="architecture-inspector-section">
+                                <h3>Connected to</h3>
+                                <div id="architecture-connections" class="architecture-connection-list">
+                                    <span class="architecture-empty-note">No node selected</span>
+                                </div>
+                            </div>
+                            <div class="architecture-inspector-section">
+                                <h3>Source note</h3>
+                                <p id="architecture-node-source" class="architecture-source-note">
+                                    Components are mapped from project source or linked repository documentation.
+                                </p>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <p class="architecture-disclaimer" id="architecture-disclaimer" hidden></p>
+                </div>
+            </main>
+        </div>
     </section>
 
     <main id="main-content">
@@ -1282,38 +1431,6 @@
                 </div>
                 <p>&copy; 2026 Asim Husain All Right Reserved</p>
                 <div class="footer-social-links">
-                    <!-- LinkedIn -->
-                    <a class="social-icon" href="https://www.linkedin.com/in/asiimhusain" target="_blank" rel="noopener"
-                        aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor"
-                            aria-hidden="true">
-                            <!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
-                            <path
-                                d="M196.3 512L103.4 512L103.4 212.9L196.3 212.9L196.3 512zM149.8 172.1C120.1 172.1 96 147.5 96 117.8C96 103.5 101.7 89.9 111.8 79.8C121.9 69.7 135.6 64 149.8 64C164 64 177.7 69.7 187.8 79.8C197.9 89.9 203.6 103.6 203.6 117.8C203.6 147.5 179.5 172.1 149.8 172.1zM543.9 512L451.2 512L451.2 366.4C451.2 331.7 450.5 287.2 402.9 287.2C354.6 287.2 347.2 324.9 347.2 363.9L347.2 512L254.4 512L254.4 212.9L343.5 212.9L343.5 253.7L344.8 253.7C357.2 230.2 387.5 205.4 432.7 205.4C526.7 205.4 544 267.3 544 347.7L544 512L543.9 512z" />
-                        </svg>
-                    </a>
-                    <!-- GitHub -->
-                    <a class="social-icon" href="https://github.com/asiimhusain" target="_blank" rel="noopener"
-                        aria-label="GitHub">
-                        <!-- Simple filled GitHub mark -->
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true">
-                            <path
-                                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.111.82-.261.82-.577 0-.285-.01-1.04-.016-2.04-3.338.724-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.757-1.333-1.757-1.089-.745.083-.73.083-.73 1.205.085 1.84 1.236 1.84 1.236 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.76-1.605-2.665-.304-5.467-1.334-5.467-5.93 0-1.31.468-2.381 1.235-3.221-.124-.303-.535-1.525.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.289-1.552 3.296-1.23 3.296-1.23.653 1.651.242 2.873.118 3.176.77.84 1.232 1.911 1.232 3.221 0 4.61-2.807 5.624-5.479 5.921.43.371.823 1.102.823 2.222 0 1.606-.015 2.904-.015 3.296 0 .319.216.694.825.576C20.565 22.092 24 17.595 24 12.297 24 5.67 18.627.297 12 .297z" />
-                        </svg>
-                    </a>
-                    <!-- LeetCode (clean code emblem) -->
-                    <a class="social-icon" href="https://www.leetcode.com/asimhusain01" target="_blank" rel="noopener"
-                        aria-label="LeetCode">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
-                            viewBox="0 0 24 24" aria-hidden="true">
-                            <!--Boxicons v3.0.3 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                            <path
-                                d="m15.42 16.94-2.25 2.17a2.1 2.1 0 0 1-1.52.56 2.1 2.1 0 0 1-1.52-.56l-3.61-3.63a2.18 2.18 0 0 1-.58-1.55 2.07 2.07 0 0 1 .58-1.52l3.6-3.65a2.1 2.1 0 0 1 1.53-.54 2.08 2.08 0 0 1 1.52.55l2.25 2.17A1.14 1.14 0 0 0 17 9.33l-2.17-2.2a4.24 4.24 0 0 0-2-1.12l2.06-2.08a1.15 1.15 0 0 0-1.62-1.62l-8.43 8.42a4.48 4.48 0 0 0-1.24 3.2 4.57 4.57 0 0 0 1.24 3.23l3.63 3.63A4.38 4.38 0 0 0 11.66 22a4.45 4.45 0 0 0 3.2-1.25L17 18.56a1.14 1.14 0 0 0-1.61-1.62z">
-                            </path>
-                            <path d="M19.34 12.84h-8.45a1.12 1.12 0 0 0 0 2.24h8.45a1.12 1.12 0 0 0 0-2.24"></path>
-                        </svg>
-                    </a>
                     <!-- Kaggle -->
                     <a class="social-icon" href="https://www.kaggle.com/asimhusain01" target="_blank" rel="noopener"
                         aria-label="Kaggle">
@@ -1325,15 +1442,6 @@
                                 d="M15.8 8.6a1.1 1.1 0 0 1 1.6 0l2.2 2.2 2.2-2.2a1.1 1.1 0 1 1 1.6 1.6l-2.2 2.2 2.2 2.2a1.1 1.1 0 1 1-1.6 1.6l-2.2-2.2-2.2 2.2a1.1 1.1 0 1 1-1.6-1.6l2.2-2.2-2.2-2.2a1.1 1.1 0 0 1 0-1.6z" />
                         </svg>
                     </a>
-                    <!-- Email -->
-                    <a class="social-icon" href="https://mail.google.com/mail/?view=cm&fs=1&to=asiimhusaiin@gmail.com"
-                        target="_blank" rel="noopener" aria-label="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            aria-hidden="true">
-                            <path
-                                d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.25-8 5-8-5V6l8 5 8-5v2.25z" />
-                        </svg>
-                    </a>
                     <!-- WhatsApp -->
                     <a class="social-icon" href="https://wa.me/917310647227" target="_blank" rel="noopener"
                         aria-label="WhatsApp">
@@ -1341,6 +1449,48 @@
                             aria-hidden="true">
                             <path
                                 d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.52 0 .2 5.3.2 11.85c0 2.08.54 4.11 1.57 5.91L0 24l6.42-1.68a11.86 11.86 0 0 0 5.65 1.44h.01c6.54 0 11.86-5.31 11.87-11.85a11.8 11.8 0 0 0-3.43-8.43zM12.08 21.73h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.81 1 1.02-3.72-.24-.38a9.83 9.83 0 0 1-1.52-5.19C2.13 6.44 6.67 1.9 12.07 1.9c2.63 0 5.1 1.02 6.95 2.88a9.8 9.8 0 0 1 2.87 6.97c0 5.4-4.4 9.98-9.81 9.98zm5.38-7.46c-.3-.15-1.77-.88-2.04-.98-.27-.1-.46-.15-.66.15s-.75.98-.92 1.18c-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.67-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.34.45-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.03-.51-.07-.15-.66-1.6-.91-2.19-.24-.58-.48-.5-.66-.5h-.56c-.2 0-.51.07-.78.37-.27.29-1.02 1-1.02 2.43s1.04 2.81 1.18 3c.15.2 2.04 3.11 4.95 4.36.69.3 1.24.48 1.66.61.7.22 1.34.19 1.85.12.56-.08 1.77-.72 2.02-1.42.25-.7.25-1.31.17-1.43-.07-.12-.27-.2-.56-.34z" />
+                        </svg>
+                    </a>
+                    <!-- Instagram -->
+                    <a class="social-icon" href="https://www.instagram.com/asiim_husain" target="_blank"
+                        rel="noopener noreferrer" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor"
+                                stroke-width="2" />
+                            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+                            <circle cx="17.5" cy="6.5" r="1" />
+                        </svg>
+                    </a>
+                    <!-- Discord -->
+                    <a class="social-icon" href="https://discord.com/users/1135825119063847013" target="_blank"
+                        rel="noopener noreferrer" aria-label="Discord">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19.6 5.1a18 18 0 0 0-4.4-1.4l-.6 1.2a16.8 16.8 0 0 0-5.2 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.6 9.2.9 13.2 1.3 17.1a18.2 18.2 0 0 0 5.4 2.7l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.2 18.2 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.1-12zm-9.1 9.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm5 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z" />
+                        </svg>
+                    </a>
+                    <!-- Telegram -->
+                    <a class="social-icon" href="https://t.me/asiimhusain" target="_blank" rel="noopener noreferrer"
+                        aria-label="Telegram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="m21.6 3.3-3.2 17c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.2L5.1 13.4.2 11.9c-1.1-.3-1.1-1 .2-1.5L19.6 3c.9-.3 1.8.2 2 1.2z" />
+                        </svg>
+                    </a>
+                    <!-- YouTube -->
+                    <a class="social-icon" href="https://youtube.com/@codeasist?si=syYbOahggyjotyvD" target="_blank"
+                        rel="noopener noreferrer" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
+                        </svg>
+                    </a>
+                    <!-- X (Twitter) -->
+                    <a class="social-icon" href="https://twitter.com/asiimhusain" target="_blank"
+                        rel="noopener noreferrer" aria-label="X (Twitter)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.8 5.7 22H2.5l7.3-8.4L1.8 2h6.5l4.4 6.6L18.9 2zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20z" />
                         </svg>
                     </a>
                 </div>
@@ -1781,6 +1931,7 @@
 
     <!-- JavaScript -->
     <script src="js/script.js" defer></script>
+    <script src="js/architecture.js" defer></script>
 </body>
 
 </html>

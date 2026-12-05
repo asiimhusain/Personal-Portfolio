@@ -509,9 +509,77 @@
     let graphZoom = 1;
     let nodeDrag = null;
     let suppressNodeClickId = null;
+    let architecturePreviousTheme = null;
+    let systemThemeQuery = null;
+    let systemThemeListener = null;
 
     function byId(id) {
         return document.getElementById(id);
+    }
+
+    function applySystemTheme() {
+        const theme = systemThemeQuery && systemThemeQuery.matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    function restorePortfolioTheme() {
+        let savedTheme = null;
+        try {
+            savedTheme = localStorage.getItem('theme');
+        } catch (error) {
+            console.warn('Could not read the saved theme after leaving Architecture Explorer.', error);
+        }
+
+        const theme = savedTheme === 'dark' || savedTheme === 'light'
+            ? savedTheme
+            : systemThemeQuery
+                ? (systemThemeQuery.matches ? 'dark' : 'light')
+                : architecturePreviousTheme;
+        if (theme) document.documentElement.setAttribute('data-theme', theme);
+        architecturePreviousTheme = null;
+    }
+
+    function setArchitectureMode(enabled) {
+        const panel = byId('architecturePanel');
+        const trigger = byId('architecture-trigger-btn');
+        if (!panel || panel.hidden === !enabled) return;
+
+        if (enabled) {
+            architecturePreviousTheme = document.documentElement.getAttribute('data-theme');
+            systemThemeQuery = window.matchMedia
+                ? window.matchMedia('(prefers-color-scheme: dark)')
+                : null;
+            applySystemTheme();
+            systemThemeListener = applySystemTheme;
+            if (systemThemeQuery && systemThemeQuery.addEventListener) {
+                systemThemeQuery.addEventListener('change', systemThemeListener);
+            } else if (systemThemeQuery && systemThemeQuery.addListener) {
+                systemThemeQuery.addListener(systemThemeListener);
+            }
+            panel.hidden = false;
+            document.documentElement.classList.add('architecture-mode');
+            document.body.classList.add('architecture-mode');
+            if (trigger) trigger.setAttribute('aria-expanded', 'true');
+            return;
+        }
+
+        panel.hidden = true;
+        document.documentElement.classList.remove('architecture-mode');
+        document.body.classList.remove('architecture-mode');
+        if (systemThemeQuery && systemThemeListener) {
+            if (systemThemeQuery.removeEventListener) {
+                systemThemeQuery.removeEventListener('change', systemThemeListener);
+            } else if (systemThemeQuery.removeListener) {
+                systemThemeQuery.removeListener(systemThemeListener);
+            }
+        }
+        systemThemeQuery = null;
+        systemThemeListener = null;
+        restorePortfolioTheme();
+        if (trigger) {
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.focus();
+        }
     }
 
     function svgElement(tag, attributes) {
@@ -1107,6 +1175,19 @@
         if (Object.values(elements).some((element) => !element)) {
             console.error('Architecture Explorer could not initialize because a required page element is missing.');
             return;
+        }
+
+        const architectureTrigger = byId('architecture-trigger-btn');
+        const architectureExit = byId('architecture-exit');
+        if (architectureTrigger && architectureExit) {
+            architectureTrigger.addEventListener('click', (event) => {
+                event.preventDefault();
+                setArchitectureMode(true);
+            });
+            architectureExit.addEventListener('click', (event) => {
+                event.preventDefault();
+                setArchitectureMode(false);
+            });
         }
 
         elements.graph.addEventListener('pointermove', moveNodeDrag);
