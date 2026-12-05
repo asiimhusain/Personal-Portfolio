@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore source-mapped architecture diagrams and end-to-end workflows for Asim Husain's projects.">
+    <meta name="theme-color" content="#171717">
+    <script>
+        (function () {
+            var systemTheme = window.matchMedia
+                ? window.matchMedia('(prefers-color-scheme: dark)')
+                : null;
+            var applyTheme = function (isDark) {
+                var theme = isDark ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', theme);
+                var themeColor = document.querySelector('meta[name="theme-color"]');
+                if (themeColor) themeColor.content = theme === 'dark' ? '#171717' : '#f1f5f9';
+            };
+            applyTheme(systemTheme ? systemTheme.matches : false);
+            if (systemTheme && systemTheme.addEventListener) {
+                systemTheme.addEventListener('change', function (event) {
+                    applyTheme(event.matches);
+                });
+            } else if (systemTheme && systemTheme.addListener) {
+                systemTheme.addListener(function (event) {
+                    applyTheme(event.matches);
+                });
+            }
+        })();
+    </script>
+    <title>Architecture Explorer | Asim Husain</title>
+    <link rel="icon" type="image/webp" href="images/favicon.webp">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/architecture.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap">
+</head>
+
+<body class="architecture-page">
+    <div class="rec-dashboard architecture-dashboard">
+        <aside class="rec-sidebar architecture-sidebar">
+            <div class="rec-sidebar-brand architecture-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="5" cy="12" r="2" />
+                    <circle cx="19" cy="5" r="2" />
+                    <circle cx="19" cy="19" r="2" />
+                    <path d="m7 11 10-5M7 13l10 5" />
+                </svg>
+                <span>Architecture</span>
+            </div>
+
+            <nav class="rec-sidebar-projects architecture-projects" aria-label="Project architecture">
+                <h2 class="rec-sidebar-section-title">Projects</h2>
+                <button class="rec-sidebar-project-link is-active" type="button" data-project-id="portfolio"
+                    aria-current="page">
+                    <span class="rec-sidebar-proj-dot" style="--dot-color:#22d3ee"></span><span>Portfolio</span>
+                </button>
+                <button class="rec-sidebar-project-link" type="button" data-project-id="rag">
+                    <span class="rec-sidebar-proj-dot" style="--dot-color:#06b6d4"></span><span>RAG System</span>
+                </button>
+                <button class="rec-sidebar-project-link" type="button" data-project-id="curehelp">
+                    <span class="rec-sidebar-proj-dot" style="--dot-color:#2755d2"></span><span>CureHelp+</span>
+                </button>
+                <button class="rec-sidebar-project-link" type="button" data-project-id="intervbot">
+                    <span class="rec-sidebar-proj-dot" style="--dot-color:#14b8a6"></span><span>IntervBot</span>
+                </button>
+                <button class="rec-sidebar-project-link" type="button" data-project-id="tinyurl">
+                    <span class="rec-sidebar-proj-dot" style="--dot-color:#7c3aed"></span><span>TinyURL</span>
+                </button>
+                <button class="rec-sidebar-project-link" type="button" data-project-id="predictrade">
+                    <span class="rec-sidebar-proj-dot" style="--dot-color:#10b981"></span><span>PredicTrade</span>
+                </button>
+                <button class="rec-sidebar-project-link" type="button" data-project-id="nexora">
+                    <span class="rec-sidebar-proj-dot" style="--dot-color:#a89cff"></span><span>Nexora</span>
+                </button>
+            </nav>
+
+            <a class="rec-sidebar-exit architecture-exit" href="index.html"
+                aria-label="Exit Architecture Explorer and return to the portfolio">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5M15 12H3" />
+                    <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" />
+                </svg>
+                <span>Exit</span>
+            </a>
+        </aside>
+
+        <main class="rec-main architecture-main">
+            <header class="rec-header architecture-header">
+                <div class="rec-header-left">
+                    <h1 class="rec-header-title">Architecture Explorer</h1>
+                </div>
+            </header>
+
+            <div class="architecture-content">
+                <div class="architecture-layout">
+                    <section class="architecture-graph-panel" aria-label="Interactive architecture diagram">
+                        <div class="architecture-toolbar">
+                            <div class="architecture-filter-row" role="group" aria-label="Filter node type">
+                                <button type="button" class="architecture-filter is-active" data-filter="all"
+                                    aria-pressed="true">All elements</button>
+                                <button type="button" class="architecture-filter" data-filter="workflow"
+                                    aria-pressed="false">Workflows</button>
+                                <button type="button" class="architecture-filter" data-filter="component"
+                                    aria-pressed="false">Components</button>
+                                <button type="button" class="architecture-filter" data-filter="state"
+                                    aria-pressed="false">States &amp; data</button>
+                                <button type="button" class="architecture-filter" data-filter="integration"
+                                    aria-pressed="false">Integrations</button>
+                            </div>
+                            <label class="architecture-search">
+                                <span class="sr-only">Search architecture nodes</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m20 20-4-4" />
+                                </svg>
+                                <input id="architecture-search" type="search" placeholder="Find component, state, integration…"
+                                    autocomplete="off">
+                            </label>
+                            <div class="architecture-zoom-controls" role="group" aria-label="Diagram zoom">
+                                <button type="button" id="architecture-zoom-out" aria-label="Zoom out">−</button>
+                                <span id="architecture-zoom-value" aria-live="polite">100%</span>
+                                <button type="button" id="architecture-zoom-in" aria-label="Zoom in">+</button>
+                                <button type="button" id="architecture-fit" aria-label="Fit diagram to view">Fit</button>
+                            </div>
+                        </div>
+
+                        <div id="architecture-graph-viewport" class="architecture-graph-viewport"
+                            tabindex="0" aria-label="Scrollable architecture graph">
+                            <svg id="architecture-graph" class="architecture-graph" role="group"
+                                aria-label="Project architecture nodes and connections"></svg>
+                        </div>
+                        <p class="architecture-graph-caption" id="architecture-graph-caption" aria-live="polite" hidden></p>
+                    </section>
+                </div>
+
+                <div class="architecture-workflow-layout">
+                    <section class="architecture-workflows" aria-labelledby="architecture-workflows-heading">
+                        <div class="architecture-section-heading">
+                            <div>
+                                <p class="architecture-eyebrow">END-TO-END</p>
+                                <h2 id="architecture-workflows-heading">Key workflows</h2>
+                            </div>
+                            <p>Select any step to trace it in the diagram.</p>
+                        </div>
+                        <div id="architecture-workflow-list" class="architecture-workflow-list"></div>
+                    </section>
+
+                    <aside class="architecture-inspector" aria-labelledby="architecture-inspector-heading">
+                        <div class="architecture-inspector-heading">
+                            <div>
+                                <p class="architecture-eyebrow">COMPONENT INSPECTOR</p>
+                                <h2 id="architecture-inspector-heading">Select a node</h2>
+                            </div>
+                            <span id="architecture-node-kind" class="architecture-kind-badge">—</span>
+                        </div>
+                        <p id="architecture-node-detail" class="architecture-node-detail">
+                            Choose a circle in the diagram to see its implementation role and neighboring components.
+                        </p>
+                        <div class="architecture-inspector-section">
+                            <h3>Connected to</h3>
+                            <div id="architecture-connections" class="architecture-connection-list">
+                                <span class="architecture-empty-note">No node selected</span>
+                            </div>
+                        </div>
+                        <div class="architecture-inspector-section">
+                            <h3>Source note</h3>
+                            <p id="architecture-node-source" class="architecture-source-note">
+                                Components are mapped from project source or linked repository documentation.
+                            </p>
+                        </div>
+                    </aside>
+                </div>
+
+                <p class="architecture-disclaimer" id="architecture-disclaimer" hidden></p>
+            </div>
+        </main>
+    </div>
+    <script src="js/architecture.js" defer></script>
+</body>
+
+</html>

@@ -56,7 +56,6 @@ body {
   color: var(--text);
   overflow-x: hidden;
   overflow-y: auto;
-  user-select: none;
   font-family: 'Poppins', sans-serif;
   transition: background-color 200ms ease, color 200ms ease;
   -ms-overflow-style: none;
@@ -2186,7 +2185,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 }
 
 /* Styles adapted directly from the provided gooey example (scoped to header .gooey-btn) */
-.nav-container main.dark {
+.nav-container #app.dark {
   display: block;
 }
 
@@ -2434,6 +2433,12 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   margin: 10px;
   transition: transform 0.36s cubic-bezier(.2, .9, .2, 1), color 0.18s ease, opacity 0.18s ease;
   transform: scale(1);
+}
+
+.social-links .social-icon[aria-label="LeetCode"],
+.social-links .social-icon[aria-label="WhatsApp"],
+.social-links .social-icon[aria-label="Kaggle"] {
+  display: none !important;
 }
 
 /* Sequential left-side icon reveal (wave/ripple) */
@@ -6707,7 +6712,7 @@ body.freeze-scroll {
 /* Footer social icons horizontal styling */
 .footer-social-links {
   position: absolute;
-  right: -100px;
+  right: 50px;
   bottom: 0;
   display: flex;
   flex-direction: row;
@@ -6715,10 +6720,41 @@ body.freeze-scroll {
   gap: 16px;
 }
 
+.footer-right-links {
+  position: absolute;
+  right: -226px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 130px;
+}
+
+.footer-right-links .footer-left-btn {
+  white-space: nowrap;
+}
+
+.footer-right-links a.footer-left-btn {
+  text-decoration: none;
+}
+
+.footer-right-links .footer-left-btn:hover,
+.footer-right-links .footer-left-btn:focus-visible {
+  transform: translateX(-4px);
+}
+
 @media (max-width: 768px) {
   .footer-social-links {
     position: static;
     justify-content: center;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .footer-right-links {
+    position: static;
+    align-items: center;
     width: 100%;
     margin-top: 12px;
   }
@@ -6768,10 +6804,10 @@ body.freeze-scroll {
   transform: translateX(-50%) scale(1) !important;
 }
 
-/* Footer left links (Courses, Games) */
+/* Footer left links (Compiler, Games, Career Timeline) */
 .footer-left-links {
   position: absolute;
-  left: -100px;
+  left: -130px;
   bottom: 0;
   display: flex;
   flex-direction: column;
@@ -6825,6 +6861,65 @@ body.freeze-scroll {
   .footer-left-btn:hover,
   .footer-left-btn:focus-visible {
     transform: scale(1.05);
+  }
+
+  .footer-right-links .footer-left-btn:hover,
+  .footer-right-links .footer-left-btn:focus-visible {
+    transform: scale(1.05);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .footer-left-links,
+  .footer-social-links,
+  .footer-right-links {
+    position: static;
+    width: 100%;
+  }
+
+  .footer-left-links {
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+
+  .footer-social-links {
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .footer-right-links {
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .footer-right-links .footer-left-btn:hover,
+  .footer-right-links .footer-left-btn:focus-visible {
+    transform: scale(1.05);
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1391px) {
+  .footer-left-links {
+    left: -30px;
+  }
+
+  .footer-social-links {
+    right: 196px;
+  }
+
+  .footer-right-links {
+    right: -80px;
+  }
+}
+
+@media (min-width: 1392px) and (max-width: 1551px) {
+  .footer-left-links {
+    left: max(-130px, calc((1200px - 100vw) / 2));
+  }
+
+  .footer-right-links {
+    right: max(-226px, calc((1100px - 100vw) / 2));
   }
 }
 

@@ -33,13 +33,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="preload" as="style"
-        href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Concert+One&family=Open+Sans:wght@600;700&family=Poppins:wght@500;700&family=Potta+One&family=Raleway:wght@300&family=Ubuntu&display=swap">
+        href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Open+Sans:wght@600;700&family=Poppins:wght@500;700&family=Potta+One&family=Raleway:wght@300&family=Ubuntu&display=swap">
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Concert+One&family=Open+Sans:wght@600;700&family=Poppins:wght@500;700&family=Potta+One&family=Raleway:wght@300&family=Ubuntu&display=swap"
+        href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Open+Sans:wght@600;700&family=Poppins:wght@500;700&family=Potta+One&family=Raleway:wght@300&family=Ubuntu&display=swap"
         media="print" onload="this.onload=null;this.media='all'">
     <noscript>
         <link rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Concert+One&family=Open+Sans:wght@600;700&family=Poppins:wght@500;700&family=Potta+One&family=Raleway:wght@300&family=Ubuntu&display=swap">
+            href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Open+Sans:wght@600;700&family=Poppins:wght@500;700&family=Potta+One&family=Raleway:wght@300&family=Ubuntu&display=swap">
     </noscript>
 
 </head>
@@ -105,31 +105,31 @@
     </div>
 
     <!-- Top-right navigation buttons -->
-    <div class="top-right-nav">
+    <nav class="top-right-nav" aria-label="Primary navigation">
         <div class="nav-container">
-            <main id="app" class="dark">
+            <div id="app" class="dark">
                 <div>
                     <button type="button" class="gooey-btn" id="agent-nav-btn"
                         aria-describedby="assistantHint">MY&nbsp;ASSISTANT</button>
                     <button type="button" class="gooey-btn" data-target="#projects">MY&nbsp;WORK</button>
-                    <button type="button" class="gooey-btn" id="recruiter-trigger-btn">RECRUITER&nbsp;MODE</button>
                     <a id="resume-trigger" class="gooey-btn" href="files/resume.pdf" target="_blank" rel="noopener"
                         aria-label="Resume">RESUME</a>
+                    <a class="gooey-btn" href="architecture.html">ARCHITECTURE</a>
                 </div>
-            </main>
+            </div>
             <div id="assistantHint" class="assistant-hint" role="note" aria-hidden="true">
                 <p class="assistant-hint-message"
                     data-message="How Can I Assist You !!">
                 </p>
             </div>
         </div>
-    </div>
+    </nav>
 
     <!-- Recruiter Mode Focus Panel - SaaS Dashboard -->
     <section id="recruiterModePanel" class="recruiter-mode-panel" aria-labelledby="recruiterModeTitle">
         <div class="recruiter-mode-inner rec-dashboard">
 
-            <!-- â”€â”€â”€ Left Sidebar Nav â”€â”€â”€ -->
+            <!-- Left sidebar navigation -->
             <nav class="rec-sidebar" aria-label="Recruiter dashboard navigation">
                 <div class="rec-sidebar-brand">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -196,7 +196,7 @@
                 </button>
             </nav>
 
-            <!-- â”€â”€â”€ Main Content Area â”€â”€â”€ -->
+            <!-- Main content area -->
             <div class="rec-main">
 
                 <!-- Top Header Bar -->
@@ -212,7 +212,7 @@
                     </div>
                 </header>
 
-                <!-- â”€â”€â”€ DASHBOARD VIEW â”€â”€â”€ -->
+                <!-- Dashboard view -->
                 <div class="rec-view rec-view--dashboard is-active" data-rec-view="dashboard">
 
                     <!-- Summary Line -->
@@ -408,6 +408,7 @@
             </div><!-- .recruiter-mode-inner -->
     </section>
 
+    <main id="main-content">
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
         <canvas id="particleBackgroundCanvas" class="particle-background-canvas" aria-hidden="true"></canvas>
@@ -1214,6 +1215,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer class="main-footer">
         <div class="footer-content">
@@ -1259,14 +1262,6 @@
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16" />
                         </svg>Online Compiler
-                    </button>
-                    <button type="button" class="footer-left-btn" id="footer-courses-btn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8" aria-hidden="true">
-                            <path d="M4.5 5.5h15" stroke-linecap="round" />
-                            <path d="M4.5 12h15" stroke-linecap="round" />
-                            <path d="M4.5 18.5h15" stroke-linecap="round" />
-                        </svg>Courses Notes
                     </button>
                     <button type="button" class="footer-left-btn" id="footer-games-btn">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1348,6 +1343,23 @@
                                 d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.52 0 .2 5.3.2 11.85c0 2.08.54 4.11 1.57 5.91L0 24l6.42-1.68a11.86 11.86 0 0 0 5.65 1.44h.01c6.54 0 11.86-5.31 11.87-11.85a11.8 11.8 0 0 0-3.43-8.43zM12.08 21.73h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.81 1 1.02-3.72-.24-.38a9.83 9.83 0 0 1-1.52-5.19C2.13 6.44 6.67 1.9 12.07 1.9c2.63 0 5.1 1.02 6.95 2.88a9.8 9.8 0 0 1 2.87 6.97c0 5.4-4.4 9.98-9.81 9.98zm5.38-7.46c-.3-.15-1.77-.88-2.04-.98-.27-.1-.46-.15-.66.15s-.75.98-.92 1.18c-.17.2-.34.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.67-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.34.45-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.03-.51-.07-.15-.66-1.6-.91-2.19-.24-.58-.48-.5-.66-.5h-.56c-.2 0-.51.07-.78.37-.27.29-1.02 1-1.02 2.43s1.04 2.81 1.18 3c.15.2 2.04 3.11 4.95 4.36.69.3 1.24.48 1.66.61.7.22 1.34.19 1.85.12.56-.08 1.77-.72 2.02-1.42.25-.7.25-1.31.17-1.43-.07-.12-.27-.2-.56-.34z" />
                         </svg>
                     </a>
+                </div>
+                <div class="footer-right-links" role="group" aria-label="Additional options">
+                    <button type="button" class="footer-left-btn" id="recruiter-trigger-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="7" width="18" height="13" rx="2" />
+                            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" />
+                        </svg>Recruiter Mode
+                    </button>
+                    <button type="button" class="footer-left-btn" id="footer-courses-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" aria-hidden="true">
+                            <path d="M4.5 5.5h15" stroke-linecap="round" />
+                            <path d="M4.5 12h15" stroke-linecap="round" />
+                            <path d="M4.5 18.5h15" stroke-linecap="round" />
+                        </svg>Courses Notes
+                    </button>
                 </div>
             </div>
         </div>
@@ -1462,14 +1474,14 @@
                     <div id="coursesTree" class="courses-tree" tabindex="0" aria-label="Notes file tree"></div>
                 </aside>
 
-                <main class="courses-viewer-panel" aria-label="Course file viewer">
+                <section class="courses-viewer-panel" aria-label="Course file viewer">
                     <div id="coursesViewerState" class="courses-viewer-state">Select a file from Notes to open it here.
                     </div>
                     <div id="coursesViewerLoading" class="courses-viewer-loading" aria-live="polite">Loading file...
                     </div>
                     <iframe id="coursesPdfViewer" class="courses-pdf-viewer" title="PDF Viewer"></iframe>
                     <article id="coursesTextViewer" class="courses-text-viewer"></article>
-                </main>
+                </section>
             </div>
         </section>
     </div>
@@ -1508,14 +1520,14 @@
 
             <div id="gamesLoader" class="games-loader" aria-live="polite">Loading game...</div>
 
-            <main id="gamesViewport" class="games-viewport" tabindex="0">
+            <div id="gamesViewport" class="games-viewport" tabindex="0" role="region" aria-label="Game area">
                 <canvas id="gamesCanvas" class="games-canvas" width="1280" height="720"
                     aria-label="Game canvas"></canvas>
                 <div id="gamesStartOverlay" class="games-start-overlay" aria-hidden="true">
-                    <button type="button" id="gamesStartBtn" class="games-start-btn" aria-label="Play current game">â–¶
+                    <button type="button" id="gamesStartBtn" class="games-start-btn" aria-label="Play current game">&#9654;
                         Play</button>
                 </div>
-            </main>
+            </div>
 
             <footer class="games-footer-controls">
                 <div id="gamesStatusText" class="games-status-text">Score: 0</div>

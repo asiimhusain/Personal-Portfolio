@@ -174,7 +174,7 @@ function initializeParticleBackground() {
         const area = Math.max(320, width) * Math.max(320, height);
         const mobile = isMobileDevice();
         const target = Math.floor(area / (mobile ? 4500 : 5000));
-        return 2 * Math.max(mobile ? 60 : 100, Math.min(target, mobile ? 120 : 240));
+        return Math.max(mobile ? 60 : 100, Math.min(target, mobile ? 120 : 240));
     };
 
     const randomRange = (min, max) => min + Math.random() * (max - min);
@@ -289,7 +289,7 @@ function initializeParticleBackground() {
         }
 
         ctx.globalAlpha = 1;
-        rafId = requestAnimationFrame(frame);
+        rafId = prefersReduced ? null : requestAnimationFrame(frame);
     };
 
     resize();
