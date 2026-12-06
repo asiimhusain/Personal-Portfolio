@@ -447,7 +447,7 @@ function initializeSmoothCursor() {
 // Page initialization
 function initializePage() {
     initializeParticleBackground();
-    initializeThemeToggle();
+    initializeSystemTheme();
     initializeRecruiterMode();
     initializeTypewriter();
     initializeSmoothCursor();
@@ -502,25 +502,20 @@ function initializeAssistantScript() {
     trigger.addEventListener('click', loadAssistant);
 }
 
-// Delayed top reveal for theme toggle and header buttons
+// Delayed reveal for the header navigation
 function initializeTopControlsReveal() {
-    const themeToggle = byId('themeToggle');
     const topNav = document.querySelector('.top-right-nav');
-    if (!themeToggle && !topNav) return;
+    if (!topNav) return;
 
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced) {
-        if (themeToggle) themeToggle.classList.add('is-revealed');
-        if (topNav) topNav.classList.add('is-revealed');
+        topNav.classList.add('is-revealed');
         return;
     }
 
     setTimeout(() => {
-        if (themeToggle) themeToggle.classList.add('is-revealed');
-        setTimeout(() => {
-            if (topNav) topNav.classList.add('is-revealed');
-        }, 120);
+        topNav.classList.add('is-revealed');
     }, 150);
 }
 
@@ -747,7 +742,6 @@ function initializeMagneticButtons() {
     const selectors = [
         '.nav-container .gooey-btn',
         '#hireMeBtn',
-        '#themeToggle',
         '#sendMessageBtn',
         '.contact-form .gooey-btn',
         '.main-footer .gooey-btn',
@@ -787,7 +781,7 @@ function initializeMagneticButtons() {
             // small scale feedback based on distance
             const dist = Math.hypot(tx, ty);
             const scale = 1 + Math.min(0.22, dist / scaleDiv);
-            // if element supports --mag-scale (theme-toggle, hire-me), set it
+            // Apply scale feedback to elements that define --mag-scale.
             if (supportsMagScale) {
                 el.style.setProperty('--mag-scale', scale);
             }
@@ -1255,135 +1249,19 @@ function drawDonut(ctx, cx, cy, radius, thickness, segments) {
 /* 8) Theme Management */
 /* ========================================================================== */
 
-// Theme toggle and persistence
-function initializeThemeToggle() {
-    const toggle = document.getElementById('themeToggle');
-    if (!toggle) return;
+function initializeSystemTheme() {
+    if (!window.matchMedia) return;
 
-    const getStoredTheme = () => {
-        const t = localStorage.getItem('theme');
-        return (t === 'dark' || t === 'light') ? t : null;
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const applySystemTheme = (event) => {
+        document.documentElement.setAttribute('data-theme', event.matches ? 'dark' : 'light');
     };
 
-    const getSystemTheme = () => {
-        try {
-            return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-        } catch (_) {
-            return 'light';
-        }
-    };
-
-    const mobileViewport = window.matchMedia
-        ? window.matchMedia('(max-width: 480px), (max-height: 480px) and (hover: none) and (pointer: coarse)')
-        : null;
-    const applyTheme = (theme) => {
-        document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'dark') toggle.classList.add('is-dark');
-        else toggle.classList.remove('is-dark');
-        toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    };
-
-    // Initialize: use stored preference if present; otherwise follow system
-    const stored = mobileViewport && mobileViewport.matches ? null : getStoredTheme();
-    const initial = stored || getSystemTheme();
-    applyTheme(initial);
-
-    // Follow system changes live (when no manual preference)
-    let mql = null;
-    const attachSystemListenerIfNeeded = () => {
-        if (mql || !window.matchMedia) return;
-        mql = window.matchMedia('(prefers-color-scheme: dark)');
-        const onSystemChange = (e) => {
-            if ((mobileViewport && mobileViewport.matches) || !getStoredTheme()) {
-                applyTheme(e.matches ? 'dark' : 'light');
-            }
-        };
-        try {
-            if (typeof mql.addEventListener === 'function') mql.addEventListener('change', onSystemChange);
-            else if (typeof mql.addListener === 'function') mql.addListener(onSystemChange);
-        } catch (_) { }
-    };
-    if (!stored || (mobileViewport && mobileViewport.matches)) attachSystemListenerIfNeeded();
-
-    if (mobileViewport) {
-        const onViewportChange = (event) => {
-            applyTheme(event.matches ? getSystemTheme() : (getStoredTheme() || getSystemTheme()));
-            if (event.matches) attachSystemListenerIfNeeded();
-        };
-        try {
-            if (typeof mobileViewport.addEventListener === 'function') mobileViewport.addEventListener('change', onViewportChange);
-            else if (typeof mobileViewport.addListener === 'function') mobileViewport.addListener(onViewportChange);
-        } catch (_) { }
-    }
-
-    let longPressTriggered = false;
-
-    toggle.addEventListener('click', () => {
-        if (longPressTriggered) {
-            longPressTriggered = false;
-            return;
-        }
-        const current = document.documentElement.getAttribute('data-theme') || getSystemTheme();
-        const next = current === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        // Persist manual choice; this opt-out stops auto-following system
-        try { localStorage.setItem('theme', next); } catch (e) { }
-    });
-
-    // Context menu (right-click) and long-press to open theme menu
-    const menu = document.getElementById('themeMenu');
-    const resetBtn = document.getElementById('resetSystemTheme');
-    if (menu && resetBtn) {
-        function positionMenu() {
-            const r = toggle.getBoundingClientRect();
-            const top = r.bottom + 8;
-            const left = r.left;
-            menu.style.top = `${Math.round(top)}px`;
-            menu.style.left = `${Math.round(left)}px`;
-        }
-
-        function showMenu(e) {
-            e && e.preventDefault && e.preventDefault();
-            positionMenu();
-            menu.classList.add('show');
-            menu.setAttribute('aria-hidden', 'false');
-            document.addEventListener('click', outsideClose, { once: true });
-            document.addEventListener('keydown', escClose, { once: true });
-        }
-        function hideMenu() {
-            menu.classList.remove('show');
-            menu.setAttribute('aria-hidden', 'true');
-        }
-        function outsideClose(ev) {
-            if (!menu.contains(ev.target) && ev.target !== toggle) hideMenu();
-        }
-        function escClose(ev) {
-            if (ev.key === 'Escape') hideMenu();
-        }
-
-        // Right-click support
-        toggle.addEventListener('contextmenu', showMenu);
-
-        // Long-press for touch devices
-        let pressTimer = null;
-        const startPress = () => {
-            clearTimeout(pressTimer);
-            pressTimer = setTimeout(() => {
-                longPressTriggered = true;
-                showMenu();
-            }, 600);
-        };
-        const endPress = () => { clearTimeout(pressTimer); };
-        toggle.addEventListener('pointerdown', startPress);
-        toggle.addEventListener('pointerup', endPress);
-        toggle.addEventListener('pointerleave', endPress);
-
-        resetBtn.addEventListener('click', () => {
-            try { localStorage.removeItem('theme'); } catch (_) { }
-            applyTheme(getSystemTheme());
-            attachSystemListenerIfNeeded();
-            hideMenu();
-        });
+    applySystemTheme(systemTheme);
+    if (typeof systemTheme.addEventListener === 'function') {
+        systemTheme.addEventListener('change', applySystemTheme);
+    } else if (typeof systemTheme.addListener === 'function') {
+        systemTheme.addListener(applySystemTheme);
     }
 }
 

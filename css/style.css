@@ -141,53 +141,6 @@ body.smooth-cursor-active button {
   z-index: 999;
 }
 
-.theme-toggle {
-  position: absolute;
-  top: 14px;
-  left: 20px;
-  z-index: 10001;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  --mag-x: 0px;
-  --mag-y: 0px;
-  --mag-scale: 1;
-  opacity: 0;
-  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  transform: translate(var(--mag-x), var(--mag-y)) scale(var(--mag-scale));
-}
-
-.theme-toggle.is-revealed {
-  animation: topControlDropIn 1000ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
-
-.theme-toggle:hover {
-  --mag-scale: 1.05;
-}
-
-.theme-toggle:active {
-  --mag-scale: 0.98;
-}
-
-.theme-toggle .icon-sun {
-  display: none;
-}
-
-.theme-toggle.is-dark .icon-moon {
-  display: none;
-}
-
-.theme-toggle.is-dark .icon-sun {
-  display: block;
-}
-
 /* ── Recruiter Mode — SaaS Dashboard ── */
 
 .recruiter-mode-panel {
@@ -218,11 +171,6 @@ body.recruiter-mode .projects-section,
 body.recruiter-mode .blog-section,
 body.recruiter-mode .main-footer,
 body.recruiter-mode .top-right-nav {
-  display: none !important;
-}
-
-/* Hide theme toggle in Recruiter Mode */
-body.recruiter-mode .theme-toggle {
   display: none !important;
 }
 
@@ -1660,40 +1608,6 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   }
 }
 
-/* Small theme menu (for Reset to System) */
-.theme-menu {
-  position: fixed;
-  display: none;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  border-radius: 8px;
-  padding: 6px;
-  z-index: 10002;
-  min-width: 160px;
-}
-
-.theme-menu.show {
-  display: block;
-}
-
-.theme-menu button {
-  width: 100%;
-  background: transparent;
-  color: var(--text);
-  border: none;
-  text-align: left;
-  padding: 8px 10px;
-  border-radius: 6px;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.theme-menu button:hover {
-  background: color-mix(in srgb, var(--primary) 10%, transparent);
-}
-
 .nav-container {
   display: flex;
   gap: 10px;
@@ -2559,7 +2473,6 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
     animation: none !important;
   }
 
-  .theme-toggle,
   .top-right-nav {
     opacity: 1;
     transform: none !important;
@@ -3695,10 +3608,10 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   min-width: 60px;
   min-height: 24px;
   padding: 2px 6px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--glow-color, var(--primary));
   border-radius: 8px;
-  background: color-mix(in srgb, var(--text) 4%, var(--surface));
-  color: var(--text);
+  background: color-mix(in srgb, var(--glow-color, var(--primary)) 12%, var(--surface));
+  color: var(--glow-color, var(--primary));
   font-size: 10px;
   font-weight: 600;
   text-decoration: none;
@@ -3707,9 +3620,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 
 .project-card-action:hover,
 .project-card-action:focus-visible {
-  border-color: var(--glow-color, var(--primary));
-  background: color-mix(in srgb, var(--glow-color, var(--primary)) 12%, var(--surface));
-  color: var(--glow-color, var(--primary));
+  background: color-mix(in srgb, var(--glow-color, var(--primary)) 20%, var(--surface));
 }
 
 .project-card-action.is-unavailable {
@@ -5340,13 +5251,6 @@ body.freeze-scroll {
 @media only screen and (max-width: 768px) {
   html {
     font-size: 12px;
-  }
-
-  /* Mobile: ensure theme toggle fully visible and on top */
-  .theme-toggle {
-    z-index: 10001;
-    top: calc(env(safe-area-inset-top, 0px) + 12px);
-    left: 16px;
   }
 
   .hero-content {
@@ -7019,8 +6923,6 @@ body.architecture-mode #main-content,
 body.architecture-mode #recruiterModePanel,
 body.architecture-mode .main-footer,
 body.architecture-mode .top-right-nav,
-body.architecture-mode .theme-toggle,
-body.architecture-mode .theme-menu,
 body.architecture-mode .right-sidebar,
 body.architecture-mode #smooth-cursor,
 body.architecture-mode #scrollTopBtn,
@@ -7987,7 +7889,6 @@ body.smooth-cursor-active.architecture-mode .architecture-page .architecture-gra
 
 /* Phone-only layout and touch refinements. */
 @media (max-width: 480px) {
-  .theme-toggle,
   .speak-btn-clean,
   .rec-sidebar-exit,
   .architecture-projects .rec-sidebar-project-link,
@@ -8225,11 +8126,6 @@ body.smooth-cursor-active.architecture-mode .architecture-page .architecture-gra
 }
 
 @media (max-width: 480px), (max-height: 480px) and (hover: none) and (pointer: coarse) {
-  .theme-toggle,
-  .theme-menu {
-    display: none !important;
-  }
-
   .top-right-nav {
     top: calc(env(safe-area-inset-top, 0px) + 8px);
     right: 8px;

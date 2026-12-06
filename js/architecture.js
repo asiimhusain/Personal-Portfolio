@@ -510,32 +510,16 @@
     let nodeDrag = null;
     let suppressNodeClickId = null;
     let architecturePreviousTheme = null;
-    let systemThemeQuery = null;
-    let systemThemeListener = null;
 
     function byId(id) {
         return document.getElementById(id);
     }
 
-    function applySystemTheme() {
-        const theme = systemThemeQuery && systemThemeQuery.matches ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-    }
-
     function restorePortfolioTheme() {
-        let savedTheme = null;
-        try {
-            savedTheme = localStorage.getItem('theme');
-        } catch (error) {
-            console.warn('Could not read the saved theme after leaving Architecture Explorer.', error);
-        }
-
-        const theme = savedTheme === 'dark' || savedTheme === 'light'
-            ? savedTheme
-            : systemThemeQuery
-                ? (systemThemeQuery.matches ? 'dark' : 'light')
-                : architecturePreviousTheme;
-        if (theme) document.documentElement.setAttribute('data-theme', theme);
+        const systemTheme = window.matchMedia
+            ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+            : architecturePreviousTheme;
+        if (systemTheme) document.documentElement.setAttribute('data-theme', systemTheme);
         architecturePreviousTheme = null;
     }
 
@@ -546,16 +530,6 @@
 
         if (enabled) {
             architecturePreviousTheme = document.documentElement.getAttribute('data-theme');
-            systemThemeQuery = window.matchMedia
-                ? window.matchMedia('(prefers-color-scheme: dark)')
-                : null;
-            applySystemTheme();
-            systemThemeListener = applySystemTheme;
-            if (systemThemeQuery && systemThemeQuery.addEventListener) {
-                systemThemeQuery.addEventListener('change', systemThemeListener);
-            } else if (systemThemeQuery && systemThemeQuery.addListener) {
-                systemThemeQuery.addListener(systemThemeListener);
-            }
             panel.hidden = false;
             document.documentElement.classList.add('architecture-mode');
             document.body.classList.add('architecture-mode');
@@ -566,15 +540,6 @@
         panel.hidden = true;
         document.documentElement.classList.remove('architecture-mode');
         document.body.classList.remove('architecture-mode');
-        if (systemThemeQuery && systemThemeListener) {
-            if (systemThemeQuery.removeEventListener) {
-                systemThemeQuery.removeEventListener('change', systemThemeListener);
-            } else if (systemThemeQuery.removeListener) {
-                systemThemeQuery.removeListener(systemThemeListener);
-            }
-        }
-        systemThemeQuery = null;
-        systemThemeListener = null;
         restorePortfolioTheme();
         if (trigger) {
             trigger.setAttribute('aria-expanded', 'false');

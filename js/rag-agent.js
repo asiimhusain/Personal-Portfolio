@@ -159,28 +159,42 @@
         if (!statusIndicator) return;
 
         setStatus('connecting', 'Connecting...');
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4000);
+        activeApiUrl = PROD_API_URL;
 
-        try {
-            activeApiUrl = PROD_API_URL;
-            const response = await fetch(`${PROD_API_URL}/status`, {
-                method: 'GET',
-                headers: { 'Accept': 'application/json' },
-                signal: controller.signal
-            });
+        const timeoutMs = 15000;
+        const maxAttempts = 2;
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
-            if (response.ok) {
-                const data = await response.json();
-                if (data.status === 'running') {
-                    setStatus('online', `Online • ${data.document_count || 26} docs`);
-                    return;
+            try {
+                const response = await fetch(`${PROD_API_URL}/status`, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' },
+                    signal: controller.signal
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Status check returned HTTP ${response.status}`);
                 }
+
+                const data = await response.json();
+                if (data.status !== 'running') {
+                    throw new Error(`Unexpected backend status: ${data.status}`);
+                }
+
+                setStatus('online', `Online • ${data.document_count || 26} docs`);
+                return;
+            } catch (error) {
+                console.warn(`Production RAG API status check ${attempt}/${maxAttempts}:`, error);
+            } finally {
+                clearTimeout(timeoutId);
             }
-        } catch (error) {
-            console.warn('Production RAG API status check:', error);
-        } finally {
-            clearTimeout(timeoutId);
+
+            if (attempt < maxAttempts) {
+                setStatus('connecting', 'Reconnecting...');
+                await new Promise(resolve => setTimeout(resolve, 800));
+            }
         }
 
         setStatus('error', 'Offline');

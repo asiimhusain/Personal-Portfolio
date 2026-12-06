@@ -10,19 +10,12 @@
     <title>Asim Husain</title>
     <link rel="icon" type="image/webp" href="images/favicon.webp">
 
-    <!-- Apply theme as early as possible: user's stored preference or system default -->
+    <!-- Apply the system theme before styles render to avoid a theme flash. -->
     <script>
         (function () {
             try {
-                var isMobileViewport = window.matchMedia &&
-                    window.matchMedia('(max-width: 480px), (max-height: 480px) and (hover: none) and (pointer: coarse)').matches;
-                var stored = isMobileViewport ? null : localStorage.getItem('theme');
-                if (stored === 'dark' || stored === 'light') {
-                    document.documentElement.setAttribute('data-theme', stored);
-                } else {
-                    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
-                }
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
             } catch (e) {
                 var prefersDarkFallback = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
                 document.documentElement.setAttribute('data-theme', prefersDarkFallback ? 'dark' : 'light');
@@ -88,25 +81,6 @@
             </feComponentTransfer>
         </filter>
     </svg>
-
-    <!-- Theme toggle (top-left) -->
-    <button id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
-        <!-- Moon (shown in light theme) -->
-        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 1 0 21 12.79z"></path>
-        </svg>
-        <!-- Sun (shown in dark theme) -->
-        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-                d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.8 1.42-1.42zm10.48 0l1.79-1.79 1.41 1.41-1.8 1.79-1.4-1.41zM12 4V1h-0v3h0zm0 19v-3h0v3h0zM4 12H1v0h3v0zm19 0h-3v0h3v0zM6.76 19.16l-1.42 1.42-1.79-1.8 1.41-1.41 1.8 1.79zm10.48 0l1.4 1.41 1.8-1.79-1.41-1.41-1.79 1.79zM12 8a4 4 0 100 8 4 4 0 000-8z">
-            </path>
-        </svg>
-    </button>
-
-    <!-- Small theme menu: appears on right-click/long-press of theme toggle -->
-    <div id="themeMenu" class="theme-menu" role="menu" aria-hidden="true">
-        <button type="button" id="resetSystemTheme" role="menuitem">Reset to System</button>
-    </div>
 
     <!-- Top-right navigation buttons -->
     <nav class="top-right-nav" aria-label="Primary navigation">
