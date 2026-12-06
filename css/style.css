@@ -6796,7 +6796,6 @@ body.freeze-scroll {
 
 .footer-social-links .social-icon:hover {
   transform: scale(1.3) !important;
-  color: var(--primary) !important;
   opacity: 1 !important;
 }
 
@@ -8597,4 +8596,55 @@ body.smooth-cursor-active.architecture-mode .architecture-page .architecture-gra
     border-radius: 10px;
     -webkit-overflow-scrolling: touch;
   }
+}
+
+/* Brand colors for the hero sidebar and footer social links. */
+.social-links .social-icon[aria-label="LinkedIn"] {
+  color: #0a66c2;
+}
+
+.social-links .social-icon[aria-label="GitHub"] {
+  color: var(--text);
+}
+
+.social-links .social-icon[aria-label="LeetCode"] {
+  color: #ffa116;
+}
+
+.social-links .social-icon[aria-label="Kaggle"],
+.footer-social-links .social-icon[aria-label="Kaggle"] {
+  color: #20beff;
+}
+
+.social-links .social-icon[aria-label="Email"] {
+  color: #ea4335;
+}
+
+.social-links .social-icon[aria-label="WhatsApp"],
+.footer-social-links .social-icon[aria-label="WhatsApp"] {
+  color: #25d366;
+}
+
+.footer-social-links .social-icon[aria-label="Instagram"] {
+  color: #e4405f;
+}
+
+.footer-social-links .social-icon[aria-label="Discord"] {
+  color: #5865f2;
+}
+
+.footer-social-links .social-icon[aria-label="Telegram"] {
+  color: #26a5e4;
+}
+
+.footer-social-links .social-icon[aria-label="YouTube"] {
+  color: #ff0000;
+}
+
+.footer-social-links .social-icon[aria-label="X (Twitter)"] {
+  color: #000000;
+}
+
+[data-theme="dark"] .footer-social-links .social-icon[aria-label="X (Twitter)"] {
+  color: #f3f4f6;
 }
