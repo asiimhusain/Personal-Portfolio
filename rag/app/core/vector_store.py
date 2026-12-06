@@ -1,6 +1,5 @@
 import httpx
 import asyncio
-from functools import lru_cache
 from collections import OrderedDict
 from typing import List, Dict, Tuple, Optional
 from langchain_core.documents import Document
@@ -215,8 +214,9 @@ class VectorStoreManager:
     def count(self) -> int:
         try:
             return self.vector_store._collection.count()
-        except Exception:
-            return 0
+        except Exception as error:
+            logger.exception("Could not read the vector-store document count.")
+            raise RuntimeError("Vector-store status is unavailable.") from error
 
     def similarity_search_with_score(self, query: str, top_k: int) -> List[Tuple[Document, float]]:
         try:

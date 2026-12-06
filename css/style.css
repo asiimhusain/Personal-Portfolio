@@ -97,8 +97,8 @@ button {
   position: fixed;
   left: 0;
   top: 0;
-  width: 26px;
-  height: 28px;
+  width: 22px;
+  height: 24px;
   pointer-events: none;
   z-index: 2147483647;
   transform: translate(-50%, -50%);
@@ -2595,7 +2595,8 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 
 .about-text-container {
   flex: 1 1 60%;
-  max-width: 8750px;
+  min-width: 0;
+  max-width: 875px;
   padding: 20px;
 }
 
@@ -3608,19 +3609,41 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
   min-width: 60px;
   min-height: 24px;
   padding: 2px 6px;
-  border: 1px solid var(--glow-color, var(--primary));
+  border: 1px solid var(--border);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--glow-color, var(--primary)) 12%, var(--surface));
-  color: var(--glow-color, var(--primary));
+  background: #f3f4f6;
+  color: #4b5563;
   font-size: 10px;
   font-weight: 600;
   text-decoration: none;
   transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
+.project-card-action--repo {
+  border-color: #e5e7eb;
+}
+
+.project-card-action--live {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+[data-theme="dark"] .project-card-action--repo {
+  border-color: #404040;
+  background: #292929;
+  color: #d1d5db;
+}
+
+[data-theme="dark"] .project-card-action--live {
+  border-color: #6b3030;
+  background: #3a2424;
+  color: #fca5a5;
+}
+
 .project-card-action:hover,
 .project-card-action:focus-visible {
-  background: color-mix(in srgb, var(--glow-color, var(--primary)) 20%, var(--surface));
+  filter: brightness(0.96);
 }
 
 .project-card-action.is-unavailable {

@@ -1,9 +1,8 @@
 import os
-import io
 import shutil
 import uuid
 import json
-from pydantic import BaseModel
+from pathlib import Path
 from fastapi import APIRouter, UploadFile, File, HTTPException, BackgroundTasks
 from fastapi.responses import StreamingResponse
 from typing import List
@@ -60,46 +59,62 @@ def get_chat_history():
     return _chat_history
 
 
-def process_file_background(file_path: str):
+def process_file_background(file_path: str, filename: str, extracted_text: str):
     logger.info(f"Background processing of {file_path} started.")
-    chunks = get_doc_processor().process_file(file_path)
-    if chunks:
-        get_vector_store().add_documents(chunks)
-        os.remove(file_path) # Clean up
-        logger.info(f"Completed and cleaned up {file_path}")
-    else:
-        logger.error(f"Failed to extract chunks from {file_path}")
+    try:
+        chunks = get_doc_processor().process_text(extracted_text, filename)
+        if chunks:
+            get_vector_store().add_documents(chunks)
+            logger.info(f"Indexed {filename} and completed processing.")
+        else:
+            logger.error(f"Failed to extract indexable chunks from {filename}")
+    except Exception:
+        logger.exception(f"Background processing failed for {filename}")
+    finally:
+        try:
+            os.remove(file_path)
+        except FileNotFoundError:
+            pass
+        except OSError as error:
+            logger.warning(f"Could not remove uploaded file {file_path}: {error}")
 
 @router.post("/upload")
 def upload_document(background_tasks: BackgroundTasks, file: UploadFile = File(...)):
     """Uploads a document, extracts content, and indexes it in the background."""
     if not file.filename:
         raise HTTPException(status_code=400, detail="No file uploaded")
-    
-    file_path = settings.UPLOAD_DIR / file.filename
+
+    filename_path = Path(file.filename.replace("\\", "/"))
+    suffix = filename_path.suffix.lower()
+    if not filename_path.name or filename_path.name in {".", ".."}:
+        raise HTTPException(status_code=400, detail="Invalid file name")
+    if suffix not in {".pdf", ".docx", ".txt"}:
+        raise HTTPException(status_code=415, detail="Only PDF, DOCX, and TXT files are supported")
+    filename = f"{filename_path.stem[:180]}{suffix}"
+
+    file_path = settings.UPLOAD_DIR / f"{uuid.uuid4().hex}_{filename}"
     try:
         with file_path.open("wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
     except Exception as e:
         logger.error(f"File save error: {e}")
+        if file_path.exists():
+            file_path.unlink()
         raise HTTPException(status_code=500, detail="Failed to save file")
     
-    # Extract text content for immediate context
     extracted_text = get_doc_processor().extract_text_content(str(file_path))
-    
-    # Process and index in background
-    background_tasks.add_task(process_file_background, str(file_path))
+    background_tasks.add_task(process_file_background, str(file_path), filename, extracted_text)
     
     return {
         "message": "File uploaded successfully and submitted for indexing.",
-        "filename": file.filename,
+        "filename": filename,
         "extracted_text": extracted_text[:8000] if extracted_text else ""
     }
 
 @router.post("/query", response_model=QueryResponse)
 async def query_system(req: QueryRequest):
     """Executes the full RAG pipeline: retrieval -> reranking -> LLM generation with history."""
-    logger.info(f"Query received: {req.query}")
+    logger.info("Query received.")
     
     # Check or generate session_id
     session_id = req.session_id
@@ -135,14 +150,14 @@ async def query_system(req: QueryRequest):
         )
     except HTTPException:
         raise
-    except Exception as e:
-        logger.error(f"Error processing query: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Error processing query.")
+        raise HTTPException(status_code=500, detail="Unable to process query. Please try again.")
 
 @router.post("/query/stream")
 async def query_system_stream(req: QueryRequest):
     """Streams the RAG pipeline response using Server-Sent Events (SSE)."""
-    logger.info(f"Stream query received: {req.query}")
+    logger.info("Stream query received.")
     
     session_id = req.session_id
     if not session_id:
@@ -156,9 +171,9 @@ async def query_system_stream(req: QueryRequest):
         top_docs = await get_retriever().async_retrieve_and_rerank(req.query, top_k=req.top_k, top_n=req.top_n)
     except HTTPException:
         raise
-    except Exception as e:
-        logger.error(f"Error in stream retrieval: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Error in stream retrieval.")
+        raise HTTPException(status_code=500, detail="Unable to process query. Please try again.")
 
     sources = [DocumentChunk(**doc) for doc in top_docs]
     sources_dict = [doc for doc in top_docs]
@@ -176,9 +191,9 @@ async def query_system_stream(req: QueryRequest):
             get_chat_history().add_message(session_id, "assistant", full_answer, sources_dict)
             
             yield "data: [DONE]\n\n"
-        except Exception as e:
-            logger.error(f"Error during stream generation: {e}")
-            err_content = f"\n\n[Error: {str(e)}]"
+        except Exception:
+            logger.exception("Error during stream generation.")
+            err_content = "\n\n[Error: Unable to generate a response. Please try again.]"
             yield f"data: {json.dumps({'type': 'token', 'content': err_content})}\n\n"
             yield "data: [DONE]\n\n"
 

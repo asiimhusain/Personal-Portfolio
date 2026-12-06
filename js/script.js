@@ -466,6 +466,7 @@ function initializePage() {
     initializeCoursesExplorer();
     initializeProjectFilters();
     initializeAssistantScript();
+    initializeArchitectureScript();
 }
 
 function initializeAssistantScript() {
@@ -500,6 +501,34 @@ function initializeAssistantScript() {
     };
 
     trigger.addEventListener('click', loadAssistant);
+}
+
+function initializeArchitectureScript() {
+    const trigger = byId('architecture-trigger-btn');
+    if (!trigger) return;
+
+    let loading = false;
+    const loadArchitecture = (event) => {
+        event.preventDefault();
+        if (loading) return;
+        loading = true;
+
+        const script = document.createElement('script');
+        script.src = 'js/architecture.js';
+        script.async = true;
+        script.onload = () => {
+            trigger.removeEventListener('click', loadArchitecture);
+            trigger.click();
+        };
+        script.onerror = () => {
+            loading = false;
+            script.remove();
+            console.error('Unable to load the Architecture Explorer.');
+        };
+        document.head.appendChild(script);
+    };
+
+    trigger.addEventListener('click', loadArchitecture);
 }
 
 // Delayed reveal for the header navigation

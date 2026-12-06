@@ -1,6 +1,5 @@
 from typing import List, Optional
 from langchain_openai import ChatOpenAI
-from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from app.config import settings
 from app.utils.logger import get_logger
@@ -38,12 +37,6 @@ class AnswerGenerator:
             max_tokens=600,
             request_timeout=15.0
         )
-        self.prompt = ChatPromptTemplate.from_messages([
-            ("system", SYSTEM_PROMPT),
-            ("human", "{question}")
-        ])
-        self.chain = self.prompt | self.llm | StrOutputParser()
-
     def generate(self, query: str, context_docs: List[dict], history: Optional[List[dict]] = None) -> str:
         # Format context
         context_texts = []

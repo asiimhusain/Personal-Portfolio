@@ -1,6 +1,7 @@
 import sqlite3
 import json
 import contextlib
+import threading
 from datetime import datetime
 from typing import List, Dict, Any, Optional
 from app.config import settings
@@ -12,15 +13,17 @@ class ChatHistoryManager:
     def __init__(self, db_path: Optional[str] = None):
         self.db_path = db_path or str(settings.DB_DIR / "chats.db")
         self._conn = None
+        self._lock = threading.RLock()
         self._init_db()
 
     def close(self):
-        if self._conn is not None:
-            try:
-                self._conn.close()
-            except Exception:
-                pass
-            self._conn = None
+        with self._lock:
+            if self._conn is not None:
+                try:
+                    self._conn.close()
+                except Exception:
+                    logger.exception("Could not close the chat-history database.")
+                self._conn = None
 
     def _get_conn(self):
         if self._conn is None:
@@ -33,8 +36,8 @@ class ChatHistoryManager:
 
     @contextlib.contextmanager
     def _connection(self):
-        conn = self._get_conn()
-        yield conn
+        with self._lock:
+            yield self._get_conn()
 
     def _init_db(self):
         with self._connection() as conn:

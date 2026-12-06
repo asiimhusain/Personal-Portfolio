@@ -1,8 +1,7 @@
-import os
 from pathlib import Path
 from typing import List
 from langchain_core.documents import Document
-from langchain_community.document_loaders import PyPDFLoader, TextLoader, Docx2txtLoader
+from langchain_community.document_loaders import Docx2txtLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from app.config import settings
 from app.utils.logger import get_logger
@@ -18,15 +17,19 @@ class DocumentProcessor:
         )
 
     def extract_text_content(self, file_path: str) -> str:
-        """Extracts readable text content directly from PDF, DOCX, TXT, or Image files."""
+        """Extracts readable text content from PDF, DOCX, or TXT files."""
         ext = Path(file_path).suffix.lower()
         filename = Path(file_path).name
         try:
             if ext == ".pdf":
                 try:
                     import pymupdf
-                    doc = pymupdf.open(file_path)
-                    pages_text = [page.get_text() for page in doc if page.get_text().strip()]
+                    with pymupdf.open(file_path) as doc:
+                        pages_text = []
+                        for page in doc:
+                            page_text = page.get_text()
+                            if page_text.strip():
+                                pages_text.append(page_text)
                     text = "\n\n".join(pages_text)
                     if text.strip():
                         return text
@@ -35,28 +38,26 @@ class DocumentProcessor:
                 try:
                     from pypdf import PdfReader
                     reader = PdfReader(file_path)
-                    text = "\n\n".join([p.extract_text() for p in reader.pages if p.extract_text()])
+                    pages_text = []
+                    for page in reader.pages:
+                        page_text = page.extract_text()
+                        if page_text:
+                            pages_text.append(page_text)
+                    text = "\n\n".join(pages_text)
                     if text.strip():
                         return text
                 except Exception as e:
                     logger.warning(f"pypdf extraction failed for {file_path}: {e}")
-                try:
-                    loader = PyPDFLoader(file_path)
-                    docs = loader.load()
-                    text = "\n\n".join(d.page_content for d in docs)
-                    if text.strip():
-                        return text
-                except Exception as e:
-                    logger.warning(f"PyPDFLoader failed for {file_path}: {e}")
 
                 return f"[Warning: No selectable text could be extracted from {filename}. If this is a scanned PDF/image, please convert it to a searchable text document.]"
 
 
-            elif ext in [".docx", ".doc"]:
+            elif ext == ".docx":
                 try:
                     import docx
                     doc = docx.Document(file_path)
-                    text = "\n".join([p.text for p in doc.paragraphs if p.text.strip()])
+                    paragraphs = [paragraph.text.strip() for paragraph in doc.paragraphs]
+                    text = "\n".join(paragraph for paragraph in paragraphs if paragraph)
                     if text.strip():
                         return text
                 except Exception as e:
@@ -70,30 +71,28 @@ class DocumentProcessor:
                     return f.read()
             else:
                 logger.warning(f"Unsupported file type: {ext}")
-                return f"[Unsupported file type: {filename}. Please upload PDF, Word, or TXT documents only.]"
+                return f"[Unsupported file type: {filename}. Please upload PDF, DOCX, or TXT documents only.]"
         except Exception as e:
             logger.error(f"Error extracting text from {file_path}: {e}")
             return f"[Error processing file {filename}: {str(e)}]"
 
-    def process_file(self, file_path: str) -> List[Document]:
-        """Loads a supported file type (PDF, DOCX, TXT, Image) and splits it into chunks."""
-        ext = Path(file_path).suffix.lower()
-        filename = Path(file_path).name
-        documents = []
-        
+    def process_text(self, extracted_text: str, filename: str) -> List[Document]:
+        """Splits previously extracted document text into indexed chunks."""
+        if not extracted_text or extracted_text.startswith(("[Warning:", "[Unsupported file type:", "[Error processing file")):
+            logger.warning(f"Could not extract indexable content from {filename}")
+            return []
+
         try:
-            extracted_text = self.extract_text_content(file_path)
-            if extracted_text and not extracted_text.startswith("[Error"):
-                documents = [Document(page_content=extracted_text, metadata={"source_file": filename})]
-            else:
-                logger.warning(f"Could not extract content from {file_path}")
-                return []
-            
-            logger.info(f"Loaded content from {file_path}")
+            documents = [Document(page_content=extracted_text, metadata={"source_file": filename})]
             chunks = self.text_splitter.split_documents(documents)
             logger.info(f"Split into {len(chunks)} chunks.")
             return chunks
         except Exception as e:
-            logger.error(f"Error processing file {file_path}: {e}")
+            logger.error(f"Error splitting extracted content from {filename}: {e}")
             return []
+
+    def process_file(self, file_path: str) -> List[Document]:
+        """Extracts a supported file and splits its text into indexed chunks."""
+        filename = Path(file_path).name
+        return self.process_text(self.extract_text_content(file_path), filename)
 

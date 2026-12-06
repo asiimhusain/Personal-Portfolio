@@ -183,7 +183,8 @@
                     throw new Error(`Unexpected backend status: ${data.status}`);
                 }
 
-                setStatus('online', `Online • ${data.document_count || 26} docs`);
+                const documentCount = Number.isFinite(data.document_count) ? data.document_count : 0;
+                setStatus('online', `Online • ${documentCount} docs`);
                 return;
             } catch (error) {
                 console.warn(`Production RAG API status check ${attempt}/${maxAttempts}:`, error);
