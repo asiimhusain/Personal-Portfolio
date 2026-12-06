@@ -14,7 +14,9 @@
     <script>
         (function () {
             try {
-                var stored = localStorage.getItem('theme');
+                var isMobileViewport = window.matchMedia &&
+                    window.matchMedia('(max-width: 480px), (max-height: 480px) and (hover: none) and (pointer: coarse)').matches;
+                var stored = isMobileViewport ? null : localStorage.getItem('theme');
                 if (stored === 'dark' || stored === 'light') {
                     document.documentElement.setAttribute('data-theme', stored);
                 } else {

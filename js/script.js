@@ -1273,6 +1273,9 @@ function initializeThemeToggle() {
         }
     };
 
+    const mobileViewport = window.matchMedia
+        ? window.matchMedia('(max-width: 480px), (max-height: 480px) and (hover: none) and (pointer: coarse)')
+        : null;
     const applyTheme = (theme) => {
         document.documentElement.setAttribute('data-theme', theme);
         if (theme === 'dark') toggle.classList.add('is-dark');
@@ -1281,7 +1284,7 @@ function initializeThemeToggle() {
     };
 
     // Initialize: use stored preference if present; otherwise follow system
-    const stored = getStoredTheme();
+    const stored = mobileViewport && mobileViewport.matches ? null : getStoredTheme();
     const initial = stored || getSystemTheme();
     applyTheme(initial);
 
@@ -1291,7 +1294,7 @@ function initializeThemeToggle() {
         if (mql || !window.matchMedia) return;
         mql = window.matchMedia('(prefers-color-scheme: dark)');
         const onSystemChange = (e) => {
-            if (!localStorage.getItem('theme')) {
+            if ((mobileViewport && mobileViewport.matches) || !getStoredTheme()) {
                 applyTheme(e.matches ? 'dark' : 'light');
             }
         };
@@ -1300,7 +1303,18 @@ function initializeThemeToggle() {
             else if (typeof mql.addListener === 'function') mql.addListener(onSystemChange);
         } catch (_) { }
     };
-    if (!stored) attachSystemListenerIfNeeded();
+    if (!stored || (mobileViewport && mobileViewport.matches)) attachSystemListenerIfNeeded();
+
+    if (mobileViewport) {
+        const onViewportChange = (event) => {
+            applyTheme(event.matches ? getSystemTheme() : (getStoredTheme() || getSystemTheme()));
+            if (event.matches) attachSystemListenerIfNeeded();
+        };
+        try {
+            if (typeof mobileViewport.addEventListener === 'function') mobileViewport.addEventListener('change', onViewportChange);
+            else if (typeof mobileViewport.addListener === 'function') mobileViewport.addListener(onViewportChange);
+        } catch (_) { }
+    }
 
     let longPressTriggered = false;
 
@@ -1732,6 +1746,11 @@ function initializeBlogs() {
     if (!wheel || !track || !activeTitle || !readerPanel || !readerTitle || !readerMeta || !readerContent) return;
     if (!Array.isArray(blogData) || blogData.length === 0) return;
 
+    const compactMobileViewport = window.matchMedia
+        ? window.matchMedia('(max-width: 480px), (max-height: 480px) and (hover: none) and (pointer: coarse)')
+        : null;
+    const isCompactMobile = () => Boolean(compactMobileViewport && compactMobileViewport.matches);
+
     const toPlainText = (html) => {
         const div = document.createElement('div');
         div.innerHTML = html || '';
@@ -1860,6 +1879,14 @@ function initializeBlogs() {
         button.setAttribute('title', entry.title);
         button.innerHTML = getBlogIconSvg(entry.title, index);
         button.addEventListener('click', () => {
+            if (isCompactMobile()) {
+                setActive(index);
+                readerPanel.scrollIntoView({
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                    block: 'start'
+                });
+                return;
+            }
             const target = -Math.PI / 2 - index * step;
             const diff = Math.atan2(Math.sin(target - rotation), Math.cos(target - rotation));
             velocity += diff * 0.12;
@@ -1914,6 +1941,16 @@ function initializeBlogs() {
     }
 
     function layoutWheel() {
+        if (isCompactMobile()) {
+            buttons.forEach((button) => {
+                button.style.opacity = '1';
+                button.style.pointerEvents = 'auto';
+                button.style.transform = 'none';
+                button.style.zIndex = '10';
+            });
+            setActive(nearestIndex());
+            return;
+        }
         if (wheelWidth === 0 || wheelHeight === 0) {
             updateWheelSize();
         }
@@ -1954,12 +1991,14 @@ function initializeBlogs() {
     }
 
     wheel.addEventListener('wheel', (e) => {
+        if (isCompactMobile()) return;
         e.preventDefault();
         velocity += e.deltaY * 0.00008;
         startTick();
     }, { passive: false });
 
     wheel.addEventListener('pointerdown', (e) => {
+        if (isCompactMobile()) return;
         dragging = true;
         lastY = e.clientY;
         try { wheel.setPointerCapture(e.pointerId); } catch (_) { }
@@ -1987,6 +2026,13 @@ function initializeBlogs() {
     }, { passive: true });
 
     function tick() {
+        if (isCompactMobile()) {
+            wheelRafId = null;
+            velocity = 0;
+            dragging = false;
+            layoutWheel();
+            return;
+        }
         rotation += velocity;
         velocity *= 0.93;
 
