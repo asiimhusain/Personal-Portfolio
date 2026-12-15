@@ -7,8 +7,7 @@
     'use strict';
 
     // API Endpoint: Azure Container App Production API
-    const PROD_API_URL = 'https://ragsystem.grayground-1f565d06.centralindia.azurecontainerapps.io/api/v1';
-    let activeApiUrl = PROD_API_URL;
+    const PROD_API_URL = 'https://ragpipeline.grayground-1f565d06.centralindia.azurecontainerapps.io/api/v1';
 
     let currentSessionId = sessionStorage.getItem('rag_session_id') || null;
 
@@ -159,8 +158,6 @@
         if (!statusIndicator) return;
 
         setStatus('connecting', 'Connecting...');
-        activeApiUrl = PROD_API_URL;
-
         const timeoutMs = 15000;
         const maxAttempts = 2;
         for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -238,7 +235,7 @@
                 <span class="rag-thinking-dot"></span>
             </div>
         `;
-        
+
         thinkingDiv.appendChild(bubbleDiv);
         chatMessages.appendChild(thinkingDiv);
         scrollToBottom();
@@ -298,53 +295,72 @@
         let answered = false;
 
         for (const endpoint of endpointsToTry) {
+            let timeoutId;
             try {
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 9000);
+                timeoutId = setTimeout(() => controller.abort(), 90000);
 
-                const response = await fetch(`${endpoint}/query`, {
+                const requestBody = {
+                    query: queryText,
+                    session_id: currentSessionId
+                };
+                let response = await fetch(`${endpoint}/query`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
-                    body: JSON.stringify({
-                        query: queryText,
-                        session_id: currentSessionId
-                    }),
+                    body: JSON.stringify(requestBody),
                     signal: controller.signal
                 });
 
-                clearTimeout(timeoutId);
+                if (response.status === 404 && currentSessionId) {
+                    currentSessionId = null;
+                    sessionStorage.removeItem('rag_session_id');
+                    requestBody.session_id = null;
+                    response = await fetch(`${endpoint}/query`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(requestBody),
+                        signal: controller.signal
+                    });
+                }
 
-                if (response.ok) {
-                    const data = await response.json();
-                    const isErrorMsg = data && data.answer && (
-                        data.answer.includes("An error occurred while generating") ||
-                        data.answer.includes("Please try again later")
-                    );
+                if (!response.ok) {
+                    throw new Error(`RAG query returned HTTP ${response.status}`);
+                }
 
-                    if (data && data.answer && !isErrorMsg) {
-                        removeThinkingIndicator();
-                        
-                        if (data.session_id) {
-                            currentSessionId = data.session_id;
-                            sessionStorage.setItem('rag_session_id', currentSessionId);
-                        }
+                const data = await response.json();
+                const isErrorMsg = data && data.answer && (
+                    data.answer.includes("An error occurred while generating") ||
+                    data.answer.includes("Please try again later")
+                );
 
-                        let finalAnswer = data.answer;
-                        if (finalAnswer.toLowerCase().includes('created by openai') || finalAnswer.toLowerCase().includes('developed by openai') || finalAnswer.toLowerCase().includes('built by openai')) {
-                            finalAnswer = "I'm Asim's Personal Assistant. Asim developed and created me.";
-                        }
+                if (data && data.answer && !isErrorMsg) {
+                    removeThinkingIndicator();
 
-                        appendMessage('assistant', formatMarkdown(finalAnswer));
-                        setStatus('online', 'Online');
-                        answered = true;
-                        break;
+                    if (data.session_id) {
+                        currentSessionId = data.session_id;
+                        sessionStorage.setItem('rag_session_id', currentSessionId);
                     }
+
+                    let finalAnswer = data.answer;
+                    if (finalAnswer.toLowerCase().includes('created by openai') || finalAnswer.toLowerCase().includes('developed by openai') || finalAnswer.toLowerCase().includes('built by openai')) {
+                        finalAnswer = "I'm Asim's Personal Assistant. Asim developed and created me.";
+                    }
+
+                    appendMessage('assistant', formatMarkdown(finalAnswer));
+                    setStatus('online', 'Online');
+                    answered = true;
+                    break;
                 }
             } catch (err) {
                 console.warn(`RAG Query failed on ${endpoint}:`, err);
+            } finally {
+                if (timeoutId) clearTimeout(timeoutId);
             }
         }
 
@@ -404,11 +420,11 @@
 
         // Newlines to breaklines (outside lists)
         html = html.replace(/\n/g, '<br>');
-        
+
         // Clean up empty lines from list conversions
         html = html.replace(/<\/ul><br>/g, '</ul>');
         html = html.replace(/<\/li><br>/g, '</li>');
-        
+
         return html;
     }
 

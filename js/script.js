@@ -387,7 +387,7 @@ function initializeSmoothCursor() {
         // Lerp toward target for smooth following
         const dx = targetX - x;
         const dy = targetY - y;
-        
+
         x += dx * POS_LERP;
         y += dy * POS_LERP;
 
@@ -480,7 +480,7 @@ function initializeAssistantScript() {
         loading = true;
 
         const script = document.createElement('script');
-        script.src = 'js/rag-agent.js';
+        script.src = 'js/rag-agent.js?v=20261215';
         script.async = true;
         script.onload = () => {
             trigger.removeEventListener('click', loadAssistant);
@@ -5436,7 +5436,7 @@ function initializeProjectFilters() {
     filters.forEach(btn => {
         btn.addEventListener('click', () => {
             const filterValue = btn.getAttribute('data-filter');
-            
+
             // Toggle active state on buttons
             filters.forEach(f => {
                 f.classList.remove('active');
@@ -5449,7 +5449,7 @@ function initializeProjectFilters() {
             items.forEach(item => {
                 const category = item.getAttribute('data-category');
                 const isMatch = filterValue === 'all' || category === filterValue;
-                
+
                 if (isMatch) {
                     item.classList.remove('is-collapsed-to-zero');
                 } else {
@@ -5515,7 +5515,7 @@ function initializeProjectFilters() {
     const tabs = document.querySelectorAll('.console-nav .nav-item');
     const panels = document.querySelectorAll('.console-display .display-panel');
     const display = document.getElementById('expertise-display');
-    
+
     if (!tabs.length || !display) return;
 
     // Define accent mappings for dynamic holographic coloring
