@@ -411,7 +411,7 @@
                 }
                 if (event.type === 'token' && typeof event.content === 'string') {
                     streamedAnswer += event.content;
-                    getAssistantBubble().innerHTML = formatMarkdown(streamedAnswer);
+                    getAssistantBubble().innerHTML = formatMarkdown(streamedAnswer, { cleanAssistant: true });
                     scrollToBottom();
                 }
             };
@@ -465,59 +465,135 @@
     }
 
 
-    // Safe Markdown Formatter (Bold, Italic, Code, Lists, Line Breaks)
-    function formatMarkdown(text) {
-        if (!text) return '';
+    // Render a small, HTML-safe Markdown subset for user and assistant messages.
+    function formatMarkdown(text, options = {}) {
+        if (typeof text !== 'string' || !text) return '';
 
-        // Escape HTML tags to protect against XSS
-        let html = text
+        let source = text.replace(/\r\n?/g, '\n');
+        if (options.cleanAssistant) {
+            // Hide retrieval citation IDs that are implementation details in chat prose.
+            source = source
+                .replace(/\[(?:S|source)\s*\d+\]/gi, '')
+                .replace(/\bS\d+\b/gi, '')
+                .split('\n')
+                .filter(line => line.trim()
+                    && !/^\s*(?:sources?|references?)\s*:?\s*$/i.test(line)
+                    && !/^\s*[-*\s()[\].,:;]+\s*$/.test(line))
+                .join('\n')
+                .replace(/[ \t]{2,}/g, ' ')
+                .replace(/\s+([,.;!?])/g, '$1');
+        }
+
+        const escapeHtml = value => value
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
 
-        // Bold: **text**
-        html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        const renderInline = value => {
+            const codeSpans = [];
+            let html = escapeHtml(value).replace(/`([^`\n]+)`/g, (_, code) => {
+                const token = `\u0000CODE${codeSpans.length}\u0000`;
+                codeSpans.push(`<code>${code}</code>`);
+                return token;
+            });
 
-        // Italic: *text*
-        html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            html = html
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/__(.+?)__/g, '<strong>$1</strong>')
+                .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
+                .replace(/(^|[^_])_([^_\n]+)_(?!_)/g, '$1<em>$2</em>')
+                .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+|\/[^\s)]*|#[^\s)]*)\)/gi, (match, label, url) => {
+                    const safeUrl = /^(https?:\/\/|mailto:|\/|#)/i.test(url) ? url : null;
+                    return safeUrl
+                        ? `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`
+                        : match;
+                });
 
-        // Inline code: `code`
-        html = html.replace(/`(.*?)`/g, '<code>$1</code>');
+            return html.replace(/\u0000CODE(\d+)\u0000/g, (_, index) => codeSpans[Number(index)]);
+        };
 
-        // Simple Lists (lines beginning with "- " or "* ")
-        const lines = html.split('\n');
-        let inList = false;
-        for (let i = 0; i < lines.length; i++) {
-            const trimmed = lines[i].trim();
-            if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-                const liText = trimmed.substring(2);
-                if (!inList) {
-                    lines[i] = `<ul style="margin-left: 16px; margin-top: 4px; margin-bottom: 4px; padding-left: 0; list-style-type: disc;"><li>${liText}</li>`;
-                    inList = true;
-                } else {
-                    lines[i] = `<li>${liText}</li>`;
+        const lines = source.split('\n');
+        const blocks = [];
+        let index = 0;
+        while (index < lines.length) {
+            const line = lines[index];
+            const trimmed = line.trim();
+            if (!trimmed) {
+                index++;
+                continue;
+            }
+
+            const fence = trimmed.match(/^```([\w-]*)\s*$/);
+            if (fence) {
+                index++;
+                const codeLines = [];
+                while (index < lines.length && !/^\s*```\s*$/.test(lines[index])) {
+                    codeLines.push(lines[index++]);
                 }
+                if (index < lines.length) index++;
+                const languageClass = fence[1] ? ` class="language-${escapeHtml(fence[1])}"` : '';
+                blocks.push(`<pre><code${languageClass}>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+                continue;
+            }
+
+            const heading = trimmed.match(/^(#{1,6})\s+(.+?)\s*#*$/);
+            if (heading) {
+                const level = Math.min(heading[1].length, 4);
+                blocks.push(`<h${level}>${renderInline(heading[2])}</h${level}>`);
+                index++;
+                continue;
+            }
+
+            if (/^(---+|___+|\*\*\*+)\s*$/.test(trimmed)) {
+                blocks.push('<hr>');
+                index++;
+                continue;
+            }
+
+            if (/^>\s?/.test(trimmed)) {
+                const quoteLines = [];
+                while (index < lines.length && /^\s*>/.test(lines[index])) {
+                    quoteLines.push(lines[index++].replace(/^\s*>\s?/, ''));
+                }
+                blocks.push(`<blockquote><p>${quoteLines.map(renderInline).join('<br>')}</p></blockquote>`);
+                continue;
+            }
+
+            const listMatch = trimmed.match(/^([-*+]\s+|\d+[.)]\s+)(.+)$/);
+            if (listMatch) {
+                const ordered = /^\d/.test(listMatch[1]);
+                const tag = ordered ? 'ol' : 'ul';
+                const items = [];
+                while (index < lines.length) {
+                    const itemMatch = lines[index].trim().match(/^([-*+]\s+|\d+[.)]\s+)(.+)$/);
+                    if (!itemMatch || /^\d/.test(itemMatch[1]) !== ordered) break;
+                    items.push(`<li>${renderInline(itemMatch[2])}</li>`);
+                    index++;
+                }
+                blocks.push(`<${tag}>${items.join('')}</${tag}>`);
+                continue;
+            }
+
+            const paragraphLines = [];
+            while (index < lines.length && lines[index].trim()) {
+                const current = lines[index].trim();
+                if (/^```/.test(current) || /^(#{1,6})\s+/.test(current) || /^>\s?/.test(current)
+                    || /^([-*+]\s+|\d+[.)]\s+)/.test(current) || /^(---+|___+|\*\*\*+)\s*$/.test(current)) break;
+                paragraphLines.push(current);
+                index++;
+            }
+            if (paragraphLines.length) {
+                blocks.push(`<p>${paragraphLines.map(renderInline).join(' ')}</p>`);
             } else {
-                if (inList) {
-                    lines[i] = `</ul>${lines[i]}`;
-                    inList = false;
-                }
+                // Avoid an infinite loop for an unsupported standalone Markdown marker.
+                blocks.push(`<p>${renderInline(lines[index])}</p>`);
+                index++;
             }
         }
-        if (inList) {
-            lines.push('</ul>');
-        }
 
-        html = lines.join('\n');
-
-        // Newlines to breaklines (outside lists)
-        html = html.replace(/\n/g, '<br>');
-
-        // Clean up empty lines from list conversions
-        html = html.replace(/<\/ul><br>/g, '</ul>');
-        html = html.replace(/<\/li><br>/g, '</li>');
-
-        return html;
+        return blocks.join('');
     }
 
     // Wire up after DOM load

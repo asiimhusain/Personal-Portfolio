@@ -6327,9 +6327,10 @@ body.freeze-scroll {
 }
 
 .rag-chat-container {
-  width: 380px;
-  height: 520px;
-  max-height: calc(100vh - 100px);
+  width: min(448px, calc(100vw - 48px));
+  height: min(655px, calc(100vh - 48px));
+  height: min(655px, calc(100dvh - 48px));
+  max-height: calc(100vh - 48px);
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -6496,7 +6497,7 @@ body.freeze-scroll {
 .rag-message {
   display: flex;
   flex-direction: column;
-  max-width: 85%;
+  max-width: 94%;
 }
 
 .rag-message.user {
@@ -6509,10 +6510,13 @@ body.freeze-scroll {
 
 .rag-message-bubble {
   padding: 8px 12px;
+  font-family: 'Poppins', sans-serif;
   font-size: 11px;
-  line-height: 1.4;
+  line-height: 1.6;
   border-radius: 12px;
   word-break: break-word;
+  overflow-wrap: anywhere;
+  border: none;
 }
 
 .rag-message.user .rag-message-bubble {
@@ -6525,8 +6529,78 @@ body.freeze-scroll {
 .rag-message.assistant .rag-message-bubble {
   background: color-mix(in srgb, var(--bg) 60%, var(--surface));
   color: var(--text);
-  border: 1px solid var(--border);
   border-bottom-left-radius: 4px;
+}
+
+.rag-message-bubble > :first-child {
+  margin-top: 0;
+}
+
+.rag-message-bubble > :last-child {
+  margin-bottom: 0;
+}
+
+.rag-message-bubble p {
+  margin: 0 0 0.7em;
+}
+
+.rag-message-bubble h1,
+.rag-message-bubble h2,
+.rag-message-bubble h3,
+.rag-message-bubble h4 {
+  color: var(--text);
+  line-height: 1.35;
+  margin: 0.85em 0 0.4em;
+}
+
+.rag-message-bubble h1 { font-size: 1.25em; }
+.rag-message-bubble h2 { font-size: 1.18em; }
+.rag-message-bubble h3 { font-size: 1.1em; }
+.rag-message-bubble h4 { font-size: 1.04em; }
+
+.rag-message-bubble ul,
+.rag-message-bubble ol {
+  margin: 0.4em 0 0.7em;
+  padding-left: 1.5em;
+}
+
+.rag-message-bubble li + li {
+  margin-top: 0.25em;
+}
+
+.rag-message-bubble blockquote {
+  margin: 0.6em 0;
+  padding-left: 0.2em;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.rag-message-bubble pre {
+  margin: 0.6em 0;
+  padding: 0.7em;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text) 7%, var(--surface));
+  white-space: pre;
+}
+
+.rag-message-bubble code {
+  padding: 0.08em 0.3em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text) 8%, var(--surface));
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.rag-message-bubble pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.rag-message-bubble a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* Loading/Thinking State */
@@ -6639,6 +6713,7 @@ body.freeze-scroll {
     width: 100%;
     height: 100%;
     max-height: 100vh;
+    max-height: 100dvh;
     border-radius: 0;
     border: none;
     bottom: 0;
