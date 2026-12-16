@@ -2874,16 +2874,31 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 .nav-item[data-discipline="software"] {
   --item-accent: #8b5cf6;
   --item-accent-rgb: 139, 92, 246;
+  --item-accent-text: #6d28d9;
 }
 
 .nav-item[data-discipline="aiml"] {
   --item-accent: #f43f5e;
   --item-accent-rgb: 244, 63, 94;
+  --item-accent-text: #be123c;
 }
 
 .nav-item[data-discipline="datasci"] {
   --item-accent: #10b981;
   --item-accent-rgb: 16, 185, 129;
+  --item-accent-text: #047857;
+}
+
+[data-theme="dark"] .nav-item[data-discipline="software"] {
+  --item-accent-text: #c4b5fd;
+}
+
+[data-theme="dark"] .nav-item[data-discipline="aiml"] {
+  --item-accent-text: #fda4af;
+}
+
+[data-theme="dark"] .nav-item[data-discipline="datasci"] {
+  --item-accent-text: #6ee7b7;
 }
 
 .nav-indicator {
@@ -2969,7 +2984,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 }
 
 .nav-item.active .nav-title {
-  color: var(--item-accent);
+  color: var(--item-accent-text, var(--item-accent));
 }
 
 /* Display Monitor Panel */
@@ -8674,6 +8689,12 @@ body.smooth-cursor-active.architecture-mode .architecture-page .architecture-gra
 #main-content > section {
   margin-block: 0;
   padding-block: 0;
+}
+
+/* Keep only the landing-to-about and about-to-project gaps at 50px. */
+#main-content > #hero + #about,
+#main-content > #about + #projects {
+  margin-block-start: -100px;
 }
 
 #main-content + .main-footer {
