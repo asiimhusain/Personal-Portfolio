@@ -8659,3 +8659,28 @@ body.smooth-cursor-active.architecture-mode .architecture-page .architecture-gra
 [data-theme="dark"] .footer-social-links .social-icon[aria-label="X (Twitter)"] {
   color: #f3f4f6;
 }
+
+/* Keep the main portfolio sections on one consistent vertical rhythm. */
+:root {
+  --portfolio-section-gap: 150px;
+}
+
+#main-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--portfolio-section-gap);
+}
+
+#main-content > section {
+  margin-block: 0;
+  padding-block: 0;
+}
+
+#main-content + .main-footer {
+  margin-block-start: var(--portfolio-section-gap);
+}
+
+/* Keep the footer gap exact while its scroll-reveal fade runs. */
+#main-content + .main-footer.scroll-reveal {
+  transform: none;
+}

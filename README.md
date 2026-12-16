@@ -76,7 +76,7 @@ A modern, responsive portfolio website showcasing AI/ML and full-stack engineeri
 - `index.html` - Core markup.
 - `css/` - Custom stylesheets.
 - `js/` - Interactive scripts.
-- `rag/` - RAG backend server code (FastAPI/Python).
+- `js/rag-agent.js` - Browser client for the deployed Azure RAG backend.
 - `certificate/`, `images/`, `files/` - Assets & media resources.
 
 ---

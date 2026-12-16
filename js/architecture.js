@@ -78,52 +78,52 @@
             id: 'rag',
             name: 'RAG System',
             repo: 'https://github.com/asiimhusain/RAG-System',
-            coverage: 'Local source + project docs',
-            source: 'rag/app/main.py, rag/app/api/routes.py, rag/app/core/, README.md',
+            coverage: 'Live Azure service + linked repository',
+            source: 'Azure Container Apps live API; linked RAG-System repository',
             nodeGroups: [
                 {
                     nodes: [
-                        { id: 'rag-ask', label: 'Ask a question', kind: 'workflow', detail: 'Query request carries the text, optional retrieval limits, and optional session ID.', source: 'rag/app/api/schemas.py · QueryRequest' },
-                        { id: 'rag-upload', label: 'Upload document', kind: 'workflow', detail: 'User uploads a supported PDF, DOCX, or TXT document for indexing.', source: 'rag/app/api/routes.py · /upload' },
-                        { id: 'rag-history-action', label: 'Manage chat history', kind: 'workflow', detail: 'List sessions, inspect messages, rename a session, or delete a session.', source: 'rag/app/api/routes.py · session endpoints' }
+                        { id: 'rag-ask', label: 'Ask a question', kind: 'workflow', detail: 'Query request carries the text, optional retrieval limits, and optional session ID.' },
+                        { id: 'rag-upload', label: 'Upload document', kind: 'workflow', detail: 'User uploads a supported PDF, DOCX, or TXT document for indexing.' },
+                        { id: 'rag-history-action', label: 'Manage chat history', kind: 'workflow', detail: 'List sessions, inspect messages, rename a session, or delete a session.' }
                     ]
                 },
                 {
                     nodes: [
-                        { id: 'rag-chat-page', label: 'Chat interface', kind: 'component', detail: 'Chat page presents conversations, citations, status, and streaming responses.', source: 'README.md · frontend/chat.html' },
-                        { id: 'rag-docs-page', label: 'Document manager', kind: 'component', detail: 'Document page provides the knowledge ingestion interface.', source: 'README.md · frontend/documents.html' },
-                        { id: 'rag-chat-ui', label: 'Chat + voice UI', kind: 'component', detail: 'Frontend JavaScript manages query submission, SSE tokens, voice input/output, and session selection.', source: 'README.md · frontend/js/' },
+                        { id: 'rag-chat-page', label: 'Chat interface', kind: 'component', detail: 'Chat page presents conversations, citations, status, and streaming responses.' },
+                        { id: 'rag-docs-page', label: 'Document manager', kind: 'component', detail: 'Document page provides the knowledge ingestion interface.' },
+                        { id: 'rag-chat-ui', label: 'Chat + voice UI', kind: 'component', detail: 'Frontend JavaScript manages query submission, SSE tokens, voice input/output, and session selection.' },
                         { id: 'rag-client-session', label: 'Session ID', kind: 'state', detail: 'Client may send a session ID; the API creates one for a new conversation.' }
                     ]
                 },
                 {
                     nodes: [
-                        { id: 'rag-fastapi', label: 'FastAPI application', kind: 'api', detail: 'ASGI entrypoint configures CORS, lifespan seed initialization, routers, and static/frontend routes.', source: 'rag/app/main.py' },
-                        { id: 'rag-query-routes', label: 'Query + SSE routes', kind: 'api', detail: 'POST /query returns a completed answer; /query/stream emits metadata and answer tokens over SSE.', source: 'rag/app/api/routes.py' },
-                        { id: 'rag-upload-route', label: 'Upload route + task', kind: 'api', detail: 'Upload saves the file, extracts preview text, and schedules background indexing.', source: 'rag/app/api/routes.py' },
-                        { id: 'rag-session-routes', label: 'Session + status routes', kind: 'api', detail: 'Session endpoints read/update/delete history; status reports engine state and vector count.', source: 'rag/app/api/routes.py' },
-                        { id: 'rag-schemas', label: 'Pydantic schemas', kind: 'component', detail: 'Request/response schemas define query fields, session IDs, messages, sources, and status.', source: 'rag/app/api/schemas.py' }
+                        { id: 'rag-fastapi', label: 'FastAPI application', kind: 'api', detail: 'The deployed service exposes the API used by the portfolio assistant.' },
+                        { id: 'rag-query-routes', label: 'Query + SSE routes', kind: 'api', detail: 'GET /api/v1/status checks availability; POST /api/v1/query/stream returns answer events over SSE.' },
+                        { id: 'rag-upload-route', label: 'Upload route + task', kind: 'api', detail: 'Upload saves the file, extracts preview text, and schedules background indexing.' },
+                        { id: 'rag-session-routes', label: 'Session + status routes', kind: 'api', detail: 'The portfolio client keeps a session ID and checks service status.' },
+                        { id: 'rag-schemas', label: 'API request and response', kind: 'component', detail: 'The website sends JSON queries and reads streamed answer events.' }
                     ]
                 },
                 {
                     nodes: [
-                        { id: 'rag-doc-processor', label: 'Document processor', kind: 'service', detail: 'Extracts PDF/DOCX/TXT content and splits it into overlapping chunks.', source: 'rag/app/core/document_processor.py' },
-                        { id: 'rag-vector-manager', label: 'Pinecone vector manager', kind: 'service', detail: 'Builds configured embeddings and manages the Pinecone index and namespace.', source: 'rag/app/core/vector_store.py' },
-                        { id: 'rag-retrieve-stage', label: 'Retrieve + rerank', kind: 'service', detail: 'Runs semantic vector search and optionally reranks candidates; short queries skip reranking.', source: 'rag/app/core/retriever.py' },
-                        { id: 'rag-answer-stage', label: 'Answer generator', kind: 'service', detail: 'Builds model messages from retrieved context and recent history; supports async and streaming output.', source: 'rag/app/core/generator.py' },
-                        { id: 'rag-history-manager', label: 'Chat history manager', kind: 'service', detail: 'Stores sessions, messages, and serialized source references in SQLite.', source: 'rag/app/core/chat_history.py' }
+                        { id: 'rag-doc-processor', label: 'Document processor', kind: 'service', detail: 'Extracts PDF/DOCX/TXT content and splits it into overlapping chunks.' },
+                        { id: 'rag-vector-manager', label: 'Pinecone vector manager', kind: 'service', detail: 'Builds configured embeddings and manages the Pinecone index and namespace.' },
+                        { id: 'rag-retrieve-stage', label: 'Retrieve + rerank', kind: 'service', detail: 'Runs semantic vector search and optionally reranks candidates; short queries skip reranking.' },
+                        { id: 'rag-answer-stage', label: 'Answer generator', kind: 'service', detail: 'Builds model messages from retrieved context and recent history; supports async and streaming output.' },
+                        { id: 'rag-history-manager', label: 'Chat history manager', kind: 'service', detail: 'Stores sessions, messages, and serialized source references in SQLite.' }
                     ]
                 },
                 {
                     nodes: [
-                        { id: 'rag-jina-embed', label: 'Jina embeddings API', kind: 'integration', detail: 'Embeds documents and queries using configured Jina model; query embeddings use an in-memory LRU cache.', source: 'rag/app/core/vector_store.py' },
-                        { id: 'rag-pinecone-store', label: 'Pinecone vector index', kind: 'data', detail: 'Stores document embeddings and metadata in the configured Pinecone index and namespace for vector search.', source: 'rag/app/core/pinecone_store.py · rag/app/config.py' },
-                        { id: 'rag-jina-rerank', label: 'Jina reranker API', kind: 'integration', detail: 'Cross-encoder reranking refines long-query candidates and falls back to vector results on errors.', source: 'rag/app/core/retriever.py' },
-                        { id: 'rag-openrouter', label: 'OpenRouter chat model', kind: 'integration', detail: 'ChatOpenAI-compatible client calls the configured model endpoint for answer generation.', source: 'rag/app/core/generator.py · rag/app/config.py' },
-                        { id: 'rag-voice-service', label: 'Edge-TTS / ElevenLabs', kind: 'integration', detail: 'Optional voice synthesis integrations documented for the voice assistant.', source: 'README.md · voice assistant' },
-                        { id: 'rag-sqlite', label: 'SQLite · WAL', kind: 'data', detail: 'Persistent sessions/messages database uses WAL mode and cascading message cleanup.', source: 'rag/app/core/chat_history.py' },
-                        { id: 'rag-upload-storage', label: 'Persistent uploads + SQLite', kind: 'data', detail: 'Uploaded files and chat-history data use configured local or Azure persistent storage; vector embeddings are stored in Pinecone.', source: 'rag/app/config.py · rag/app/main.py' },
-                        { id: 'rag-container', label: 'Docker / Azure Container Apps', kind: 'deployment', detail: 'Container deployment serves the API; Pinecone stores vectors while persistent storage holds uploads and chat history.', source: 'README.md · Dockerfile' }
+                        { id: 'rag-jina-embed', label: 'Jina embeddings API', kind: 'integration', detail: 'Embeds documents and queries using the configured model.' },
+                        { id: 'rag-pinecone-store', label: 'Pinecone vector index', kind: 'data', detail: 'Stores document embeddings and metadata for semantic retrieval.' },
+                        { id: 'rag-jina-rerank', label: 'Jina reranker API', kind: 'integration', detail: 'Reranking can refine long-query results.' },
+                        { id: 'rag-openrouter', label: 'OpenRouter chat model', kind: 'integration', detail: 'The configured chat model generates answers from retrieved context.' },
+                        { id: 'rag-voice-service', label: 'Voice services', kind: 'integration', detail: 'Optional voice services can support spoken input and output.' },
+                        { id: 'rag-sqlite', label: 'SQLite chat history', kind: 'data', detail: 'The deployed service stores chat history.' },
+                        { id: 'rag-upload-storage', label: 'Persistent uploads + history', kind: 'data', detail: 'The deployed service stores uploaded files and conversation data.' },
+                        { id: 'rag-container', label: 'Azure Container Apps', kind: 'deployment', detail: 'The live API is deployed on Azure Container Apps; the website connects to its public HTTPS endpoint.' }
                     ]
                 }
             ],
