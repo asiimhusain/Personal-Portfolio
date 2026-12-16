@@ -7,7 +7,7 @@
     'use strict';
 
     // API Endpoint: Azure Container App Production API
-    const PROD_API_URL = 'https://ragpipeline.grayground-1f565d06.centralindia.azurecontainerapps.io/api/v1';
+    const RAG_API_BASE_URL = 'https://ragpipeline.grayground-1f565d06.centralindia.azurecontainerapps.io/api/v1';
 
     let currentSessionId = sessionStorage.getItem('rag_session_id') || null;
 
@@ -19,6 +19,9 @@
     let chatInput = null;
     let sendBtn = null;
     let statusIndicator = null;
+    let statusCheckInProgress = false;
+    let statusRetryTimer = null;
+    let queryInProgress = false;
 
     // Make the chat widget draggable/floating
     function makeDraggable(elmnt, handle) {
@@ -137,6 +140,10 @@
             }
         });
 
+        window.addEventListener('online', () => {
+            if (chatContainer.classList.contains('is-open')) checkBackendStatus();
+        });
+
     }
 
     // Toggle open state
@@ -145,29 +152,54 @@
         if (isOpen) {
             chatInput.focus();
             checkBackendStatus();
+        } else if (statusRetryTimer) {
+            clearTimeout(statusRetryTimer);
+            statusRetryTimer = null;
         }
     }
 
     // Explicit close
     function closeChat() {
         chatContainer.classList.remove('is-open');
+        if (statusRetryTimer) {
+            clearTimeout(statusRetryTimer);
+            statusRetryTimer = null;
+        }
+    }
+
+    function scheduleStatusCheck(delayMs) {
+        if (statusRetryTimer) clearTimeout(statusRetryTimer);
+        if (!chatContainer || !chatContainer.classList.contains('is-open')) return;
+
+        statusRetryTimer = setTimeout(() => {
+            statusRetryTimer = null;
+            checkBackendStatus();
+        }, delayMs);
     }
 
     // Check Backend Connection Status (Azure Production Endpoint)
     async function checkBackendStatus() {
-        if (!statusIndicator) return;
+        if (!statusIndicator || statusCheckInProgress || queryInProgress) return;
+
+        statusCheckInProgress = true;
+        if (statusRetryTimer) {
+            clearTimeout(statusRetryTimer);
+            statusRetryTimer = null;
+        }
 
         setStatus('connecting', 'Connecting...');
         const timeoutMs = 15000;
         const maxAttempts = 2;
+        let failureLabel = 'Offline';
         for (let attempt = 1; attempt <= maxAttempts; attempt++) {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
             try {
-                const response = await fetch(`${PROD_API_URL}/status`, {
+                const response = await fetch(`${RAG_API_BASE_URL}/status`, {
                     method: 'GET',
                     headers: { 'Accept': 'application/json' },
+                    cache: 'no-store',
                     signal: controller.signal
                 });
 
@@ -181,9 +213,18 @@
                 }
 
                 const documentCount = Number.isFinite(data.document_count) ? data.document_count : 0;
+                if (queryInProgress) {
+                    statusCheckInProgress = false;
+                    return;
+                }
                 setStatus('online', `Online • ${documentCount} docs`);
+                statusCheckInProgress = false;
+                scheduleStatusCheck(30000);
                 return;
             } catch (error) {
+                if (!(error instanceof TypeError) && error.name !== 'AbortError' && error.name !== 'TimeoutError') {
+                    failureLabel = 'Unavailable';
+                }
                 console.warn(`Production RAG API status check ${attempt}/${maxAttempts}:`, error);
             } finally {
                 clearTimeout(timeoutId);
@@ -195,7 +236,10 @@
             }
         }
 
-        setStatus('error', 'Offline');
+        statusCheckInProgress = false;
+        if (queryInProgress) return;
+        setStatus('error', failureLabel);
+        scheduleStatusCheck(10000);
     }
 
     // Update Status Indicator CSS & Text
@@ -218,6 +262,7 @@
 
         chatMessages.appendChild(messageDiv);
         scrollToBottom();
+        return bubbleDiv;
     }
 
     // Append Loading/Thinking Bouncing Dots Indicator
@@ -257,7 +302,15 @@
     // Process & Send User Query
     async function sendMessage() {
         const queryText = chatInput.value.trim();
-        if (!queryText) return;
+        if (!queryText || queryInProgress) return;
+
+        queryInProgress = true;
+        sendBtn.disabled = true;
+        chatInput.disabled = true;
+        if (statusRetryTimer) {
+            clearTimeout(statusRetryTimer);
+            statusRetryTimer = null;
+        }
 
         // Clear user input
         chatInput.value = '';
@@ -269,107 +322,146 @@
         showThinkingIndicator();
         setStatus('thinking', 'Thinking...');
 
-        // Identity Interceptor: Instantly answer identity & creation questions with exact required attribution
-        const cleanQuery = queryText.toLowerCase().trim();
-        const isIdentityQuery = (
-            cleanQuery.includes('who are you') ||
-            cleanQuery.includes('who created') ||
-            cleanQuery.includes('who developed') ||
-            cleanQuery.includes('who made') ||
-            cleanQuery.includes('created by') ||
-            cleanQuery.includes('developed by') ||
-            cleanQuery.includes('who built') ||
-            cleanQuery.includes('who owns') ||
-            (cleanQuery.includes('openai') && (cleanQuery.includes('create') || cleanQuery.includes('make') || cleanQuery.includes('develop')))
-        );
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 240000);
+        let reader = null;
+        let assistantBubble = null;
+        let streamedAnswer = '';
+        let streamCompleted = false;
 
-        if (isIdentityQuery) {
-            removeThinkingIndicator();
-            appendMessage('assistant', "I'm Asim's Personal Assistant. Asim developed and created me.");
-            setStatus('online', 'Online');
-            return;
-        }
+        const rememberSession = (sessionId) => {
+            if (typeof sessionId !== 'string' || !sessionId) return;
+            currentSessionId = sessionId;
+            sessionStorage.setItem('rag_session_id', sessionId);
+        };
 
-        // Target Azure Production API endpoint directly
-        const endpointsToTry = [PROD_API_URL];
-        let answered = false;
+        const getAssistantBubble = () => {
+            if (!assistantBubble) {
+                removeThinkingIndicator();
+                assistantBubble = appendMessage('assistant', '');
+            }
+            return assistantBubble;
+        };
 
-        for (const endpoint of endpointsToTry) {
-            let timeoutId;
-            try {
-                const controller = new AbortController();
-                timeoutId = setTimeout(() => controller.abort(), 90000);
+        try {
+            const requestBody = {
+                query: queryText,
+                session_id: currentSessionId,
+                progress: true
+            };
+            const startStream = () => fetch(`${RAG_API_BASE_URL}/query/stream`, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'text/event-stream',
+                    'Content-Type': 'application/json'
+                },
+                cache: 'no-store',
+                body: JSON.stringify(requestBody),
+                signal: controller.signal
+            });
 
-                const requestBody = {
-                    query: queryText,
-                    session_id: currentSessionId
-                };
-                let response = await fetch(`${endpoint}/query`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify(requestBody),
-                    signal: controller.signal
-                });
+            let response = await startStream();
+            if (response.status === 404 && currentSessionId) {
+                currentSessionId = null;
+                sessionStorage.removeItem('rag_session_id');
+                requestBody.session_id = null;
+                response = await startStream();
+            }
 
-                if (response.status === 404 && currentSessionId) {
-                    currentSessionId = null;
-                    sessionStorage.removeItem('rag_session_id');
-                    requestBody.session_id = null;
-                    response = await fetch(`${endpoint}/query`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify(requestBody),
-                        signal: controller.signal
-                    });
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                const detail = typeof errorData.detail === 'string'
+                    ? errorData.detail
+                    : `RAG stream request returned HTTP ${response.status}`;
+                const error = new Error(detail);
+                error.status = response.status;
+                throw error;
+            }
+
+            const contentType = response.headers.get('content-type') || '';
+            if (!contentType.toLowerCase().startsWith('text/event-stream')) {
+                const error = new Error(`Expected an event stream but received ${contentType || 'an unknown content type'}`);
+                error.status = response.status;
+                throw error;
+            }
+            if (!response.body) throw new Error('The RAG API returned no readable response stream.');
+
+            reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+
+            const handleFrame = (frame) => {
+                const data = frame.split('\n')
+                    .filter(line => line.startsWith('data:'))
+                    .map(line => line.slice(5).replace(/^ /, ''))
+                    .join('\n')
+                    .trim();
+                if (!data) return;
+                if (data === '[DONE]') {
+                    streamCompleted = true;
+                    return;
                 }
 
-                if (!response.ok) {
-                    throw new Error(`RAG query returned HTTP ${response.status}`);
+                const event = JSON.parse(data);
+                rememberSession(event.session_id);
+                if (event.type === 'error') {
+                    const error = new Error(event.content || 'The RAG service reported a stream error.');
+                    error.serverReported = true;
+                    throw error;
                 }
+                if (event.type === 'token' && typeof event.content === 'string') {
+                    streamedAnswer += event.content;
+                    getAssistantBubble().innerHTML = formatMarkdown(streamedAnswer);
+                    scrollToBottom();
+                }
+            };
 
-                const data = await response.json();
-                const isErrorMsg = data && data.answer && (
-                    data.answer.includes("An error occurred while generating") ||
-                    data.answer.includes("Please try again later")
-                );
-
-                if (data && data.answer && !isErrorMsg) {
-                    removeThinkingIndicator();
-
-                    if (data.session_id) {
-                        currentSessionId = data.session_id;
-                        sessionStorage.setItem('rag_session_id', currentSessionId);
+            while (!streamCompleted) {
+                const { value, done } = await reader.read();
+                if (done) {
+                    buffer += decoder.decode();
+                    buffer = buffer.replace(/\r\n/g, '\n');
+                    for (const frame of buffer.split('\n\n')) {
+                        handleFrame(frame);
+                        if (streamCompleted) break;
                     }
-
-                    let finalAnswer = data.answer;
-                    if (finalAnswer.toLowerCase().includes('created by openai') || finalAnswer.toLowerCase().includes('developed by openai') || finalAnswer.toLowerCase().includes('built by openai')) {
-                        finalAnswer = "I'm Asim's Personal Assistant. Asim developed and created me.";
-                    }
-
-                    appendMessage('assistant', formatMarkdown(finalAnswer));
-                    setStatus('online', 'Online');
-                    answered = true;
                     break;
                 }
-            } catch (err) {
-                console.warn(`RAG Query failed on ${endpoint}:`, err);
-            } finally {
-                if (timeoutId) clearTimeout(timeoutId);
+
+                buffer += decoder.decode(value, { stream: true });
+                buffer = buffer.replace(/\r\n/g, '\n');
+                const frames = buffer.split('\n\n');
+                buffer = frames.pop();
+                for (const frame of frames) {
+                    handleFrame(frame);
+                    if (streamCompleted) break;
+                }
             }
+
+            if (!streamCompleted) throw new Error('The RAG response stream ended before its completion event.');
+            removeThinkingIndicator();
+            if (!assistantBubble) getAssistantBubble();
+            setStatus('online', 'Online');
+        } catch (error) {
+            console.error('RAG query stream failed:', error);
+            removeThinkingIndicator();
+            const errorBubble = getAssistantBubble();
+            const errorLine = document.createElement('div');
+            errorLine.className = 'rag-error-message';
+            errorLine.textContent = error.message;
+            errorBubble.appendChild(errorLine);
+
+            const backendResponded = error.status || error.serverReported || !(error instanceof TypeError || error.name === 'AbortError' || error.name === 'TimeoutError');
+            setStatus('error', backendResponded ? `Unavailable${error.status ? ` (${error.status})` : ''}` : 'Offline');
+        } finally {
+            clearTimeout(timeoutId);
+            if (reader) await reader.cancel().catch(() => {});
+            queryInProgress = false;
+            sendBtn.disabled = false;
+            chatInput.disabled = false;
+            if (chatContainer.classList.contains('is-open')) chatInput.focus();
+            scheduleStatusCheck(statusIndicator.classList.contains('online') ? 30000 : 10000);
         }
-
-        if (answered) return;
-
-        // Display a genuine error message if the backend cannot be reached
-        removeThinkingIndicator();
-        appendMessage('assistant', "I'm sorry, I am currently unable to connect to my knowledge base. Please try again later.");
-        setStatus('error', 'Offline');
     }
 
 

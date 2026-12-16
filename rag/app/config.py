@@ -11,11 +11,13 @@ class Settings(BaseSettings):
     OPENAI_BASE_URL: str = "https://openrouter.ai/api/v1"
     JINA_API_KEY: str = ""
     JINA_API_KEY_2: str = ""
-    CHROMA_API_KEY: str = Field(default="", validation_alias=AliasChoices("CHROMA_API_KEY", "CHROMA_CLOUD_API_KEY"))
-    CHROMA_TENANT: str = ""
-    CHROMA_DATABASE: str = "rag-system"
-    CHROMA_MODE: Literal["local", "cloud"] = "local"
-    CHROMA_SAFE_FAILOVER: bool = False  # Opt in after verifying both collections; writes are mirrored.
+    PINECONE_API_KEY: str = ""
+    PINECONE_INDEX: str = "rag-system"
+    PINECONE_NAMESPACE: str = "rag-system"
+    PINECONE_DIMENSION: int = Field(default=1024, ge=1, le=20000)
+    PINECONE_CLOUD: Literal["aws", "gcp"] = "aws"
+    PINECONE_REGION: str = "us-east-1"
+    PINECONE_CREATE_TIMEOUT_SECONDS: int = Field(default=180, ge=30, le=600)
     APP_PRODUCTION: bool = False
     APP_CORS_ORIGINS: str = Field(
         default="https://asimhusain.me,https://www.asimhusain.me,http://localhost:5500",
@@ -28,11 +30,11 @@ class Settings(BaseSettings):
     APP_DOCKER_GATEWAY_IP: str = "172.17.0.1"
     MAX_UPLOAD_BYTES: int = 20 * 1024 * 1024
     MAX_DOCUMENT_CHARS: int = 2_000_000
-
+    
     # ElevenLabs Voice API
     ELEVENLABS_API_KEY: str = ""
     ELEVENLABS_VOICE_ID: str = "21m00Tcm4TlvDq8ikWAM"
-
+    
     # Sarvam Bulbul v4 Flash TTS (Indian English female persona by default).
     SARVAM_API_KEY: str = ""
     SARVAM_API_KEY_2: str = ""
@@ -40,12 +42,12 @@ class Settings(BaseSettings):
     SARVAM_MODEL: str = "bulbul:v4-flash"
     SARVAM_VOICE: str = "simran_enhi_customer"
     SARVAM_LANGUAGE_CODE: str = "en-IN"
-
+    
     # Models
     EMBEDDING_MODEL: str = "jina-embeddings-v5-text-small"
     RERANKER_MODEL: str = "jina-reranker-v2-base-multilingual"
     GENERATION_MODEL: str = "openai/gpt-4o-mini"
-
+    
     # Phase 2: optional structured LLM query planner, using the existing provider.
     QUERY_PLANNER_ENABLED: bool = True
     QUERY_PLANNER_COMPLEX_ONLY: bool = True
@@ -57,7 +59,7 @@ class Settings(BaseSettings):
     # Chunking
     CHUNK_SIZE: int = 500
     CHUNK_OVERLAP: int = 50
-
+    
     # Phase 3: adaptive document ingestion (legacy CHUNK_SIZE remains for older indexes).
     DOCUMENT_CHUNK_TARGET_TOKENS: int = Field(default=150, ge=32, le=600)
     DOCUMENT_CHUNK_MAX_TOKENS: int = Field(default=280, ge=64, le=800)
@@ -184,10 +186,9 @@ class Settings(BaseSettings):
     RETRIEVAL_TOP_K: int = 12
     RERANK_TOP_N: int = 3
     RERANK_TIMEOUT_SECONDS: float = Field(default=2.5, gt=0, le=30)
-    HYBRID_INDEX_TTL_SECONDS: int = Field(default=600, ge=1, le=3600)
     RETRIEVAL_CONTEXT_CHARS: int = Field(default=1200, ge=500, le=8000)
     RETRIEVAL_MMR_DIVERSITY: float = Field(default=0.25, ge=0, le=0.9)
-
+    
     # Directories (Auto-detects Azure App Service persistent storage /home/data or local data/)
     BASE_DIR: Path = Path(__file__).resolve().parent.parent
     DATA_DIR: Path = Path(os.getenv("DATA_DIR", "/home/data")) if os.getenv("WEBSITE_SITE_NAME") else BASE_DIR / "data"

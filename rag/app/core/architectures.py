@@ -1,4 +1,4 @@
-"""Advanced RAG strategies over an immutable, filter-scoped Chroma snapshot.
+"""Advanced RAG strategies over an immutable, filter-scoped Pinecone snapshot.
 
 Graph edges and tree summaries guide retrieval; only original chunks or explicitly
 computed SQL results are returned as evidence. No external tools execute here.
@@ -61,7 +61,7 @@ def source_entities(text,metadata=None):
     # Also recognize single title-case names and project/identifier tokens. Do
     # not treat the whole document's profile entities as passage-level facts.
     values.extend(re.findall(r"\b[A-Z][a-z]{2,}\b|\b[A-Z][A-Z0-9_-]{1,30}\b|\b[A-Za-z]+[_-][A-Za-z0-9_-]{2,30}\b",text[:5000]))
-    return {v.casefold() for v in values if meaningful(v) and len(v)<=80 and v.casefold() not in NOISE}
+    return {v.casefold() for v in values if meaningful(v) and len(v)<=80 and v.casefold() not in NOISE} 
 
 
 def graph_candidates(query,records,base,k):

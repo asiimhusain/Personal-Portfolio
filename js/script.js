@@ -480,7 +480,7 @@ function initializeAssistantScript() {
         loading = true;
 
         const script = document.createElement('script');
-        script.src = 'js/rag-agent.js?v=20261215';
+        script.src = 'js/rag-agent.js?v=20261216-sse';
         script.async = true;
         script.onload = () => {
             trigger.removeEventListener('click', loadAssistant);

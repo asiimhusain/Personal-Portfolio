@@ -31,7 +31,7 @@ from app.core.document_catalog import scoped_identity
 from app.core.knowledge import KnowledgeRegistry, KnowledgeError, quality_catalog, inspect_knowledge, gap_from_analysis
 from app.core.knowledge_sync import validate_source, approved_databases, sync_claimed
 from app.api.schemas import (
-    QueryRequest, QueryResponse, StatusResponse, DocumentChunk,
+    QueryRequest, QueryResponse, StatusResponse, DocumentChunk, 
     ChatSession, ChatMessage, RenameSessionRequest
 )
 from app.utils.logger import get_logger
@@ -616,7 +616,8 @@ def document_versions():
     try:
         return {"documents":get_vector_store().list_document_versions()}
     except Exception as exc:
-        logger.warning("Document catalog unavailable (%s)",type(exc).__name__)
+        missing=getattr(exc,"name",None)
+        logger.warning("Document catalog unavailable (%s%s)",type(exc).__name__,f": {missing}" if missing else "")
         raise HTTPException(503,"Document catalog unavailable") from exc
 
 
@@ -707,8 +708,6 @@ def clear_knowledge_index(req:ClearKnowledgeRequest):
         if busy:raise HTTPException(409,"Wait for active uploads to finish before clearing.")
         try:
             store=get_vector_store()
-            if store._read_only_failover or (store._replica is not None and store._verified_digest is None):
-                raise HTTPException(409,"Restore and verify the configured primary and replica before clearing.")
             paused=KnowledgeRegistry().pause_sources_for_reset()
             deleted=store.clear_index()
             audit("knowledge_index_cleared","/admin/api/clear",200)
@@ -909,7 +908,7 @@ async def text_to_speech(req: TTSRequest):
     text = redact(req.text.strip())
     if not text:
         raise HTTPException(status_code=400, detail="Text cannot be empty")
-
+    
     cache_key = (
         text,
         req.voice_id,
@@ -931,7 +930,7 @@ async def text_to_speech(req: TTSRequest):
             while len(_TTS_AUDIO_CACHE) > _MAX_TTS_CACHE:
                 _TTS_AUDIO_CACHE.popitem(last=False)
         return Response(audio, media_type=mime)
-
+    
     # 1. Prefer Sarvam Bulbul TTS (Indian voice).
     speaker = req.speaker or req.voice_id or settings.SARVAM_VOICE or "simran_enhi_customer"
     payload = {
@@ -991,7 +990,7 @@ async def text_to_speech(req: TTSRequest):
                 logger.warning("ElevenLabs status %s; falling back", resp.status_code)
         except Exception as e:
             logger.error(f"Error calling ElevenLabs API: {e}. Falling back to Edge TTS.")
-
+    
     # 3. Fallback to Edge-TTS (Free Indian-accented female neural voice)
     try:
         import edge_tts
@@ -1006,7 +1005,7 @@ async def text_to_speech(req: TTSRequest):
             return audio_response(audio_data, "audio/mpeg")
     except Exception as e:
         logger.warning("Edge TTS unavailable (%s)",type(e).__name__)
-
+    
     raise HTTPException(status_code=500, detail="Failed to synthesize speech audio")
 
 def generation_failure(exc):
@@ -1043,7 +1042,7 @@ async def query_system(req: QueryRequest):
     request_started_at = time.perf_counter()
     feedback_preferences=apply_feedback_preferences(req)
     enforce_query_security(req)
-
+    
     # Check or generate session_id
     session_title=None
     session_id = req.session_id
@@ -1055,10 +1054,10 @@ async def query_system(req: QueryRequest):
         title = title_for(req.query) if settings.MEMORY_ENABLED else req.query[:40] + ("..." if len(req.query) > 40 else "")
         session_title=title
         await run_in_threadpool(get_chat_history().create_session, session_id, title)
-
+        
     # Get previous conversation messages for context
     history = await conversation_context(req,session_id)
-
+    
     model_token=selected_model.set(req.generation_model)
     profile_token=selected_profile.set((req.research_mode,req.compare_documents))
     try:
@@ -1081,12 +1080,12 @@ async def query_system(req: QueryRequest):
         analysis["response_time_ms"] = max(0, round((time.perf_counter() - request_started_at) * 1000))
         analysis=redact_value(analysis)
         sources = [DocumentChunk(**doc) for doc in top_docs]
-
+        
         record_knowledge_gap(req,analysis,top_docs)
         observe_answer(req.query,answer,top_docs,analysis)
         # Save user message and assistant answer to SQLite
         _,message_id=await run_in_threadpool(get_chat_history().add_turn, session_id, req.query, answer, top_docs, analysis,req.memory_mode)
-
+        
         return QueryResponse(
             query=req.query,
             answer=answer,
@@ -1125,7 +1124,7 @@ async def _query_system_stream_response(req:QueryRequest,uploaded_files=None):
     request_started_at = time.perf_counter()
     feedback_preferences=apply_feedback_preferences(req)
     enforce_query_security(req)
-
+    
     session_title=None
     session_id = req.session_id
     if session_id and not await run_in_threadpool(get_chat_history().session_exists, session_id):
@@ -1135,9 +1134,9 @@ async def _query_system_stream_response(req:QueryRequest,uploaded_files=None):
         title = title_for(req.query) if settings.MEMORY_ENABLED else req.query[:40] + ("..." if len(req.query) > 40 else "")
         session_title=title
         await run_in_threadpool(get_chat_history().create_session, session_id, title)
-
+        
     history = await conversation_context(req,session_id)
-
+    
     prepared=None
     if not req.progress and uploaded_files is None:
         token=selected_model.set(req.generation_model)
@@ -1215,7 +1214,7 @@ async def _query_system_stream_response(req:QueryRequest,uploaded_files=None):
             memory_mode="off" if processed_attachments is not None else req.memory_mode
             user_message_id,message_id=await run_in_threadpool(get_chat_history().add_turn, session_id, req.query, full_answer, sources_dict, analysis,memory_mode)
             yield f"data: {json.dumps({'type':'saved','message_id':message_id,'user_message_id':user_message_id,'evaluation':analysis.get('evaluation'),'response_time_ms':analysis['response_time_ms']})}\n\n"
-
+            
             yield "data: [DONE]\n\n"
         except MediaError as e:
             yield f"data: {json.dumps({'type': 'error', 'content': str(e)})}\n\n"
@@ -1234,7 +1233,7 @@ def performance_status():
     snapshot=getattr(_vector_store,"_hybrid_snapshot",None)
     return {"caches":{"retrieval":retrieval_cache.stats(),"rerank":rerank_cache.stats(),"response":response_cache.stats(),"embedding":embedding_cache_stats()},
             "latency_24h":EvaluationStore().summary(hours=24) if settings.EVAL_ENABLED else None,
-            "query_stack_warm":bool(_retriever and snapshot and time.monotonic()-snapshot[2]<settings.HYBRID_INDEX_TTL_SECONDS),
+            "query_stack_warm":bool(_retriever and snapshot),
             "durable_jobs":JobQueue().stats() if settings.PERF_PERSISTENT_JOBS else {},
             "local_embeddings":bool(settings.PERF_LOCAL_EMBEDDING_PATH),
             "economy_model_configured":bool(settings.PERF_ECONOMY_MODEL),"fallback_models_configured":bool(settings.PERF_FALLBACK_MODELS),
@@ -1246,8 +1245,10 @@ def system_status():
     """Returns vector store document chunk count."""
     try:
         store = get_vector_store()
-        return StatusResponse(status="running", document_count=store.count(), chroma_mode=store.active_mode, embedding_model=getattr(getattr(store,"embeddings",None),"model",settings.EMBEDDING_MODEL) if isinstance(getattr(getattr(store,"embeddings",None),"model",None),str) else settings.EMBEDDING_MODEL)
+        return StatusResponse(status="running", document_count=store.count(), vector_store=store.active_store, embedding_model=getattr(getattr(store,"embeddings",None),"model",settings.EMBEDDING_MODEL) if isinstance(getattr(getattr(store,"embeddings",None),"model",None),str) else settings.EMBEDDING_MODEL)
     except Exception as exc:
+        missing=getattr(exc,"name",None)
+        logger.error("Vector store unavailable (%s%s)",type(exc).__name__,f": {missing}" if missing else "")
         raise HTTPException(503, "Vector store unavailable") from exc
 
 @router.get("/sessions", response_model=List[ChatSession])

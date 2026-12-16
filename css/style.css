@@ -6415,6 +6415,14 @@ body.freeze-scroll {
   color: var(--text-muted);
 }
 
+.status-text:empty {
+  display: none;
+}
+
+.rag-status-indicator:not(.online):not(.offline):not(.thinking):not(.connecting):not(.error) .status-dot {
+  display: none;
+}
+
 .rag-status-indicator.online .status-dot {
   background: #10b981;
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
@@ -6427,6 +6435,15 @@ body.freeze-scroll {
 .rag-status-indicator.thinking .status-dot {
   background: var(--primary);
   animation: pulse-dot-indicator 1s infinite alternate;
+}
+
+.rag-status-indicator.connecting .status-dot {
+  background: #f59e0b;
+  animation: pulse-dot-indicator 1s infinite alternate;
+}
+
+.rag-status-indicator.error .status-dot {
+  background: #ef4444;
 }
 
 @keyframes pulse-dot-indicator {

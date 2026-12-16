@@ -48,24 +48,6 @@ class ApiService {
     static async deleteKnowledgeSource(id){return this.request('/knowledge/sources/'+encodeURIComponent(id),{method:'DELETE'});}
     static async knowledgeWrite(endpoint,method,data){return this.request(endpoint,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}
 
-    static async query(text, sessionId = null, topK = null, topN = null, filters = null, architecture = null, memoryMode = null) {
-        const body = { query: text };
-        if (sessionId) body.session_id = sessionId;
-        if (topK !== null) body.top_k = topK;
-        if (topN !== null) body.top_n = topN;
-        if (filters && Object.keys(filters).length) body.filters = filters;
-        if (architecture && architecture !== "auto") body.architecture = architecture;
-        if (memoryMode && memoryMode !== "auto") body.memory_mode = memoryMode;
-        return this.request('/query', {
-            signal: AbortSignal.timeout(240000),
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(body)
-        });
-    }
-
     static async queryStream(text, sessionId = null, topK = null, topN = null, onMetadata, onToken, onDone, onError, signal = AbortSignal.timeout(240000), filters = null, architecture = null, memoryMode = null, onSaved = null, experience = null, onProgress = null, voiceMode = false, attachments = []) {
         const body = {query: text};
         if (sessionId) body.session_id = sessionId;
