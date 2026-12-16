@@ -514,7 +514,7 @@ function initializeArchitectureScript() {
         loading = true;
 
         const script = document.createElement('script');
-        script.src = 'js/architecture.js';
+        script.src = 'js/architecture.js?v=20261216-pinecone';
         script.async = true;
         script.onload = () => {
             trigger.removeEventListener('click', loadArchitecture);

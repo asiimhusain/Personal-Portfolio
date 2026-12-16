@@ -49,7 +49,7 @@
                         { id: 'rag-ingestion', label: 'Document ingestion', kind: 'component', detail: 'Uploaded PDF, DOCX, and TXT documents are extracted, chunked, embedded, and indexed.' },
                         { id: 'rag-retriever', label: 'Vector search + reranker', kind: 'service', detail: 'Semantic retrieval selects candidates; Jina reranking can refine longer queries.' },
                         { id: 'rag-generator', label: 'Answer generation', kind: 'service', detail: 'The configured chat model generates answers from retrieved documents and recent history.' },
-                        { id: 'rag-chroma', label: 'ChromaDB', kind: 'data', detail: 'Persistent local ChromaDB with configured cloud fallback/failover.' },
+                        { id: 'rag-pinecone', label: 'Pinecone vector index', kind: 'data', detail: 'Stores embedded document chunks in the configured Pinecone index for semantic retrieval.' },
                         { id: 'rag-chat-db', label: 'SQLite chat history', kind: 'data', detail: 'SQLite WAL database persists chat sessions, messages, and source metadata.' },
                         { id: 'rag-ai-services', label: 'Jina + OpenRouter', kind: 'integration', detail: 'Jina supplies embeddings/reranking; OpenRouter-compatible chat API supplies generation.' }
                     ]
@@ -64,13 +64,13 @@
                 ['compiler-client', 'judge0'], ['chat-widget', 'assistant-client'], ['assistant-client', 'chat-session'],
                 ['assistant-client', 'rag-api'], ['static-host', 'portfolio-html'], ['portfolio-html', 'portfolio-fonts'],
                 ['portfolio-ci', 'static-host'], ['rag-api', 'rag-pipeline'],
-                ['rag-pipeline', 'rag-retriever'], ['rag-pipeline', 'rag-generator'], ['rag-ingestion', 'rag-chroma'],
-                ['rag-retriever', 'rag-chroma'], ['rag-retriever', 'rag-ai-services'], ['rag-generator', 'rag-ai-services'],
+                ['rag-pipeline', 'rag-retriever'], ['rag-pipeline', 'rag-generator'], ['rag-ingestion', 'rag-pinecone'],
+                ['rag-retriever', 'rag-pinecone'], ['rag-retriever', 'rag-ai-services'], ['rag-generator', 'rag-ai-services'],
                 ['rag-generator', 'rag-chat-db'], ['rag-pipeline', 'rag-chat-db']
             ],
             workflows: [
                 { title: 'Ask the portfolio assistant', steps: [['assistant-user', 'Ask a question'], ['chat-widget', 'Open chat UI'], ['assistant-client', 'Send API request'], ['rag-api', 'Reach FastAPI'], ['rag-retriever', 'Retrieve context'], ['rag-generator', 'Generate answer']] },
-                { title: 'Ingest knowledge documents', steps: [['rag-ingestion', 'Upload and extract'], ['rag-chroma', 'Persist vectors'], ['rag-retriever', 'Retrieve relevant chunks'], ['rag-generator', 'Use context in response']] },
+                { title: 'Ingest knowledge documents', steps: [['rag-ingestion', 'Upload and extract'], ['rag-pinecone', 'Store vectors in Pinecone'], ['rag-retriever', 'Retrieve relevant chunks'], ['rag-generator', 'Use context in response']] },
                 { title: 'Run code in the online compiler', steps: [['visitor', 'Open compiler tool'], ['compiler-client', 'Submit source code'], ['judge0', 'Execute and return result']] }
             ]
         },
@@ -108,7 +108,7 @@
                 {
                     nodes: [
                         { id: 'rag-doc-processor', label: 'Document processor', kind: 'service', detail: 'Extracts PDF/DOCX/TXT content and splits it into overlapping chunks.', source: 'rag/app/core/document_processor.py' },
-                        { id: 'rag-vector-manager', label: 'Vector store manager', kind: 'service', detail: 'Builds Jina embeddings, manages Chroma collections, and switches between local/cloud stores.', source: 'rag/app/core/vector_store.py' },
+                        { id: 'rag-vector-manager', label: 'Pinecone vector manager', kind: 'service', detail: 'Builds configured embeddings and manages the Pinecone index and namespace.', source: 'rag/app/core/vector_store.py' },
                         { id: 'rag-retrieve-stage', label: 'Retrieve + rerank', kind: 'service', detail: 'Runs semantic vector search and optionally reranks candidates; short queries skip reranking.', source: 'rag/app/core/retriever.py' },
                         { id: 'rag-answer-stage', label: 'Answer generator', kind: 'service', detail: 'Builds model messages from retrieved context and recent history; supports async and streaming output.', source: 'rag/app/core/generator.py' },
                         { id: 'rag-history-manager', label: 'Chat history manager', kind: 'service', detail: 'Stores sessions, messages, and serialized source references in SQLite.', source: 'rag/app/core/chat_history.py' }
@@ -117,13 +117,13 @@
                 {
                     nodes: [
                         { id: 'rag-jina-embed', label: 'Jina embeddings API', kind: 'integration', detail: 'Embeds documents and queries using configured Jina model; query embeddings use an in-memory LRU cache.', source: 'rag/app/core/vector_store.py' },
-                        { id: 'rag-chroma-store', label: 'Chroma local / cloud', kind: 'data', detail: 'Vector data uses local persistent Chroma by default, with configured cloud mode and failover.', source: 'rag/app/core/vector_store.py · rag/app/config.py' },
+                        { id: 'rag-pinecone-store', label: 'Pinecone vector index', kind: 'data', detail: 'Stores document embeddings and metadata in the configured Pinecone index and namespace for vector search.', source: 'rag/app/core/pinecone_store.py · rag/app/config.py' },
                         { id: 'rag-jina-rerank', label: 'Jina reranker API', kind: 'integration', detail: 'Cross-encoder reranking refines long-query candidates and falls back to vector results on errors.', source: 'rag/app/core/retriever.py' },
                         { id: 'rag-openrouter', label: 'OpenRouter chat model', kind: 'integration', detail: 'ChatOpenAI-compatible client calls the configured model endpoint for answer generation.', source: 'rag/app/core/generator.py · rag/app/config.py' },
                         { id: 'rag-voice-service', label: 'Edge-TTS / ElevenLabs', kind: 'integration', detail: 'Optional voice synthesis integrations documented for the voice assistant.', source: 'README.md · voice assistant' },
                         { id: 'rag-sqlite', label: 'SQLite · WAL', kind: 'data', detail: 'Persistent sessions/messages database uses WAL mode and cascading message cleanup.', source: 'rag/app/core/chat_history.py' },
-                        { id: 'rag-upload-storage', label: 'Persistent uploads + vectors', kind: 'data', detail: 'Upload and database directories are configured for local storage or Azure persistent storage.', source: 'rag/app/config.py · rag/app/main.py' },
-                        { id: 'rag-container', label: 'Docker / Azure Container Apps', kind: 'deployment', detail: 'Container deployment serves the API and relies on persistent storage for chat history and local vector data.', source: 'README.md · Dockerfile' }
+                        { id: 'rag-upload-storage', label: 'Persistent uploads + SQLite', kind: 'data', detail: 'Uploaded files and chat-history data use configured local or Azure persistent storage; vector embeddings are stored in Pinecone.', source: 'rag/app/config.py · rag/app/main.py' },
+                        { id: 'rag-container', label: 'Docker / Azure Container Apps', kind: 'deployment', detail: 'Container deployment serves the API; Pinecone stores vectors while persistent storage holds uploads and chat history.', source: 'README.md · Dockerfile' }
                     ]
                 }
             ],
@@ -136,15 +136,15 @@
                 ['rag-query-routes', 'rag-retrieve-stage'], ['rag-query-routes', 'rag-answer-stage'],
                 ['rag-upload-route', 'rag-doc-processor'], ['rag-doc-processor', 'rag-vector-manager'],
                 ['rag-retrieve-stage', 'rag-vector-manager'], ['rag-retrieve-stage', 'rag-jina-rerank'],
-                ['rag-vector-manager', 'rag-jina-embed'], ['rag-vector-manager', 'rag-chroma-store'],
+                ['rag-vector-manager', 'rag-jina-embed'], ['rag-vector-manager', 'rag-pinecone-store'],
                 ['rag-answer-stage', 'rag-openrouter'], ['rag-chat-ui', 'rag-voice-service'],
                 ['rag-query-routes', 'rag-history-manager'],
-                ['rag-history-manager', 'rag-sqlite'], ['rag-vector-manager', 'rag-upload-storage'],
+                ['rag-history-manager', 'rag-sqlite'], ['rag-upload-route', 'rag-upload-storage'],
                 ['rag-sqlite', 'rag-upload-storage'], ['rag-fastapi', 'rag-container']
             ],
             workflows: [
                 { title: 'Question to cited answer', steps: [['rag-ask', 'Submit query + session'], ['rag-query-routes', 'Validate request'], ['rag-retrieve-stage', 'Search and rerank context'], ['rag-answer-stage', 'Generate answer'], ['rag-history-manager', 'Persist conversation'], ['rag-chat-page', 'Render answer + sources']] },
-                { title: 'Document ingestion', steps: [['rag-upload', 'Upload file'], ['rag-upload-route', 'Save + schedule background task'], ['rag-doc-processor', 'Extract and chunk text'], ['rag-vector-manager', 'Embed and index chunks'], ['rag-chroma-store', 'Persist vector records']] },
+                { title: 'Document ingestion', steps: [['rag-upload', 'Upload file'], ['rag-upload-route', 'Save + schedule background task'], ['rag-doc-processor', 'Extract and chunk text'], ['rag-vector-manager', 'Embed and index chunks'], ['rag-pinecone-store', 'Upsert vectors in Pinecone']] },
                 { title: 'Conversation lifecycle', steps: [['rag-client-session', 'Reuse or create session ID'], ['rag-session-routes', 'List/read/rename/delete'], ['rag-history-manager', 'Read and write messages'], ['rag-sqlite', 'Persist history with WAL']] }
             ]
         },
