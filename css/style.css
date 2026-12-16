@@ -2311,7 +2311,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 .hero-name {
   font-weight: 400;
   font-family: 'Potta One', sans-serif;
-  font-size: 65px;
+  font-size: 62px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
@@ -2319,7 +2319,7 @@ body.recruiter-mode .recruiter-mode-panel.recruiter-animate-in .rec-view.is-acti
 
 .hero-title {
   font-family: 'Ubuntu', sans-serif;
-  font-size: 30px;
+  font-size: 28px;
   padding-top: 20px;
   font-weight: 700;
   color: var(--text-muted);
@@ -5298,11 +5298,11 @@ body.freeze-scroll {
   }
 
   .hero-name {
-    font-size: 34px;
+    font-size: 31px;
   }
 
   .hero-title {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .social-links {
@@ -8209,11 +8209,11 @@ body.smooth-cursor-active.architecture-mode .architecture-page .architecture-gra
   }
 
   .hero-name {
-    font-size: clamp(36px, 8vh, 52px);
+    font-size: clamp(33px, calc(8vh - 3px), 49px);
   }
 
   .hero-title {
-    font-size: clamp(18px, 4vh, 24px);
+    font-size: clamp(16px, calc(4vh - 2px), 22px);
   }
 
   .nav-container .gooey-btn {
